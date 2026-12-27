@@ -961,6 +961,32 @@ function find(l,q){const w=words(q);if(!w.length)return{l,score:()=>0};
 /* what an exercise is, which muscles do the work and what to look for */
 const sHow=id=>()=>{const x=exo(id),o=x.o.map(m=>GRP[m].toLowerCase());return dh(esc(x.n))+`<div class="sh"><p class="how">${howTo(id)||'You made this one, so there is no guide for it. Add a note to yourself instead.'}</p>${x.m in MUS?`<div>${figure(m=>m===x.m?'var(--chart)':x.o.includes(m)?'color-mix(in srgb,var(--chart) 45%,var(--card))':null,0,'Muscles it works')}<p style="text-align:center"><b>${MUS[x.m]}</b>${o.length?`<span class="dim">, helped by ${o.join(' and ')}</span>`:''}</p></div>`:''}${x.st&&Object.hasOwn(KITN,x.st)?`<p><b>Look for:</b> ${KITN[x.st].toLowerCase()}</p>`:''}<button class="quiet" data-a="exset" data-v="${esc(id)}">${svg('pencil')}${x.note?'Change your note':'Add a note to yourself'}</button></div>`};
 
+/* ---------- a tap that lands twice ----------
+   These save or start something, so a second tap straight after is dropped, whatever is under the finger by then. Nothing else is slowed down. */
+const ONCE='log finish answer addprog plan solo demo picdel begin again pastgo use pick nxsave rsave gsave msave delset delw rdel gdel unfinish export share'.split(' ');
+let tap={t:-1e9};
+function twice(e){const a=e.target.closest?.('[data-a]')?.dataset.a,n=performance.now(),near=e.detail>0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<40;
+  if(n-tap.t<500&&(tap.one&&(a===tap.a||near)||near&&e.target===dlg)){e.preventDefault();e.stopPropagation();return}
+  if(a)tap={t:n,a,one:ONCE.includes(a),x:e.clientX,y:e.clientY}}
+
+/* only one workout can be open at a time, so one that comes back beside another is ended at its last set, or left out if it has none */
+const ended=w=>{const at=w.x.flatMap(e=>e.l2.map(s=>s.at));return at.length?{...w,e:Math.max(w.s+1,...at),ru:0,x:w.x.map(e=>({...e,t0:0}))}:null};
+
+/* ---------- loading a backup ----------
+   What is missing is added. Anything that differs from what is here is only replaced when they say so, and either way it can be undone. */
+function loadIn(o){
+  const add=[],dif=[],live=liveW();
+  for(const c of COLS)if(c!=='photos'&&o[c]&&typeof o[c]==='object')for(const id of Object.keys(o[c])){const q=o[c][id];if(!/^[\w-]{1,80}$/.test(id)||!q||typeof q!=='object')continue;
+    const v=clean(NORM[c](q)),old=Object.hasOwn(D[c],id)?D[c][id]:null;
+    if(old){if(JSON.stringify(clean(NORM[c](old)))!==JSON.stringify(v))dif.push([c,id,v]);continue}
+    const w=c==='workouts'&&!v.e&&live?ended(v):v;if(w)add.push([c,id,w])}
+  const go=l=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
+    toast(!l.length?'Nothing new in this backup':n?pl(n,'workout')+' loaded':'Backup loaded',l.length?()=>{for(const q of was)write(...q);render()}:null)};
+  if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif]);
+  const n=dif.filter(q=>q[0]==='workouts').length,m=dif.length-n;
+  push(sAsk(n?`${pl(n,'workout')} ${n>1?'are':'is'} different here`:'Some things are different here',`${n?`The backup has another version of ${n>1?'them':'it'}${m?', and of some plans or settings':''}.`:'The backup has another version of some plans, settings or measurements.'} If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
+    [['Keep mine',()=>{go(add);if(!add.length)toast('Kept yours. Nothing else to add')}],['Use the backup',()=>go([...add,...dif])]]))}
+
 /* ---------- the phone's own Back button, in the phone version only ----------
    Each open sheet, a workout and any tab but Train is one step in. The browser's history is kept at the same depth, so Back always undoes the last step and only leaves from Train. */
 const deep=()=>S.dlg.length+(S.w?1:0)+(S.tab!=='train'?1:0),at0=()=>history.state?.gym||0;
@@ -1108,7 +1134,7 @@ const sSuper=xi=>()=>{const w=D.workouts[S.w];return dh('Superset with')+`<div c
 function sPick(title,cb){let q='',g='';const rows=()=>{const used={};for(const w of done().slice(-30))for(const e of w.x)used[e.id]=(used[e.id]||0)+1;const s=q.trim(),{l:fit,score}=find(allEx().filter(x=>has(x)&&(!g||x.m===g)),s),l=fit.sort((a,b)=>score(b)-score(a)||(used[b.id]||0)-(used[a.id]||0));
     return l.map(x=>`<button class="li" data-a="pick" data-v="${esc(x.id)}"><span class="t"><strong>${esc(x.n)}</strong><span>${GRP[x.m]}${x.q==='own'?', yours':', '+x.q}</span></span>${svg('plus')}</button>`).join('')+`<button class="li" data-a="newex">${svg('pencil')}<span class="t"><strong>${s?`Create “${esc(q.trim())}”`:'Create your own exercise'}</strong><span>If it isn’t listed</span></span></button><button class="li" data-a="kit">${svg('dumbbell')}<span class="t"><strong>Machines in my gym</strong><span>${cfg().off.length?pl(cfg().off.length,'machine')+' removed, so '+(cfg().off.length>1?'their':'its')+' exercises are hidden':'Remove any your gym doesn’t have'}</span></span></button>`};
   const f=()=>dh(title)+`<div class="sh" style="min-height:70vh;align-content:start"><input type="search" id="pq" placeholder="Search exercises" aria-label="Search exercises" value="${esc(q)}"><div class="chips">${Object.entries(GRP).map(([k,n])=>`<button data-a="grp" data-v="${k}" aria-pressed="${k===g}">${n}</button>`).join('')}</div><div id="pl">${rows()}</div></div>`;
-  f.q=v=>{q=v;$('pl').innerHTML=rows()};f.g=v=>{g=g===v?'':v;document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===g));$('pl').innerHTML=rows()};f.cb=cb;f.name=()=>q.trim();return f}
+  f.q=v=>{q=v;$('pl').innerHTML=rows()};f.g=v=>{g=g===v?'':v;document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===g));$('pl').innerHTML=rows()};f.cb=cb;f.typed=()=>q.trim();return f}
 function sNewex(name){const n={n:name,m:'chest',t:'w'};const keep=()=>{const i=$('xn');if(i)n.n=i.value};const f=()=>dh('Create an exercise')+`<div class="sh"><label class="f"><span>Name</span><input type="text" id="xn" maxlength="60" value="${esc(n.n)}"></label><div><h3 style="margin-bottom:8px">What you record</h3><div class="acts">${Object.entries(TYPES).map(([k,t])=>`<button class="tog" data-a="nx" data-v="${k}" data-i="t" aria-pressed="${n.t===k}">${t}</button>`).join('')}</div></div>${n.t==='c'?'':`<div><h3 style="margin-bottom:8px">Main muscle</h3><div class="acts">${Object.entries(MUS).map(([k,t])=>`<button class="tog" data-a="nx" data-v="${k}" data-i="m" aria-pressed="${n.m===k}">${t}</button>`).join('')}</div></div>`}<button class="solid" data-a="nxsave">Create</button></div>`;f.set=(k,v)=>{keep();n[k]=v;draw()};f.save=()=>{keep();n.n=n.n.trim();if(!n.n)return null;const id='own-'+uid();write('exercises',id,{n:n.n,m:n.t==='c'?'cardio':n.m,t:n.t,i:2.5,own:1});return id};return f}
 function sRoutine(id){const r=id?clone(D.routines[id]):{n:'',c:Object.keys(COL)[Object.keys(D.routines).length%8],o:Math.max(0,...Object.values(D.routines).map(x=>x.o))+1,x:[]};
   const pm=(i,k,v,l)=>`<div>${l?`<span>${l}</span>`:''}<button class="ib" data-a="rq" data-v="${i}" data-i="-${k}" aria-label="Less">${svg('minus')}</button><b>${v}</b><button class="ib" data-a="rq" data-v="${i}" data-i="+${k}" aria-label="More">${svg('plus')}</button></div>`;
@@ -1150,6 +1176,8 @@ const sSet=()=>{const c=cfg(),t=(k,n,d)=>`<button class="li" data-a="set" data-v
 
 /* ---------- messages, celebration, timer ---------- */
 let tt=0,undo=null;
+/* an undo from before the workout ended, or from before the example was shown, no longer fits */
+const noUndo=()=>{undo=null;$('toast').hidden=true};
 function toast(m,u){const t=$('toast');t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);undo=u;if(u){const b=document.createElement('button');b.dataset.a='undo';b.textContent='Undo';t.append(b)}(dlg.open?dlg:document.body).append(t);t.hidden=false;mv(t,[{opacity:0,transform:'translate(-50%,24px) scale(.96)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:T.base});clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,u?6000:2800)}
 dlg.addEventListener('close',()=>{if(dlg.contains($('toast')))document.body.append($('toast'))});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1319,20 +1347,20 @@ const A={...COACH,
   rmex(v){v=+v;S.ask=null;const id=S.w,old=clone(D.workouts[id]);mut(w=>w.x.splice(v,1));if(S.cur>v||S.cur>=D.workouts[id].x.length)S.cur=Math.max(0,S.cur-1);S.dr={};S.ed=null;shut();render();toast('Exercise removed',()=>{write('workouts',id,old);S.dr={}})},
   hist(v){push(sHist(v))},hk(v){S.dlg.at(-1).hk(v);draw()},exset(v){push(sExset(v))},
   exsave(v){const x=exo(v),o=D.exercises[v]||{n:x.n,m:x.m,t:x.t,i:x.i};write('exercises',v,{...o,n:$('xn')?.value.trim()||o.n,note:$('xo').value.trim(),...($('xr')?{rest:Math.round(val($('xr').value,900))}:{}),...($('xi')?{i:val($('xi').value,100)||x.i}:{})});back();render();toast('Saved')},
-  pick(v){S.dlg.at(-1).cb(v)},grp(v){S.dlg.at(-1).g(v)},newex(){push(sNewex(S.dlg.at(-1).name()))},nx(v,i){S.dlg.at(-1).set(i,v)},nxsave(){const f=S.dlg.at(-1),id=f.save();if(!id){toast('Give it a name first');return}S.dlg.pop();(f.cb||S.dlg.at(-1).cb)(id)},
+  pick(v){S.dlg.at(-1).cb(v)},grp(v){S.dlg.at(-1).g(v)},newex(){push(sNewex(S.dlg.at(-1).typed()))},nx(v,i){S.dlg.at(-1).set(i,v)},nxsave(){const f=S.dlg.at(-1),id=f.save();if(!id){toast('Give it a name first');return}S.dlg.pop();(f.cb||S.dlg.at(-1).cb)(id)},
   routine(v){push(sRoutine(v))},rc(v){const f=S.dlg.at(-1);f.r.n=$('rn').value;f.r.c=v;draw()},
   rq(v,i){const f=S.dlg.at(-1),e=f.r.x[v],k=i[1],t=exo(e.id).t,d=(i[0]==='-'?-1:1)*(k!=='s'&&t==='t'?5:1);f.r.n=$('rn').value;e[k]=Math.max(1,Math.min(k==='s'?20:300,e[k]+d));if(e.h<e.l)k==='l'?e.h=e.l:e.l=e.h;if(t==='c')e.h=e.l;draw()},
   rm(v,i){const x=S.dlg.at(-1).r.x;S.dlg.at(-1).r.n=$('rn').value;const[e]=x.splice(+v,1);if(+i)x.splice(+v+ +i,0,e);draw()},
   rad(){const f=S.dlg.at(-1);f.r.n=$('rn').value;push(sPick('Add an exercise',id=>{f.r.x.push(ent(id));back()}))},rsave(){S.dlg.at(-1).save()},rdel(v){const o=D.routines[v];write('routines',v,null);shut();render();toast('Routine deleted',()=>write('routines',v,o))},
   bar(v){const f=S.dlg.at(-1);if(f.set){const s=draft(S.cur);f.bar=s.b=+v;if(s.k<s.b)s.k=s.b;render()}else write('meta','settings',{...cfg(),bar:+v});draw()},plate(v){const c=cfg();v=+v;write('meta','settings',{...c,plates:c.plates.includes(v)?c.plates.filter(p=>p!==v):[...c.plates,v]});draw()},
   set(v){const c=cfg();write('meta','settings',{...c,[v]:c[v]?0:1});draw()},goal(v){const c=cfg();write('meta','settings',{...c,goal:Math.max(1,Math.min(7,c.goal+ +v))});draw();render()},
-  async finish(v){const id=S.w,w=D.workouts[id];if(!w.x.some(e=>e.l2.length)){toast('Log a set first, or discard the workout below');return}
+  async finish(v){noUndo();const id=S.w,w=D.workouts[id];if(!w.x.some(e=>e.l2.length)){toast('Log a set first, or discard the workout below');return}
     const lf=leftOf(w),no=lf.filter(e=>!started(e)).length;if(v!=='ok'&&lf.length){push(sAsk(no?`${pl(no,'exercise')} left`:'Some sets are left',no?'Finish anyway? Only what you’ve logged is saved.':`You have ${pl(lf.reduce((n,e)=>n+e.s-work(e).length,0),'planned set')} still to do. Finish anyway?`,[['Keep going',shut],['Finish workout',()=>{shut();A.finish('ok')}]]));return}
     S.last={id,w:clone(w)};
     const l=Math.max(...w.x.flatMap(e=>e.l2.map(s=>s.at))),n=Date.now(),all=w.x.every(e=>work(e).length>=e.s);mut(w=>{w.e=n-l>72e5?l:n;w.ru=0;w.x=w.x.filter(e=>e.l2.length)});S.w=null;S.dr={};S.ed=null;S.tab='train';sleep();render();
     let tk='';if(hab&&cfg().hab&&!real)try{tk=await hab.tick(D.workouts[id].d)}catch{}render();const g=gains(id);S.fin=1;push(sEnd(id,tk,g,all));finale(g);setTimeout(()=>{if(dlg.open)burst(g?.ups.length||g?.b.l>g?.a.l?70:wPbs(id,D.workouts[id]).length?50:26)},calm.matches?0:T.slow)},
   asr(v){const w=D.workouts[v],id=uid();push(sRoutine());const f=S.dlg.at(-1);f.r.n=w.n==='Workout'?'':w.n;f.r.x=w.x.map(e=>plain(e,w.r));draw()},
-  delw(){const id=S.w,o=clone(D.workouts[id]);write('workouts',id,null);S.w=null;S.dr={};S.ed=null;sleep();render();toast(o.e?'Workout deleted':'Workout discarded',()=>write('workouts',id,o))},
+  delw(){const id=S.w,o=clone(D.workouts[id]);write('workouts',id,null);S.w=null;S.dr={};S.ed=null;sleep();render();toast(o.e?'Workout deleted':'Workout discarded',()=>write('workouts',id,!o.e&&liveW()?ended(o):o))},
   detail(v){push(sDetail(v))},editw(v){S.w=v;S.cur=0;S.ed=null;S.dr={};shut();render()},again(v){const w=D.workouts[v];begin({n:w.n,c:w.c,r:w.r,x:w.x.map(e=>plain(e,w.r))})},
   mon(v){const d=par(S.mon+'-15');d.setMonth(d.getMonth()+ +v);S.mon=key(d).slice(0,7);render()},past(){push(sPast)},pastgo(v){const d=$('pd').value;if(!isD(d)||d>today()){toast('Choose a date up to today');return}begin(from(v),d)},
   mw(v){S.mw=v;render()},bm(v){S.bm=v;const x=document.querySelector('.seg').scrollLeft;render();document.querySelector('.seg').scrollLeft=x},
@@ -1342,7 +1370,8 @@ const A={...COACH,
   /* finished too soon: the whole workout comes back, with the exercises that were still to do */
   unfinish(){const o=S.last;if(!o)return;S.last=null;S.fin=0;write('workouts',o.id,{...o.w,e:0,ru:0});S.w=o.id;S.cur=curOf(o.w);S.dr={};S.ed=null;shut();render();keep();wake();toast('Your workout is open again')},
   async export(){try{await dl.save({filename:'gym-backup-'+today()+'.json',data:JSON.stringify({app:'gym',v:1,...Object.fromEntries(COLS.filter(c=>c!=='photos').map(c=>[c,D[c]]))})});pref.set('bk',today());toast('Backed up');if(S.dlg.length)draw();if(!S.w)render()}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The backup was not saved')}},
-  demo(){if(real){D=real;real=null}else{real=D;D=demo()}rev++;S.w=null;S.dr={};S.ed=null;S.tab='train';S.at=null;shut();render()}};
+  demo(){noUndo();if(real){D=real;real=null}else{real=D;D=demo()}rev++;S.w=null;S.dr={};S.ed=null;S.tab='train';S.at=null;shut();render()}};
+document.addEventListener('click',twice,true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v??'',b.dataset.i,b)});
 /* typing goes straight into the set being logged, without redrawing */
 /* only a finger, mouse, wheel or arrow key on the dial changes the weight, never the page putting the dial in place */
@@ -1369,7 +1398,7 @@ document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='wn')mut(w=>w.note=t.value.slice(0,2000));
   else if(t.id==='wd'){if(isD(t.value)&&t.value<=today()){mut(w=>{const g=w.e-w.s,o=new Date(w.s),n=par(t.value);n.setHours(o.getHours(),o.getMinutes());w.d=t.value;w.s=+n;w.e=w.s+g});render()}}
   else if(t.id==='pf'&&t.files[0]){const f=t.files[0];toast('Saving your photo');try{const b=await shrink(f),ref=await ph.add(b);write('photos',uid(),{d:today(),ref,at:Date.now()});t.blur();render();toast('Photo saved')}catch{toast('That photo could not be saved')}}
-  else if(t.id==='bf'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(o.app!=='gym')throw 0;let n=0;for(const c of COLS)if(c!=='photos'&&o[c]&&typeof o[c]==='object')for(const id of Object.keys(o[c]))if(/^[\w-]{1,80}$/.test(id)&&o[c][id]&&typeof o[c][id]==='object'){write(c,id,o[c][id]);if(c==='workouts')n++}t.blur();shut();render();toast(pl(n,'workout')+' loaded')}catch{toast('That is not a gym backup file')}}});
+  else if(t.id==='bf'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(o.app!=='gym')throw 0;t.blur();loadIn(o)}catch{toast('That is not a gym backup file')}}});
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const q=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*q;c.height=i.naturalHeight*q;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
 
 /* ---------- example data, kept apart from the real log and never saved ---------- */

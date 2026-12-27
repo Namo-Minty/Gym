@@ -47,6 +47,32 @@ function find(l,q){const w=words(q);if(!w.length)return{l,score:()=>0};
 /* what an exercise is, which muscles do the work and what to look for */
 const sHow=id=>()=>{const x=exo(id),o=x.o.map(m=>GRP[m].toLowerCase());return dh(esc(x.n))+`<div class="sh"><p class="how">${howTo(id)||'You made this one, so there is no guide for it. Add a note to yourself instead.'}</p>${x.m in MUS?`<div>${figure(m=>m===x.m?'var(--chart)':x.o.includes(m)?'color-mix(in srgb,var(--chart) 45%,var(--card))':null,0,'Muscles it works')}<p style="text-align:center"><b>${MUS[x.m]}</b>${o.length?`<span class="dim">, helped by ${o.join(' and ')}</span>`:''}</p></div>`:''}${x.st&&Object.hasOwn(KITN,x.st)?`<p><b>Look for:</b> ${KITN[x.st].toLowerCase()}</p>`:''}<button class="quiet" data-a="exset" data-v="${esc(id)}">${svg('pencil')}${x.note?'Change your note':'Add a note to yourself'}</button></div>`};
 
+/* ---------- a tap that lands twice ----------
+   These save or start something, so a second tap straight after is dropped, whatever is under the finger by then. Nothing else is slowed down. */
+const ONCE='log finish answer addprog plan solo demo picdel begin again pastgo use pick nxsave rsave gsave msave delset delw rdel gdel unfinish export share'.split(' ');
+let tap={t:-1e9};
+function twice(e){const a=e.target.closest?.('[data-a]')?.dataset.a,n=performance.now(),near=e.detail>0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<40;
+  if(n-tap.t<500&&(tap.one&&(a===tap.a||near)||near&&e.target===dlg)){e.preventDefault();e.stopPropagation();return}
+  if(a)tap={t:n,a,one:ONCE.includes(a),x:e.clientX,y:e.clientY}}
+
+/* only one workout can be open at a time, so one that comes back beside another is ended at its last set, or left out if it has none */
+const ended=w=>{const at=w.x.flatMap(e=>e.l2.map(s=>s.at));return at.length?{...w,e:Math.max(w.s+1,...at),ru:0,x:w.x.map(e=>({...e,t0:0}))}:null};
+
+/* ---------- loading a backup ----------
+   What is missing is added. Anything that differs from what is here is only replaced when they say so, and either way it can be undone. */
+function loadIn(o){
+  const add=[],dif=[],live=liveW();
+  for(const c of COLS)if(c!=='photos'&&o[c]&&typeof o[c]==='object')for(const id of Object.keys(o[c])){const q=o[c][id];if(!/^[\w-]{1,80}$/.test(id)||!q||typeof q!=='object')continue;
+    const v=clean(NORM[c](q)),old=Object.hasOwn(D[c],id)?D[c][id]:null;
+    if(old){if(JSON.stringify(clean(NORM[c](old)))!==JSON.stringify(v))dif.push([c,id,v]);continue}
+    const w=c==='workouts'&&!v.e&&live?ended(v):v;if(w)add.push([c,id,w])}
+  const go=l=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
+    toast(!l.length?'Nothing new in this backup':n?pl(n,'workout')+' loaded':'Backup loaded',l.length?()=>{for(const q of was)write(...q);render()}:null)};
+  if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif]);
+  const n=dif.filter(q=>q[0]==='workouts').length,m=dif.length-n;
+  push(sAsk(n?`${pl(n,'workout')} ${n>1?'are':'is'} different here`:'Some things are different here',`${n?`The backup has another version of ${n>1?'them':'it'}${m?', and of some plans or settings':''}.`:'The backup has another version of some plans, settings or measurements.'} If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
+    [['Keep mine',()=>{go(add);if(!add.length)toast('Kept yours. Nothing else to add')}],['Use the backup',()=>go([...add,...dif])]]))}
+
 /* ---------- the phone's own Back button, in the phone version only ----------
    Each open sheet, a workout and any tab but Train is one step in. The browser's history is kept at the same depth, so Back always undoes the last step and only leaves from Train. */
 const deep=()=>S.dlg.length+(S.w?1:0)+(S.tab!=='train'?1:0),at0=()=>history.state?.gym||0;
