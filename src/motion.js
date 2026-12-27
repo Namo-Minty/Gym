@@ -38,7 +38,7 @@ let was={};
 function peek(m){if(calm.matches)return;const n=$('nav').querySelector('[aria-current]'),d=m.querySelector('.ex.on');
   was={at:S.at,seg:marks(m),len:lens(m),nl:n?.offsetLeft,nw:n?.offsetWidth,mon:S.shown,ex:[...m.querySelectorAll('.ex')].map(e=>e.getBoundingClientRect().top),cur:d&&[...m.querySelectorAll('.ex')].indexOf(d),h:d?.querySelector('h2')?.textContent,tot:$('tot')?.textContent,lq:m.querySelector('.log-s .lq')?.dataset.l,dial:Object.fromEntries([...m.querySelectorAll('.dial')].map(e=>[e.id,e.scrollLeft]))}}
 /* the view moves in on the shaker, from the whole bottle to its lid */
-const zoomIn=(r,from,at=0)=>{mv(r.querySelector('.zc'),[{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:T.story,easing:'linear',delay:at});mv(r.querySelector('.log-s'),[{transform:`scale(${from})`},{transform:'none'}],{duration:T.story,easing:INOUT,delay:at})};
+const zoomIn=(r,from,at=0)=>{mv(r.querySelector('.zc'),[{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:T.story,easing:'linear',delay:at});mv(r.querySelector('.log-s'),[{transform:`scale(${from})`},{transform:'none'}],{duration:T.story+120,easing:'cubic-bezier(.4,0,.2,1.35)',delay:at})};
 const place=a=>TABS.findIndex(t=>t[0]===a);
 function settleIn(m){S.shown=S.mon;if(calm.matches)return;const o=was,at=S.at,fx=S.fx;S.fx=null;
   if(!S.w)glide($('nav').querySelector('[aria-current]'),o.nl,o.nw);
