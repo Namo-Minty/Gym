@@ -153,3 +153,9 @@ input[type=text],input[type=date],input[type=search],textarea,select{width:100%;
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 @media(max-width:350px){.zc .bn{padding:0 6px;max-width:calc(min(var(--nk),100%) - 10px)}.zc .pr{gap:5px}.zc .pr .sm-i[type=text]{width:62px}}
 @media(max-width:350px){.qbox .hd h2{font-size:21px}.qbox .hd .dim{white-space:nowrap}}
+
+/* the four extras: taken, superset, next time, recovery */
+.tk{flex:none;min-height:40px;padding:0 13px;border-radius:20px;border:2px solid var(--line);font-weight:600;font-size:14.5px}.ssl{display:flex;align-items:center;gap:7px;font-weight:600;font-size:15px;margin:-2px 0 6px}.ssl svg{width:17px;height:17px}
+.zc .nx{color-scheme:dark;background:var(--hd);color:var(--ink);padding:9px 18px;text-align:center}
+.link{display:flex;align-items:center;gap:7px;margin:-6px auto;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;color:var(--dim)}.link svg{width:17px;height:17px}.link[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,var(--deep))}
+.qbox .fig svg{height:220px}.rrs{display:grid;gap:9px;padding:12px 6px 0}.rr{display:flex;gap:11px}.rr i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:3px}.rr p{line-height:1.35;font-size:15.5px}.rr b{display:block;font-weight:600}.rr span{color:var(--dim)}.rn{font-size:14px;padding:11px 6px 0}
