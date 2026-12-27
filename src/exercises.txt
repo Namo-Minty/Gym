@@ -100,3 +100,15 @@ Cable hip abduction|glutes||w|cable|1.25|0|cable|cable-hip-abduction
 TRX row|back|biceps|b|TRX|0|0|trx|trx-row
 Battle ropes|shoulders|core|t|ropes|0|0|ropes|battle-ropes
 Stepper|cardio||c|machine|0|0|stepper|stepper
+Dumbbell squat|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-squat
+Dumbbell deadlift|back|hamstrings,glutes|w|dumbbell|2|1|dumbbell|dumbbell-deadlift
+Dumbbell Romanian deadlift|hamstrings|glutes,back|w|dumbbell|2|1|dumbbell|dumbbell-romanian-deadlift
+Dumbbell hip thrust|glutes|hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-hip-thrust
+Dumbbell glute bridge|glutes|hamstrings|w|dumbbell|2|0|dumbbell|dumbbell-glute-bridge
+Dumbbell skull crushers|triceps||w|dumbbell|1|0|dumbbell|dumbbell-skull-crushers
+Close-grip dumbbell press|triceps|chest,shoulders|w|dumbbell|2|1|dumbbell|close-grip-dumbbell-press
+Dumbbell upright row|shoulders|back|w|dumbbell|1|0|dumbbell|dumbbell-upright-row
+Dumbbell preacher curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-preacher-curl
+Barbell shrugs|back||w|barbell|2.5|0|barbell|barbell-shrugs
+Barbell lunges|quads|glutes,hamstrings|w|barbell|2.5|1|barbell|barbell-lunges
+Barbell Bulgarian split squat|quads|glutes|w|barbell|2.5|1|barbell|barbell-bulgarian-split-squat
