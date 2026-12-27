@@ -15,7 +15,7 @@ BODY='''</head><body>
 <nav id="nav" aria-label="Views"><div></div></nav>
 <dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status" hidden></div>
 '''
-app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*PROGS*/',r('programmes.js'))
+app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js'))
 js='<script>\nconst IC='+json.dumps(icons)+';\nconst ANA='+r('anatomy.json')+';\nconst EXS=`'+r('exercises.txt')+'`;\n</script>\n<script>\n'+app+'</script>\n</body></html>\n'
 css='<style>\n'+r('style.css')+'</style>\n'
 (a/'index.html').write_text(HEAD+'<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400..900;1,600..900&display=swap">\n'+css+BODY+js)
