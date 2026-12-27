@@ -37,18 +37,20 @@ const lens=r=>[...r.querySelectorAll('.pb2 i,.mus i')].map(e=>parseFloat(e.style
 let was={};
 function peek(m){if(calm.matches)return;const n=$('nav').querySelector('[aria-current]'),d=m.querySelector('.ex.on');
   was={at:S.at,seg:marks(m),len:lens(m),nl:n?.offsetLeft,nw:n?.offsetWidth,mon:S.shown,ex:[...m.querySelectorAll('.ex')].map(e=>e.getBoundingClientRect().top),cur:d&&[...m.querySelectorAll('.ex')].indexOf(d),h:d?.querySelector('h2')?.textContent,tot:$('tot')?.textContent,lq:m.querySelector('.log-s .lq')?.dataset.l,dial:Object.fromEntries([...m.querySelectorAll('.dial')].map(e=>[e.id,e.scrollLeft]))}}
+/* the view moves in on the shaker, from the whole bottle to its lid */
+const zoomIn=(r,from,at=0)=>{mv(r.querySelector('.zc'),[{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:T.story,easing:'linear',delay:at});mv(r.querySelector('.log-s'),[{transform:`scale(${from})`},{transform:'none'}],{duration:T.story,easing:INOUT,delay:at})};
 const place=a=>TABS.findIndex(t=>t[0]===a);
 function settleIn(m){S.shown=S.mon;if(calm.matches)return;const o=was,at=S.at,fx=S.fx;S.fx=null;
   if(!S.w)glide($('nav').querySelector('[aria-current]'),o.nl,o.nw);
   if(o.at!==at){const to=place(at),fr=place(o.at),x=fr>=0&&to>=0?Math.sign(to-fr)*28:0,y=x||(fr<0&&o.at&&!S.w)?0:16,dx=x||(y?0:-28);let i=0;
     if(S.w&&o.at)wash();for(const e of m.querySelectorAll('.band .top h1,.band .in'))slide(e,i++,dx,0);for(const e of[...m.children].flatMap(e=>e.matches('.ex.on')?[...e.children]:e))if(!e.matches('.band,.wt,.demo')&&inView(e))slide(e,i++,dx,y);
-    fill(m);return}
+    fill(m);if(S.w)zoomIn(m,.5,o.at?260:0);return}
   reglide(m,o.seg);relen(m,o.len);
   if(at==='history'&&o.mon&&o.mon!==S.mon){const x=S.mon>o.mon?28:-28;slide(m.querySelector('.top h1'),0,x);slide(m.querySelector('.cal'),0,x);[...m.querySelectorAll('.li')].slice(0,8).forEach((e,i)=>slide(e,i+1,x))}
   if(S.w)queueMicrotask(()=>{const l=[...m.querySelectorAll('.ex')],on=m.querySelector('.ex.on'),k=l.indexOf(on),same=k===o.cur&&on?.querySelector('h2')?.textContent===o.h;
     /* the list closes one exercise and opens the next, so every row travels from where it was */
     l.forEach((e,i)=>{const d=o.ex[i]-e.getBoundingClientRect().top;if(Math.abs(d)>1&&Math.abs(d)<innerHeight*1.5)mv(e,[{transform:`translateY(${d}px)`},{transform:'none'}],{duration:T.smooth})});
-    if(on&&!same)[...on.children].slice(1).forEach((e,i)=>slide(e,i+1,0,12));
+    if(on&&!same){[...on.children].slice(1).forEach((e,i)=>slide(e,i+1,0,12));zoomIn(on,.8)}
     if(on&&same){if(o.tot)roll($('tot'),o.tot);if(!fx)on.querySelectorAll('.dial').forEach(d=>{const a=o.dial[d.id],b=d.scrollLeft;if(a!=null&&Math.abs(a-b)>TICK/2&&d!==turning){d.scrollLeft=a;d.scrollTo({left:b,behavior:'smooth'})}})}
     const q=on?.querySelector('.log-s .lq');if(same&&q&&o.lq!=null&&o.lq!==q.dataset.l){pour(q,lvY(+o.lq));if(fx==='set')mv(on.querySelector('.log-s'),[0,-2.4,2.2,-1.6,1,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:T.slow+80,easing:'ease-in-out'})}
     if(fx==='set'&&on){const c=[...on.querySelectorAll('.set.ok')].at(-1);pop(c);c?.querySelectorAll('svg *').forEach(p=>trace(p,160));mv(on.querySelector('.set.cur'),[{opacity:.2},{opacity:1}],{delay:200});if(!on.querySelector('.log'))slide(on.querySelector('.acts'),2,0,12)}})}
