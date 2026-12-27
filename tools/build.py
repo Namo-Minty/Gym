@@ -12,7 +12,7 @@ HEAD='''<!DOCTYPE html>
 BODY='''</head><body>
 <main id="main"></main>
 <div id="ask" hidden></div>
-<div id="rest" hidden><i></i><div><b><span id="rt"></span><small id="rs"></small></b><button id="rm" data-a="rest" data-v="-15">-15 s</button><button id="rp" data-a="rest" data-v="15">+15 s</button><button data-a="rest" data-v="0">Skip</button></div></div>
+<div id="rest" hidden><i></i><div><b><span id="rt"></span><small id="rs"></small></b><span id="ra" hidden></span><button id="rm" data-a="rest" data-v="-15">-15 s</button><button id="rp" data-a="rest" data-v="15">+15 s</button><button data-a="rest" data-v="0">Skip</button></div></div>
 <nav id="nav" aria-label="Views"><div></div></nav>
 <dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status" hidden></div>
 '''

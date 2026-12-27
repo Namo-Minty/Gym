@@ -1,10 +1,10 @@
 /* ---------- coaching: how hard sets felt, stalled lifts, easy weeks, targets and the weekly recap ----------
    Everything here is worked out from the log. Only the targets, the easy week's start and each set's effort (ef) are saved. */
 const FEEL=['','Easy','Just right','Hard'],asks=(e,x,s)=>!!cfg().eff&&'wba'.includes(x.t)&&!e.ez&&!s.w&&!s.dr;
-const feelRow=(t,on)=>`<div class="ef" role="group" aria-label="How hard was the set?"><span>${t}</span>${[1,2,3].map(i=>`<button data-a="feel" data-v="${i}" aria-pressed="${on===i}">${FEEL[i]}</button>`).join('')}</div>`;
-/* one tap after a set, in a strip above the rest timer. It goes once tapped, when the rest ends, or when the next set is logged */
-function asking(){const el=$('ask'),q=S.ask,w=S.w&&D.workouts[S.w],s=q&&q.w===S.w&&w?.x[q.xi]?.l2[q.si],on=!!s&&!s.ef&&!S.ed&&(Date.now()<Math.max(q.at+45e3,w.ru||0)),was=!el.hidden;if(on){const h=feelRow(q.xi===S.cur?'That set was':esc(exo(w.x[q.xi].id).n)+' was',0);if(el.h!==h||!was)el.innerHTML=el.h=h}
-  if(was===on)return;el.hidden=!on;if(on)mv(el,[{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{easing:DRAWER})}
+const feelRow=(t,on)=>`<div class="ef" role="group" aria-label="How hard was the set?">${t?`<span>${t}</span>`:''}${[1,2,3].map(i=>`<button data-a="feel" data-v="${i}" aria-pressed="${on===i}">${FEEL[i]}</button>`).join('')}</div>`;
+/* one tap after a set. It takes the place of the rest timer's buttons, so it covers nothing, or gets its own strip when there is no rest. It goes once tapped, or after 45 seconds */
+function asking(){const q=S.ask,w=S.w&&D.workouts[S.w],s=q&&q.w===S.w&&w?.x[q.xi]?.l2[q.si],n=Date.now(),on=!!s&&!s.ef&&!S.ed&&n<q.at+45e3,t=on?q.xi===S.cur?'That set was':exo(w.x[q.xi].id).n+' was':'',rest=on&&w.ru>n,a=$('ra'),b=$('ask');S.q=rest?t:'';$('rest').classList.toggle('q',rest);
+  for(const[el,go]of[[a,rest],[b,on&&!rest]]){const was=!el.hidden;if(go&&(el.h!==t||!was)){el.h=t;el.innerHTML=feelRow(el===a?'':esc(t),0)}if(was===go)continue;el.hidden=!go;if(go)mv(el,[{transform:el===a?'translateY(14px)':'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{easing:DRAWER})}}
 /* what the last set says about the next one */
 function nowTip(e,x){const l=work(e).at(-1);if(!l?.ef||e.ez||work(e).length>=e.s)return null;const st=fine(x)?1:x.i||2.5,g=asst(x)?-1:1;
   if(l.ef===1&&l.r>=(x.t==='w'?e.l:e.h)){const k=Math.max(0,l.k+st*g);if(k===l.k)return null;return{k,r:l.r,up:1,now:1,b:asst(x)?`Try ${num(k)} kg of help`:`Try ${x.t==='b'?'+':''}${num(k)} kg`,y:'That set was easy'}}
@@ -61,16 +61,20 @@ const sTarget=id=>()=>{const x=exo(id),g=D.targets[id],h=heavy(id).at(-1)?.l||[]
   ${x.t==='w'?dial('gk',x.q==='dumbbell'?'Each dumbbell, kg':'Weight, kg',d.k,st,topOf(x)*1.5)+b('gr','Reps',d.r,1):x.t==='b'?b('gr','Reps',d.r,1)+b('gk','Added weight, kg',d.k,st):asst(x)?b('gk','Help, kg',d.k,st)+b('gr','Reps',d.r,1):x.t==='t'?b('gt','Seconds',d.t,5):b('gd','Distance, km',d.d,.5)}
   <label class="f"><span>Reach it by</span><input type="date" id="gy" min="${add(today(),1)}" value="${d.by<=today()?add(today(),56):d.by}"></label><button class="solid" data-a="gsave" data-v="${esc(id)}">${g?'Save changes':'Set target'}</button>${g?`<button class="quiet bad" data-a="gdel" data-v="${esc(id)}">Remove target</button>`:''}</div>`};
 
+/* ---------- Train's extras fold away. Each stays as it was left ---------- */
+const fold=(k,t,y,pic,body)=>`<details class="qbox fold" data-f="${k}" ${pref.get('open-'+k)==='1'?'open':''}><summary>${pic}<span class="t"><strong>${t}</strong><span>${y}</span></span>${svg('chevron-right')}</summary><div>${body}</div></details>`;
+document.addEventListener('click',e=>{const s=e.target.closest('.fold>summary');if(!s)return;const d=s.parentNode;pref.set('open-'+d.dataset.f,d.open?'':'1');if(!d.open)d.addEventListener('toggle',()=>{if(calm.matches)return;slide(d.lastElementChild,0,0,-10);fill(d.lastElementChild)},{once:true})});
 /* ---------- things worth knowing, on Train ---------- */
 S.hid={};const hush=(k,n)=>{if(S.hid[(real?'d':'')+k])return true;if(real)return false;const d=pref.get('hide-'+k);return!!d&&isD(d)&&gap(d,today())<n};
 const inRt=id=>Object.values(D.routines).filter(r=>r.x.some(e=>e.id===id)),fresher=id=>{const l=inRt(id);if(!l.length)return null;const not=l.flatMap(r=>r.x.map(e=>e.id));return twin(id)&&!not.includes(twin(id))?twin(id):backup(id,not)};
 const recapDue=()=>{const d=(par(today()).getDay()+6)%7,m=d===6?mond(today()):d<3?add(mond(today()),-7):null;return m&&weekN(m).length&&!hush('wk-'+m,30)?m:null};
-function headsUp(){const o=[],row=(i,t,y,b)=>o.push(`<div class="al"><i class="qk">${svg(i)}</i><div><b>${t}</b><p>${y}</p><div class="acts">${b}</div></div></div>`),no=k=>`<button class="quiet" data-a="hush" data-v="${esc(k)}">Not now</button>`,m=recapDue(),n=easyLeft(),t=n?null:tired();
+function headsUp(){const o=[],ts=[],row=(i,t,y,b)=>ts.push(t)&&o.push(`<div class="al"><i class="qk">${svg(i)}</i><div><b>${t}</b><p>${y}</p><div class="acts">${b}</div></div></div>`),no=k=>`<button class="quiet" data-a="hush" data-v="${esc(k)}">Not now</button>`,m=recapDue(),n=easyLeft(),t=n?null:tired();
   if(m){const w=weekN(m),p=w.reduce((a,q)=>a+wPbs(q.id,q).length,0);row('trophy','Your week is ready',`${pl(w.length,'session')}${p?' and '+pl(p,'personal best'):''}, on a card you can share.`,`<button class="solid" data-a="recap" data-v="${m}">See my recap</button>${no('wk-'+m)}`)}
+  if(bkDue()){row('share','Back up your workouts',`${lastBk()?'Your last backup was '+ago(lastBk()):'Everything is kept only on this phone'}. One tap saves it all to a file, except photos.`,`<button class="solid" data-a="export">Back up now</button>${no('bk')}`)}
   if(n)row('flame',`Easy week, ${pl(n,'day')} left`,'Workouts you start have about half the sets, at a lighter weight. Your normal plan comes back by itself.','<button class="quiet" data-a="easy" data-v="">End it early</button>');
   else if(t&&!hush('rest',14))row('flame','Time for an easier week?',t+' Half the sets at a lighter weight for seven days can help you come back stronger.',`<button class="solid" data-a="easy" data-v="1">Start an easy week</button>${no('rest')}`);
   if(!n)for(const f of flats().filter(f=>!hush('fl-'+f.id,21)&&inRt(f.id).length).slice(0,2)){const x=exo(f.id),to=fresher(f.id),a=aim({...ent(f.id),...inRt(f.id)[0].x.find(e=>e.id===f.id)},x);row('chart-line',esc(x.n)+' has stalled',`No better in your last ${f.n} sessions, since ${fd(f.d)}. ${a?.back?`Next time, drop back to ${num(a.k)} kg and build up again`:'Try an extra set each time'}${to?', or swap it for a few weeks':''}.`,`${to?`<button class="solid" data-a="freshen" data-v="${esc(f.id)}" data-i="${esc(to)}">Swap to ${esc(exo(to).n)}</button>`:''}${no('fl-'+f.id)}`)}
-  return o.length?`<section class="qbox">${o.slice(0,2).join('')}</section>`:''}
+  const k=Math.min(3,o.length);return k?fold('news',k===1?ts[0]:`${k} things to know`,k===1?'Tap to see more':ts.slice(0,k).join(', '),`<i class="qk">${svg(n&&k===1?'flame':'zap')}</i>`,o.slice(0,3).join('')):''}
 
 /* ---------- the weekly recap ---------- */
 const weekSum=m=>{const l=weekN(m);return{m,n:l.length,sets:l.reduce((a,w)=>a+count(w),0),kg:Math.round(l.reduce((a,w)=>a+vol(w),0)),min:Math.round(l.reduce((a,w)=>a+carMin(w),0)),pn:l.reduce((a,w)=>a+wPbs(w.id,w).length,0),q:quests(m).filter(q=>q.ok).length,
@@ -103,7 +107,7 @@ async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=week
   const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,m}}
 const lastWk=()=>{const m=mond(today());return weekN(m).length||!done().length?m:mond(done().at(-1).d)};
 const COACH={
-  feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();if(!pref.get('ef-hint')){pref.set('ef-hint','1');toast('Easy means 3 or more reps left, hard means none')}},
+  feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();keep();if(!pref.get('ef-hint')){pref.set('ef-hint','1');toast('Easy means 3 or more reps left, hard means none')}},
   hush(v){S.hid[(real?'d':'')+v]=1;if(!real)pref.set('hide-'+v,today());render()},
   easy(v){const c=cfg();write('meta','settings',{...c,ew:v?today():''});render();toast(v?'Easy week started':'Easy week ended',()=>write('meta','settings',{...cfg(),ew:c.ew}))},
   freshen(v,to){const old=clone(D.routines);for(const id in old)if(old[id].x.some(e=>e.id===v)){const r=clone(old[id]);r.x=r.x.map(e=>{if(e.id!==v)return e;const n={...e,id:to,...(exo(to).t===exo(v).t?{}:{l:ent(to).l,h:ent(to).h})};delete n.nt;return n});write('routines',id,r)}render();toast('Now '+exo(to).n+' in your routines',()=>{for(const id in old)write('routines',id,old[id])})},
@@ -115,3 +119,9 @@ const COACH={
   gdel(v){const o=D.targets[v];write('targets',v,null);shut();render();toast('Target removed',()=>write('targets',v,o))},
   recap(v){const m=v||lastWk();push(sRecap(m));drawCard(m)},rwk(v){S.dlg.at(-1).wk(+v)},
   async share(){if(!S.card){toast('The picture is still being made. Try again in a moment');return}try{await dl.save({filename:'my-gym-week-'+S.card.m+'.png',data:S.card.b})}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The picture was not saved')}}};
+
+/* ---------- backups: one tap, from Settings or from the reminder on Train. Photos are left out ---------- */
+const lastBk=()=>{const d=pref.get('bk');return d&&isD(d)?d:''};
+/* only the phone version keeps its data in one place, so only that one reminds */
+const bkDue=()=>!!db?.phone&&!real&&!!dl&&done().length>=3&&(!lastBk()||gap(lastBk(),today())>=14&&done().at(-1).d>lastBk())&&!hush('bk',7);
+const bkBox=()=>`<div><h3>Backup</h3><p class="dim" style="margin:4px 0 10px">${lastBk()?`Last backup ${ago(lastBk())}. `:''}Saves everything except photos to one file.</p><div class="acts">${dl?`<button class="solid" data-a="export">${svg('share')}Back up now</button>`:''}<label class="quiet" style="min-height:44px;cursor:pointer">Load a backup<input type="file" id="bf" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div></div>`;

@@ -6,7 +6,7 @@ const save=st=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{throw{cod
 const view=c=>{const st=load();return{docs:Object.keys(st).filter(p=>p.startsWith(c+'/')).map(p=>({id:p.slice(c.length+1),data:()=>st[p]})),metadata:{fromCache:false}}};
 const fire=()=>subs.forEach(([c,f])=>f(view(c)));
 addEventListener('storage',e=>{if(e.key===KEY)fire()});
-const db={collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
+const db={phone:1,collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
   async set(d){const s=load();s[p]=d;save(s)},async delete(){const s=load();delete s[p];save(s)}})};
 const downloads={async save({filename,data}){
   const file=new File([data],filename,{type:data instanceof Blob?data.type:'application/json'});
