@@ -1,0 +1,28 @@
+/* The phone version: keeps everything on this device and works with no signal. */
+{
+const KEY='gym-v1',subs=[];
+const load=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=st=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{throw{code:'quota_exceeded'}}fire()};
+const view=c=>{const st=load();return{docs:Object.keys(st).filter(p=>p.startsWith(c+'/')).map(p=>({id:p.slice(c.length+1),data:()=>st[p]})),metadata:{fromCache:false}}};
+const fire=()=>subs.forEach(([c,f])=>f(view(c)));
+addEventListener('storage',e=>{if(e.key===KEY)fire()});
+const db={collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
+  async set(d){const s=load();s[p]=d;save(s)},async delete(){const s=load();delete s[p];save(s)}})};
+const downloads={async save({filename,data}){
+  const file=new File([data],filename,{type:'application/json'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+/* photos go in IndexedDB, which has far more room */
+const idb=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('gym-photos',1);o.onupgradeneeded=()=>o.result.createObjectStore('p');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('p',mode),r=f(t.objectStore('p'));t.oncomplete=()=>{ok(r.result);o.result.close()};t.onerror=t.onabort=()=>no(t.error)}});
+const urls={},photos={
+  async add(b){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),d=await b.arrayBuffer();await idb('readwrite',s=>s.put(d,id));return id},
+  async url(id){if(!urls[id]){const d=await idb('readonly',s=>s.get(id));if(d)urls[id]=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}))}return urls[id]||''},
+  del:id=>idb('readwrite',s=>s.delete(id))};
+/* the Habits app, when it shares this device's storage */
+const HK='habits-v1',gymHabit=()=>{try{const s=JSON.parse(localStorage.getItem(HK)||'{}');for(const p in s)if(p.startsWith('habits/')&&!s[p].archived&&!(s[p].items||[]).length&&/\bgym\b|workout|weights/i.test(s[p].name))return{s,id:p.slice(7),h:s[p]}}catch{}return null};
+const habits={async tick(d){const g=gymHabit();if(!g)return'';const{s,id,h}=g,k='logs/'+id+'_'+d.slice(0,4),l=s[k]||{d:{}},n=new Date,r=l.d[d];if(r?.e?.length)return'';
+  l.d[d]={n:h.target||1,e:[{m:n.getHours()*60+n.getMinutes()}],r:0,t:r?.t||''};s[k]=l;localStorage.setItem(HK,JSON.stringify(s));return h.name}};
+window.claude={use:async n=>n==='habits'?(gymHabit()?habits:null):({db,downloads,photos})[n]||null};
+navigator.storage?.persist?.();
+navigator.serviceWorker?.register('sw.js');
+}
