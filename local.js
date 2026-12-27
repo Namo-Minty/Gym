@@ -9,7 +9,7 @@ addEventListener('storage',e=>{if(e.key===KEY)fire()});
 const db={collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
   async set(d){const s=load();s[p]=d;save(s)},async delete(){const s=load();delete s[p];save(s)}})};
 const downloads={async save({filename,data}){
-  const file=new File([data],filename,{type:'application/json'});
+  const file=new File([data],filename,{type:data instanceof Blob?data.type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
 /* photos go in IndexedDB, which has far more room */
