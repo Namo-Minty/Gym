@@ -8,10 +8,20 @@ const leftOf=w=>w.x.filter(e=>work(e).length<e.s),started=e=>e.l2.length>0;
 const LIM=x=>x.t!=='w'?[150,300]:/dumbbell|kettlebell/.test(x.q)?[70,150]:x.q==='plate-loaded'||x.st==='leg-press'?[450,1000]:[260,550];
 /* a missed decimal point: the reading ten or a hundred times smaller that sits closest to last time */
 const meant=(k,last,max,b=0)=>[10,100].map(d=>Math.round((b+(k-b)/d)*100)/100).filter(v=>v>b&&v<=max&&(!last||v>=last*.4&&v<=last*1.6)).sort((p,q)=>last?Math.abs(p-last)-Math.abs(q-last):0)[0];
+/* cardio: the longest usual time in minutes, distance in km and speed in km an hour */
+const CLIM=x=>/cycle|bike/.test(x.id)?[x.q==='outdoors'?480:180,250,60]:x.id==='rowing-machine'?[180,45,25]:x.id==='swim'?[180,15,8]:[x.q==='outdoors'?480:180,60,26];
+function oddTime(x,s){const say=t=>t<60?pl(t,'second'):t<3600&&t%60?clock(t):mins(t*1e3).replace(/ 0 min$/,''),near=(v,to,l=[10,100])=>l.map(d=>v/d).sort((p,q)=>Math.abs(p-to)-Math.abs(q-to))[0];
+  if(x.t==='t'){if(s.t<=1200)return null;const v=Math.round(near(s.t,60));return{t:`Did you mean ${pl(v,'second')}?`,y:`This set says ${say(s.t)}.`,v:{t:v},use:`Use ${pl(v,'second')}`,keep:s.t<=36e3?'Keep '+say(s.t):'',f:'f-s'}}
+  const[tm,dm,sp]=CLIM(x),h=hist(x.id).at(-1)?.l[0],m=s.t/60;
+  if(m>tm){const v=Math.max(1,Math.round(near(m,h?.t/60||30)));return{t:`Did you mean ${pl(v,'minute')}?`,y:`This says ${say(s.t)}.${m>1440?' That is more than a whole day.':''}`,v:{t:v*60},use:`Use ${pl(v,'minute')}`,keep:m<=1440?'Keep '+say(s.t):'',f:'f-m'}}
+  if(s.d>dm){const v=Math.round(near(s.d,h?.d||5,[10,100,1000])*100)/100;return{t:`Did you mean ${num(v)} km?`,y:`This says ${num(s.d)} km.`,v:{d:v},use:`Use ${num(v)} km`,keep:s.d<=500?`Keep ${num(s.d)} km`:'',f:'f-d'}}
+  if(s.t&&s.d/(s.t/3600)>sp)return{t:'Check the time and distance',y:`This says ${num(s.d)} km in ${say(s.t)}. That is ${num(s.d/(s.t/3600),0)} km an hour.`,keep:'Keep it as it is',f:'f-m'};
+  return null}
 function odd(x,s){
-  if(!'wba'.includes(x.t))return null;const[max,top]=LIM(x),h=hist(x.id),now=D.workouts[S.w].x.filter(e=>e.id===x.id).flatMap(work),l=h.slice(-6).flatMap(q=>q.l).concat(now),last=Math.max(0,...l.map(q=>q.k)),kg=v=>num(v)+' kg'+(barred(x)?' in total':'');
+  if(!'wba'.includes(x.t))return oddTime(x,s);const[max,top]=LIM(x),h=hist(x.id),now=D.workouts[S.w].x.filter(e=>e.id===x.id).flatMap(work),l=h.slice(-6).flatMap(q=>q.l).concat(now),last=Math.max(0,...l.map(q=>q.k)),kg=v=>num(v)+' kg'+(barred(x)?' in total':'');
   if(x.t==='w'&&!s.k&&!s.dr&&!l.some(q=>!q.k))return{t:'No weight set',y:barred(x)?'Set the bar or the plates first, or log this set with no weight.':'Slide the lid to set the weight first, or log this set with no weight.',keep:'Log with no weight'};
-  if(s.k>max||last&&s.k>Math.max(last*1.7,last+30)){const v=meant(s.k,last,max,s.b||0);if(!v&&s.k<=max&&x.t!=='w')return null;
+  /* on the first day only a missed decimal point is worth asking about, as people start light and work up */
+  if(s.k>max||last&&(h.length?s.k>Math.max(last*1.7,last+30):s.k>=last*8)){const v=meant(s.k,last,max,s.b||0);if(!v&&s.k<=max&&x.t!=='w')return null;
     return{t:v?`Did you mean ${kg(v)}?`:'Check the weight',y:`This set says ${kg(s.k)}.${last?` Your most lately is ${num(last)} kg.`:''}${s.k>top?' That is more than anyone lifts.':''}`,v:v&&{k:v},use:v&&`Use ${num(v)} kg`,keep:s.k<=top?`Keep ${num(s.k)} kg`:''}}
   const r=Math.max(0,...l.map(q=>q.r)),m=x.t==='w'?100:300;if(s.r>m&&s.r>r*1.5){const v=Math.round(s.r/10);return{t:`Did you mean ${pl(v,'rep')}?`,y:`This set says ${num(s.r)} reps.`,v:{r:v},use:`Use ${pl(v,'rep')}`,keep:s.r<=2000?`Keep ${num(s.r)} reps`:''}}
   return null}
@@ -31,7 +41,9 @@ const apart=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 3;let p=[...Array(b.
 function find(l,q){const w=words(q);if(!w.length)return{l,score:()=>0};
   const near=(x,sl)=>w.every(t=>hay(x).all.some(h=>h.startsWith(t)||sl&&t.length>4&&apart(t,h)<=(t.length>7?2:1))||t.length>3&&hay(x).run.includes(t))||w.length>1&&hay(x).run.includes(w.join(''));
   let r=l.filter(x=>near(x));if(!r.length)r=l.filter(x=>near(x,1));
-  return{l:r,score:x=>{const n=hay(x).n;return n.join(' ')===w.join(' ')?4:w.every((t,i)=>n[i]?.startsWith(t))?3:w.every(t=>n.some(h=>h.startsWith(t)))?2:hay(x).run.includes(w.join(''))?1:0}}}
+  /* a muscle on its own, such as arms, puts the exercises for that muscle first */
+  const mus=x=>w.length===1&&words(GRP[x.m]+' '+MALIAS[x.m]).includes(w[0])?5:0;
+  return{l:r,score:x=>{const n=hay(x).n;return mus(x)+(n.join(' ')===w.join(' ')?4:w.every((t,i)=>n[i]?.startsWith(t))?3:w.every(t=>n.some(h=>h.startsWith(t)))?2:hay(x).run.includes(w.join(''))?1:0)}}}
 /* what an exercise is, which muscles do the work and what to look for */
 const sHow=id=>()=>{const x=exo(id),o=x.o.map(m=>GRP[m].toLowerCase());return dh(esc(x.n))+`<div class="sh"><p class="how">${howTo(id)||'You made this one, so there is no guide for it. Add a note to yourself instead.'}</p>${x.m in MUS?`<div>${figure(m=>m===x.m?'var(--chart)':x.o.includes(m)?'color-mix(in srgb,var(--chart) 45%,var(--card))':null,0,'Muscles it works')}<p style="text-align:center"><b>${MUS[x.m]}</b>${o.length?`<span class="dim">, helped by ${o.join(' and ')}</span>`:''}</p></div>`:''}${x.st&&Object.hasOwn(KITN,x.st)?`<p><b>Look for:</b> ${KITN[x.st].toLowerCase()}</p>`:''}<button class="quiet" data-a="exset" data-v="${esc(id)}">${svg('pencil')}${x.note?'Change your note':'Add a note to yourself'}</button></div>`};
 

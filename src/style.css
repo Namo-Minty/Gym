@@ -194,3 +194,5 @@ body.inw>#toast{bottom:auto;top:calc(4px + env(safe-area-inset-top,0px));left:ca
 .sh1:not(.sh3) .wh:has(.tip:not(.one)) .lt{display:none}.sh3 .ex.on .tip span{font-size:0}.sh3 .ex.on .tip b{font-size:16px}.sh3 .ex.on .tip{padding-block:3px}
 .sh1 .log-s .ld{margin-top:14px}.sh1 .log-s .tp{top:15px}.sh1 .zc{margin-top:103px}.sh1 .bn{height:100px}.sh1 .bn .tt b{font-size:50px}.sh1 .bn .tt input[type=text]{height:60px;font-size:56px}.sh1 .bn .tt{line-height:.95}
 .sh2 .ex.on .wh .gear{display:none}.sh2 .log-s .ld{height:66px}.sh2 .zc{margin-top:87px}.sh2 .dw small{bottom:5px;font-size:12px}.sh2 .ld .dial b{top:28px;font-size:15px}.sh2 .bn{height:88px;margin-block:6px}.sh2 .bn .tt b{font-size:42px}.sh2 .bn .tt input[type=text]{height:52px;font-size:48px}.sh2 .last{margin-bottom:5px}.sh2 .zc .sets.one{margin-bottom:0}
+/* changing a logged set: the question goes above its answers */
+.ex .ef{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.ex .ef span{grid-column:1/-1;justify-self:start}
