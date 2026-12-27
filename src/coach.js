@@ -1,7 +1,7 @@
 /* ---------- coaching: how hard sets felt, stalled lifts, easy weeks, targets and the weekly recap ----------
    Everything here is worked out from the log. Only the targets, the easy week's start and each set's effort (ef) are saved. */
-const FEEL=['','Easy','Just right','Hard'],asks=(e,x,s)=>!!cfg().eff&&'wba'.includes(x.t)&&!e.ez&&!s.w&&!s.dr;
-const feelRow=(t,on)=>`<div class="ef" role="group" aria-label="How hard was the set?">${t?`<span>${t}</span>`:''}${[1,2,3].map(i=>`<button data-a="feel" data-v="${i}" aria-pressed="${on===i}">${FEEL[i]}</button>`).join('')}</div>`;
+const FEEL=['','Easy','Just right','Hard'],LEFT=['','3+ reps left','1 or 2 left','none left'],asks=(e,x,s)=>!!cfg().eff&&'wba'.includes(x.t)&&!e.ez&&!s.w&&!s.dr;
+const feelRow=(t,on)=>`<div class="ef" role="group" aria-label="How hard was the set?">${t?`<span>${t}</span>`:''}${[1,2,3].map(i=>`<button data-a="feel" data-v="${i}" aria-pressed="${on===i}">${FEEL[i]}<small>${LEFT[i]}</small></button>`).join('')}</div>`;
 /* one tap after a set. It takes the place of the rest timer's buttons, so it covers nothing, or gets its own strip when there is no rest. It goes once tapped, or after 45 seconds */
 function asking(){const q=S.ask,w=S.w&&D.workouts[S.w],s=q&&q.w===S.w&&w?.x[q.xi]?.l2[q.si],n=Date.now(),on=!!s&&!s.ef&&!S.ed&&n<q.at+45e3,t=on?q.xi===S.cur?'That set was':exo(w.x[q.xi].id).n+' was':'',rest=on&&w.ru>n,a=$('ra'),b=$('ask');S.q=rest?t:'';$('rest').classList.toggle('q',rest);
   for(const[el,go]of[[a,rest],[b,on&&!rest]]){const was=!el.hidden;if(go&&(el.h!==t||!was)){el.h=t;el.innerHTML=feelRow(el===a?'':esc(t),0)}if(was===go)continue;el.hidden=!go;if(go)mv(el,[{transform:el===a?'translateY(14px)':'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{easing:DRAWER})}}
@@ -107,13 +107,13 @@ async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=week
   const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,m}}
 const lastWk=()=>{const m=mond(today());return weekN(m).length||!done().length?m:mond(done().at(-1).d)};
 const COACH={
-  feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();keep();if(!pref.get('ef-hint')){pref.set('ef-hint','1');toast('Easy means 3 or more reps left, hard means none')}},
+  feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();keep()},
   hush(v){S.hid[(real?'d':'')+v]=1;if(!real)pref.set('hide-'+v,today());render()},
   easy(v){const c=cfg();write('meta','settings',{...c,ew:v?today():''});render();toast(v?'Easy week started':'Easy week ended',()=>write('meta','settings',{...cfg(),ew:c.ew}))},
   freshen(v,to){const old=clone(D.routines);for(const id in old)if(old[id].x.some(e=>e.id===v)){const r=clone(old[id]);r.x=r.x.map(e=>{if(e.id!==v)return e;const n={...e,id:to,...(exo(to).t===exo(v).t?{}:{l:ent(to).l,h:ent(to).h})};delete n.nt;return n});write('routines',id,r)}render();toast('Now '+exo(to).n+' in your routines',()=>{for(const id in old)write('routines',id,old[id])})},
   target(v){push(sTarget(v))},newtarget(){push(sPick('Target for which exercise?',id=>{S.dlg.pop();push(sTarget(id))}))},
   gsave(v){const x=exo(v),n=i=>$(i)?val($(i).value,9999):0,by=$('gy').value,o=D.targets[v],g={k:n('gk'),r:Math.round(n('gr')),t:Math.round(n('gt')),d:n('gd'),by,s:o&&!tgt(v).hit?o.s:today()};
-    if(x.t==='t'?!g.t:x.t==='c'?!g.d:!g.r||x.t==='w'&&!g.k){toast('Fill in the target first');return}if(!isD(by)||by<=today()){toast('Choose a date after today');return}
+    if(x.t==='t'?!g.t:x.t==='c'?!g.d:!g.r||x.t==='w'&&!g.k){toast('Fill in the target first');return}if(x.t==='w'&&g.k>LIM(x)[1]){toast('That is more than anyone lifts. Check the weight');return}if(!isD(by)||by<=today()){toast('Choose a date after today');return}
     if(heavy(v).filter(q=>q.d>=add(today(),-90)).some(q=>q.l.some(s=>tMet(x,g,s)))){toast('You’ve already done that, so aim a bit higher');return}
     g.v=o&&byReps(x,o)===byReps(x,g)&&!tgt(v).hit?o.v:bestOf(x,g,v);write('targets',v,g);shut();render();toast('Target set. '+tgt(v).t)},
   gdel(v){const o=D.targets[v];write('targets',v,null);shut();render();toast('Target removed',()=>write('targets',v,o))},

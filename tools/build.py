@@ -16,8 +16,8 @@ BODY='''</head><body>
 <nav id="nav" aria-label="Views"><div></div></nav>
 <dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status" hidden></div>
 '''
-app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*COACH*/',r('coach.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js')).replace('/*SHAKER*/',r('shaker.js'))
-js='<script>\nconst IC='+json.dumps(icons)+';\nconst ANA='+r('anatomy.json')+';\nconst EXS=`'+r('exercises.txt')+'`;\n</script>\n<script>\n'+app+'</script>\n</body></html>\n'
+app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*COACH*/',r('coach.js')).replace('/*SAFE*/',r('safe.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js')).replace('/*SHAKER*/',r('shaker.js'))
+js='<script>\nconst IC='+json.dumps(icons)+';\nconst ANA='+r('anatomy.json')+';\nconst EXS=`'+r('exercises.txt')+'`;\nconst GUIDES=`'+r('guide.txt')+'`;\n</script>\n<script>\n'+app+'</script>\n</body></html>\n'
 css='<style>\n'+r('style.css')+'</style>\n'
 (a/'index.html').write_text(HEAD+'<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap">\n'+css+BODY+js)
 phone='''<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
