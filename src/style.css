@@ -112,7 +112,12 @@ body.inw #rest{--sb:env(safe-area-inset-bottom,0px)}
 .pb2{display:block!important;height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden;margin-top:5px}.pb2 i{display:block;height:100%;border-radius:4px;background:var(--chart)}
 .ln{display:flex!important;justify-content:space-between;align-items:baseline;gap:10px}
 .lvl{display:flex;align-items:center;gap:14px;width:100%;background:var(--deep);color:#fff;--dim:color-mix(in srgb,var(--deep) 22%,#fff);border-radius:26px;padding:10px 16px 10px 12px;font-size:15px}.lvl>span{flex:1;display:block}.lvl b{font-size:19px;font-weight:600}.lvl .dim{display:block;margin-top:4px}
-.qk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:var(--deep);flex:none}.qk.no{background:var(--soft);color:var(--dim)}.qst{padding:10px 0}
+.qk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:var(--deep);flex:none}.qk.no{background:var(--soft);color:var(--dim)}
+/* this week's quests: a shaker for each, filling up */
+.qbox>*{color-scheme:dark;color:var(--ink)}.qbox{background:light-dark(var(--hd),color-mix(in srgb,var(--rich) 34%,var(--deep)));border-radius:30px;margin:22px 12px 0;padding:14px 14px 18px;box-shadow:0 10px 22px -8px #0007}.qbox .hd{padding:0 6px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;padding-top:6px}.shelf>div{display:flex;flex-direction:column;align-items:center}
+.shelf .skr{width:80px;margin:0 0 12px}.shelf .tp{width:28px;height:10px}.shelf .ld{height:20px;border-radius:6px 6px 2px 2px;margin-bottom:3px}.shelf .bo path{stroke-width:8.5}.shelf .bi{background:var(--hd)}.shelf .wv{height:9px;width:390px;bottom:calc(100% - 2px);animation-name:wave2}.shelf .wv.b{height:12px}@keyframes wave2{to{transform:translateX(-195px)}}
+.shelf strong{font-size:15px;line-height:1.2;text-wrap:balance}.shelf .n{display:flex;align-items:center;gap:4px;font-size:14.5px;color:var(--dim);margin:auto 0 7px;padding-top:4px}.shelf .n svg{width:16px;height:16px}.xp{background:var(--milk);color:var(--deep);font-weight:600;border-radius:12px;padding:1px 10px;font-size:14px}
 .meds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;text-align:center;font-size:14.5px;line-height:1.25}.meds>div{display:grid;justify-items:center;gap:5px;align-content:start}.meds i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:var(--deep)}.meds .no i{background:var(--soft);color:var(--dim);box-shadow:none}.meds strong{font-weight:600}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;text-align:center;font-weight:600;font-size:15px}.tiers>div{display:grid;justify-items:center;gap:4px}
 details summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -147,3 +152,4 @@ input[type=text],input[type=date],input[type=search],textarea,select{width:100%;
 @media(max-width:350px){.st button{width:32px}.st input[type=text]{font-size:23px}.dl input[type=text]{font-size:25px}.lvl .ln{flex-wrap:wrap;gap:0 10px}.tot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 @media(max-width:350px){.zc .bn{padding:0 6px;max-width:calc(min(var(--nk),100%) - 10px)}.zc .pr{gap:5px}.zc .pr .sm-i[type=text]{width:62px}}
+@media(max-width:350px){.qbox .hd h2{font-size:21px}.qbox .hd .dim{white-space:nowrap}}
