@@ -112,3 +112,16 @@ Dumbbell preacher curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-preacher-curl
 Barbell shrugs|back||w|barbell|2.5|0|barbell|barbell-shrugs
 Barbell lunges|quads|glutes,hamstrings|w|barbell|2.5|1|barbell|barbell-lunges
 Barbell Bulgarian split squat|quads|glutes|w|barbell|2.5|1|barbell|barbell-bulgarian-split-squat
+Dumbbell step-up|quads|glutes|w|dumbbell|2|1|dumbbell|dumbbell-step-up
+Reverse lunge|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|reverse-lunge
+Single-leg Romanian deadlift|hamstrings|glutes|w|dumbbell|2|1|dumbbell|single-leg-romanian-deadlift
+Chest-supported row|back|biceps|w|dumbbell|2|1|dumbbell|chest-supported-row
+T-bar row|back|biceps|w|plate-loaded|2.5|1|barbell|t-bar-row
+Snatch-grip deadlift|back|hamstrings,glutes|w|barbell|2.5|1|barbell|snatch-grip-deadlift
+Dumbbell pullover|back|chest|w|dumbbell|2|0|dumbbell|dumbbell-pullover
+Dumbbell high pull|shoulders|back|w|dumbbell|1|0|dumbbell|dumbbell-high-pull
+Dumbbell floor fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-floor-fly
+Cable external rotation|shoulders||w|cable|1.25|0|cable|cable-external-rotation
+Concentration curl|biceps||w|dumbbell|1|0|dumbbell|concentration-curl
+Cable tricep kickback|triceps||w|cable|1.25|0|cable|cable-tricep-kickback
+Clamshell|glutes||b|bodyweight|1.25|0||clamshell
