@@ -196,3 +196,7 @@ body.inw>#toast{bottom:auto;top:calc(4px + env(safe-area-inset-top,0px));left:ca
 .sh2 .ex.on .wh .gear{display:none}.sh2 .log-s .ld{height:66px}.sh2 .zc{margin-top:87px}.sh2 .dw small{bottom:5px;font-size:12px}.sh2 .ld .dial b{top:28px;font-size:15px}.sh2 .bn{height:88px;margin-block:6px}.sh2 .bn .tt b{font-size:42px}.sh2 .bn .tt input[type=text]{height:52px;font-size:48px}.sh2 .last{margin-bottom:5px}.sh2 .zc .sets.one{margin-bottom:0}
 /* changing a logged set: the question goes above its answers */
 .ex .ef{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.ex .ef span{grid-column:1/-1;justify-self:start}
+/* a form's Cancel and Save stay in view, and a question sits in a small box of its own */
+.dh.fh{padding:10px 12px 10px 4px}.dh.fh h2{font-size:20px;text-align:center;text-wrap:balance}.dh.fh button{flex:none;font-weight:600}.dh.fh button:first-child{padding:0 12px}.dh.fh .solid{min-height:44px;padding:8px 18px}
+#qst{margin:auto;width:min(340px,88vw);border-radius:28px;padding:24px 20px 20px;text-align:center}#qst[open]{display:grid;gap:10px}#qst p{margin-bottom:8px;text-wrap:pretty}#qst .asks button{min-height:48px;font-size:16px}#qst:not([open]){transform:scale(.94);opacity:0}
+.top .solid{min-height:44px;padding-block:8px}.ars{display:flex;margin-right:-8px}

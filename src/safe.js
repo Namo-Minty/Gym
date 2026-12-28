@@ -1,6 +1,20 @@
 /* ---------- a question before something that is hard to take back ----------
-   Each answer is [label, what it does]. The first is the safe one. */
-const sAsk=(title,text,l)=>{const f=()=>dh(title)+`<div class="sh"><p>${text}</p><div class="asks">${l.map((q,i)=>`<button class="${i?'quiet':'solid'}" data-a="answer" data-v="${i}">${q[0]}</button>`).join('')}</div></div>`;f.l=l;return f};
+   Each answer is [label, what it does, red or not]. The first is the safe one.
+   It sits in its own small box on top, so a half-filled form behind it is left as it was. Tapping outside or going back answers nothing. */
+const qst=$('qst'),qShut=()=>{S.qs=null;if(qst.open)qst.close();steps()};
+function qBox(title,text,l){S.qs=l;qst.innerHTML=`<h2 id="qh">${title}</h2><p class="dim">${text}</p><div class="asks">${l.map((q,i)=>`<button class="${i?'quiet':'solid'}${q[2]?' bad':''}" data-a="answer" data-v="${i}">${q[0]}</button>`).join('')}</div>`;if(!qst.open)qst.showModal();mv(qst,[{transform:'scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:T.base});steps()}
+qst.addEventListener('cancel',e=>{e.preventDefault();qShut()});qst.addEventListener('close',()=>{if(S.qs&&!qst.open)qShut()});
+qst.addEventListener('click',e=>{if(e.target!==qst)return;const r=qst.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)qShut()});
+
+/* ---------- forms: Cancel and Save always in view, and a question before anything typed is lost ----------
+   what: the thing being changed, fresh: true when it is new, st: any choices kept outside the text boxes */
+const form=(f,what,fresh,st)=>Object.assign(f,{form:{what,fresh,st}});
+const fh=(t,a,v='')=>`<div class="dh fh"><button data-a="back">Cancel</button><h2>${t}</h2><button class="solid" data-a="${a}" data-v="${esc(v)}">Save</button></div>`;
+const sig=f=>JSON.stringify([f.form.st?.(),[...dlg.querySelectorAll('input,textarea')].map(i=>i.value.trim())]);
+const tryBack=()=>{const f=S.dlg.at(-1),q=f?.form;if(!q||sig(f)===f.was){back();return}const many=q.what==='measurements';
+  qBox(q.fresh?`Discard ${many?'these':'this'} ${q.what}?`:'Discard your changes?',q.fresh?'What you filled in will be lost.':many?'Today’s measurements will stay as they were.':`The ${q.what} will stay as ${q.what==='settings'?'they were':'it was'}.`,[['Keep editing',()=>{}],['Discard',back]])};
+/* saving one form while another is still open underneath goes back to that one */
+const formDone=()=>S.dlg.slice(0,-1).some(f=>f.form)?back():shut();
 const leftOf=w=>w.x.filter(e=>work(e).length<e.s),started=e=>e.l2.length>0;
 
 /* ---------- weights and reps that look like a slip ---------- */
@@ -52,7 +66,7 @@ const sHow=id=>()=>{const x=exo(id),o=x.o.map(m=>GRP[m].toLowerCase());return dh
 const ONCE='log finish answer addprog plan solo demo picdel begin again pastgo use pick nxsave rsave gsave msave delset delw rdel gdel unfinish export share'.split(' ');
 let tap={t:-1e9};
 function twice(e){const a=e.target.closest?.('[data-a]')?.dataset.a,n=performance.now(),near=e.detail>0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<40;
-  if(n-tap.t<500&&(tap.one&&(a===tap.a||near)||near&&e.target===dlg)){e.preventDefault();e.stopPropagation();return}
+  if(n-tap.t<500&&(tap.one&&(a===tap.a||near)||near&&(e.target===dlg||e.target===qst))){e.preventDefault();e.stopPropagation();return}
   if(a)tap={t:n,a,one:ONCE.includes(a),x:e.clientX,y:e.clientY}}
 
 /* only one workout can be open at a time, so one that comes back beside another is ended at its last set, or left out if it has none */
@@ -66,17 +80,17 @@ function loadIn(o){
     const v=clean(NORM[c](q)),old=Object.hasOwn(D[c],id)?D[c][id]:null;
     if(old){if(JSON.stringify(clean(NORM[c](old)))!==JSON.stringify(v))dif.push([c,id,v]);continue}
     const w=c==='workouts'&&!v.e&&live?ended(v):v;if(w)add.push([c,id,w])}
-  const go=l=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
-    toast(!l.length?'Nothing new in this backup':n?pl(n,'workout')+' loaded':'Backup loaded',l.length?()=>{for(const q of was)write(...q);render()}:null)};
-  if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif]);
+  const go=(l,all)=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
+    toast(!l.length?all?'Everything in that backup is already here':'Kept what’s here. Nothing was missing':dif.length&&all||!n?'Backup restored':pl(n,'workout')+' added from the backup',l.length?()=>{for(const q of was)write(...q);render();toast('Restore undone')}:null,12e3)};
+  if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif],1);
   const n=dif.filter(q=>q[0]==='workouts').length,m=dif.length-n;
-  push(sAsk(n?`${pl(n,'workout')} ${n>1?'are':'is'} different here`:'Some things are different here',`${n?`The backup has another version of ${n>1?'them':'it'}${m?', and of some plans or settings':''}.`:'The backup has another version of some plans, settings or measurements.'} If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
-    [['Keep mine',()=>{go(add);if(!add.length)toast('Kept yours. Nothing else to add')}],['Use the backup',()=>go([...add,...dif])]]))}
+  qBox('Which should be kept?',`${n?`${pl(n,'workout')} here ${n>1?'are':'is'}`:'Some plans, settings or measurements here are'} different from the backup${n&&m?', and so are some plans or settings':''}. If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
+    [['Keep what’s here',()=>go(add)],['Use the backup',()=>go([...add,...dif],1)]])}
 
 /* ---------- the phone's own Back button, in the phone version only ----------
    Each open sheet, a workout and any tab but Train is one step in. The browser's history is kept at the same depth, so Back always undoes the last step and only leaves from Train. */
-const deep=()=>S.dlg.length+(S.w?1:0)+(S.tab!=='train'?1:0),at0=()=>history.state?.gym||0;
+const deep=()=>(S.qs?1:0)+S.dlg.length+(S.w?1:0)+(S.tab!=='train'?1:0),at0=()=>history.state?.gym||0;
 let going=0;
 function steps(){if(going||!db?.phone)return;const n=deep(),c=at0();if(n>c)for(let i=c+1;i<=n;i++)history.pushState({gym:i},'');else if(n<c){going=setTimeout(()=>{going=0;steps()},700);history.go(n-c)}}
 addEventListener('popstate',()=>{if(going){clearTimeout(going);going=0;steps();return}if(!db?.phone)return;const n=at0();
-  for(let d=deep();d>n;d=deep()){if(S.dlg.length)back();else if(S.w)A.leave();else{S.tab='train';render()}if(deep()>=d)break}steps()});
+  for(let d=deep();d>n;d=deep()){if(S.qs)qShut();else if(S.dlg.length)tryBack();else if(S.w)A.leave();else{S.tab='train';render()}if(deep()>=d)break}steps()});

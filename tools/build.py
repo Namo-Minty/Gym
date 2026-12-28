@@ -14,7 +14,7 @@ BODY='''</head><body>
 <div id="ask" hidden></div>
 <div id="rest" hidden><i></i><div><b><span id="rt"></span><small id="rs"></small></b><span id="ra" hidden></span><button id="rm" data-a="rest" data-v="-15">-15 s</button><button id="rp" data-a="rest" data-v="15">+15 s</button><button data-a="rest" data-v="0">Skip</button></div></div>
 <nav id="nav" aria-label="Views"><div></div></nav>
-<dialog id="dlg" aria-label="Details"></dialog><div id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-label="Details"></dialog><dialog id="qst" role="alertdialog" aria-labelledby="qh"></dialog><div id="toast" role="status" hidden></div>
 '''
 app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*COACH*/',r('coach.js')).replace('/*SAFE*/',r('safe.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js')).replace('/*SHAKER*/',r('shaker.js'))
 js='<script>\nconst IC='+json.dumps(icons)+';\nconst ANA='+r('anatomy.json')+';\nconst EXS=`'+r('exercises.txt')+'`;\nconst GUIDES=`'+r('guide.txt')+'`;\n</script>\n<script>\n'+app+'</script>\n</body></html>\n'

@@ -19,7 +19,7 @@ const urls={},photos={
   async url(id){if(!urls[id]){const d=await idb('readonly',s=>s.get(id));if(d)urls[id]=URL.createObjectURL(new Blob([d],{type:'image/jpeg'}))}return urls[id]||''},
   del:id=>idb('readwrite',s=>s.delete(id))};
 /* the Habits app, when it shares this device's storage */
-const HK='habits-v1',gymHabit=()=>{try{const s=JSON.parse(localStorage.getItem(HK)||'{}');for(const p in s)if(p.startsWith('habits/')&&!s[p].archived&&!(s[p].items||[]).length&&/\bgym\b|workout|weights/i.test(s[p].name))return{s,id:p.slice(7),h:s[p]}}catch{}return null};
+const HK='habits-v1',gymHabit=()=>{try{const s=JSON.parse(localStorage.getItem(HK)||'{}');for(const p in s)if(p.startsWith('habits/')&&!s[p].archived&&!s[p].quit&&!(s[p].items||[]).length&&/\bgym\b|workout|weights/i.test(s[p].name))return{s,id:p.slice(7),h:s[p]}}catch{}return null};
 const habits={async tick(d){const g=gymHabit();if(!g)return'';const{s,id,h}=g,k='logs/'+id+'_'+d.slice(0,4),l=s[k]||{d:{}},n=new Date,r=l.d[d];if(r?.e?.length)return'';
   l.d[d]={n:h.target||1,e:[{m:n.getHours()*60+n.getMinutes()}],r:0,t:r?.t||''};s[k]=l;localStorage.setItem(HK,JSON.stringify(s));return h.name}};
 window.claude={use:async n=>n==='habits'?(gymHabit()?habits:null):({db,downloads,photos})[n]||null};
