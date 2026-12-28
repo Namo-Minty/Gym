@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Gym tracker</title>
-<meta name="claude:search" content="A personal gym tracker for a phone. A person starts a routine, slides a dial to set the weight, logs reps or cardio, sees last session's numbers and a suggestion, and gets a rest timer, personal bests, charts, sets per muscle, body measurements and photos. Each exercise and muscle earns a strength rank shown on a body map, with levels, weekly quests and medals. Lift targets, alerts for stalled lifts and easier weeks, and a weekly recap card to share. Programmes from well-known coaches. It comes in three designs: Shaker, a protein shaker whose lid is the weight dial, in sixteen flavours, Lava, slow liquid that rises as sets are logged, in six colours, and Halo, a plain ring. Also known as a workout log, lifting log or training diary.">
+<meta name="claude:search" content="A personal gym tracker for a phone. A person starts a routine, slides a dial to set the weight, logs reps or cardio, sees last session's numbers and a suggestion, and gets a rest timer, personal bests, charts, sets per muscle, body measurements and photos. Each exercise and muscle earns a strength rank shown on a body map, with levels, weekly quests and medals. Lift targets, alerts for stalled lifts and easier weeks, and a weekly recap card to share. Programmes from well-known coaches. It comes in three designs: Shaker, a protein shaker whose lid is the weight dial, Lava, slow liquid that rises as sets are logged, and Halo, a plain ring, each in sixteen flavours. Also known as a workout log, lifting log or training diary.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -216,7 +216,7 @@ body.inw>#toast{bottom:auto;top:calc(4px + env(safe-area-inset-top,0px));left:ca
 #qst{margin:auto;width:min(340px,88vw);border-radius:28px;padding:24px 20px 20px;text-align:center}#qst[open]{display:grid;gap:10px}#qst p{margin-bottom:8px;text-wrap:pretty}#qst .asks button{min-height:48px;font-size:16px}#qst:not([open]){transform:scale(.94);opacity:0}
 .top .solid{min-height:44px;padding-block:8px}.ars{display:flex;margin-right:-8px}
 /* choosing a design. The lava blob is also a quest in Lava */
-.ths.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ths.three button{align-content:end}.mb{display:block;flex:none;width:26px;height:26px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:linear-gradient(0deg,var(--mb2,var(--lb)),var(--mb1,var(--la)) var(--p),var(--q0) calc(var(--p) + 1%));font-style:normal}.shelf .mb{width:72px;height:72px}.ths .mb.lg{width:56px;height:56px;border:0;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:linear-gradient(0deg,var(--mb2),var(--mb1) var(--p),var(--q0) calc(var(--p) + 1%))}.hp{width:56px;height:56px;display:block}
+.ths.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ths.three button{align-content:end}.mb{display:block;flex:none;width:26px;height:26px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:linear-gradient(0deg,var(--mb2,var(--lb)),var(--mb1,var(--la)) var(--p),var(--q0,#0000) calc(var(--p) + 1%));font-style:normal}.shelf .mb{width:72px;height:72px}.ths .mb.lg{width:56px;height:56px;border:0;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:linear-gradient(0deg,var(--mb2),var(--mb1) var(--p),var(--q0,#0000) calc(var(--p) + 1%))}.ths .hp{width:54px;height:54px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--r1),var(--r2));-webkit-mask:radial-gradient(circle,#0000 17px,#000 18px);mask:radial-gradient(circle,#0000 17px,#000 18px)}
 </style>
 <style data-l="all" media="not all">
 /* shared by Lava and Halo. Shapes come from --r1 (buttons), --r2 (boxes) and --r3 (cards and sheets), the picture's height from --ph */
@@ -245,7 +245,7 @@ body{--pp:var(--ph)}body.sh1{--pp:var(--ph1)}body.sh2{--pp:var(--ph2)}body.sh3{-
 :root{--head:Unbounded,system-ui,sans-serif;--bw:600;--big:50px;--ph:clamp(150px,22vh,190px);--ph1:140px;--ph2:120px;--r1:24px;--r2:16px;--r3:28px;
 --la:light-dark(var(--l1),var(--n1));--lb:light-dark(var(--l2),var(--n2));--q0:light-dark(color-mix(in srgb,var(--l2) 26%,#fff),color-mix(in srgb,var(--n2) 60%,var(--deep)));
 --bg:light-dark(color-mix(in srgb,var(--l2) 14%,#fff),color-mix(in srgb,var(--deep) 58%,#000));--ink:light-dark(var(--deep),color-mix(in srgb,var(--l1) 10%,#fff));--dim:light-dark(color-mix(in srgb,var(--deep) 74%,var(--l2)),color-mix(in srgb,var(--l2) 40%,#fff));--card:light-dark(color-mix(in srgb,var(--l1) 6%,#fff),color-mix(in srgb,var(--deep) 92%,var(--l2)));--soft:light-dark(color-mix(in srgb,var(--l2) 24%,#fff),color-mix(in srgb,var(--deep) 80%,var(--l2)));--line:light-dark(color-mix(in srgb,var(--l2) 36%,#fff),color-mix(in srgb,var(--deep) 72%,var(--l2)));
---liq:light-dark(var(--lq),var(--lqd));--liq2:var(--la);--low:var(--lb);--chart:light-dark(var(--n2),var(--l1));--pop:var(--l1);--hd:var(--deep);--lift:0 8px 20px -14px light-dark(color-mix(in srgb,var(--n2) 80%,#0000),#000);
+--liq:light-dark(var(--lq),var(--lqd));--liq2:var(--la);--low:var(--lb);--chart:light-dark(var(--n2),var(--l2));--pop:var(--l2);--hd:var(--deep);--lift:0 8px 20px -14px light-dark(color-mix(in srgb,var(--n2) 80%,#0000),#000);
 --pit:light-dark(color-mix(in srgb,var(--l2) 22%,#fff),color-mix(in srgb,var(--deep) 78%,#000))}
 body{font-family:Figtree,system-ui,sans-serif}h1,h2{letter-spacing:-.045em}h2{font-size:21px}.ex.on h2{font-size:22px}.next h2{font-size:18px}.li strong,h3{font-weight:650}
 canvas.lv{display:block;width:100%;height:100%;pointer-events:none}
@@ -266,15 +266,15 @@ body.sh3{--ty:.62}
 .mb:not(.lg){--mb1:var(--l1);--mb2:var(--l2)}
 </style>
 <style data-l="halo" media="not all">
-/* the plain one: white or true black, one ring, one accent */
-:root{--head:Urbanist,system-ui,sans-serif;--bw:700;--big:50px;--ph:clamp(170px,25vh,212px);--ph1:158px;--ph2:140px;--r1:26px;--r2:16px;--r3:26px;--h1:light-dark(#12cdb0,#3df0cf);--h2:light-dark(#1f6bff,#3a7dff);--q0:light-dark(#d3dfe0,#1f2f38);--q1:light-dark(#10bfa6,#3df0cf);--q2:light-dark(#fff,#00120f);
---bg:light-dark(#fff,#000);--ink:light-dark(#07131c,#f4fbfa);--dim:light-dark(#51646c,#93a7ae);--card:light-dark(#f2f6f6,#0d161b);--soft:light-dark(#e3ecec,#18242b);--line:light-dark(#d5e0e1,#1f2d35);--liq:light-dark(#bff3e8,#0b3a4c);--liq2:var(--liq);--low:var(--liq);--chart:light-dark(#1766e0,#3df0cf);--pop:#3df0cf;--hd:#07131c;--lift:none}
+/* the plain one: white or true black, one ring, in the chosen flavour */
+:root{--head:Urbanist,system-ui,sans-serif;--bw:700;--big:50px;--ph:clamp(170px,25vh,212px);--ph1:158px;--ph2:140px;--r1:26px;--r2:16px;--r3:26px;--h1:light-dark(var(--ha),var(--hc));--h2:light-dark(var(--hb),var(--hd2));--ink:light-dark(color-mix(in srgb,var(--deep) 55%,#05070a),#f6f7f8);--q0:light-dark(color-mix(in srgb,var(--rich) 12%,#dfe2e4),color-mix(in srgb,var(--rich) 22%,#24282c));--q1:var(--h2);--q2:light-dark(#fff,#000);
+--bg:light-dark(#fff,#000);--dim:light-dark(color-mix(in srgb,var(--deep) 22%,#53595e),#a0a6ab);--card:light-dark(color-mix(in srgb,var(--rich) 4%,#f4f5f6),color-mix(in srgb,var(--rich) 9%,#101214));--soft:light-dark(color-mix(in srgb,var(--rich) 8%,#e6e8ea),color-mix(in srgb,var(--rich) 14%,#1b1e21));--line:light-dark(color-mix(in srgb,var(--rich) 8%,#d9dcde),color-mix(in srgb,var(--rich) 14%,#26292d));--liq:light-dark(color-mix(in srgb,var(--milk) 42%,#fff),color-mix(in srgb,var(--rich) 48%,#0a0b0d));--liq2:var(--liq);--low:var(--liq);--chart:light-dark(var(--rich),var(--milk));--pop:var(--milk);--hd:color-mix(in srgb,var(--deep) 45%,#05070a);--lift:none}
 body{font-family:Urbanist,system-ui,sans-serif;font-weight:500}h1{letter-spacing:-.035em}.band{background:none}.band::after{display:none}
-.solid,.next,.tip button,#ask .ef button,#ra .ef button{background:light-dark(#07131c,#f4fbfa);color:light-dark(#fff,#07131c)}
+.solid,.next,.tip button,#ask .ef button,#ra .ef button{background:var(--ink);color:light-dark(#fff,#07090b)}
 .hl{display:block;width:100%;overflow:visible;transform-origin:center}.rg{position:relative;width:min(68vw,32vh,300px);margin:14px auto 6px}.rg .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rg .big{font-size:clamp(52px,min(19vw,10vh),84px);line-height:.9;letter-spacing:-.05em}.rg small{font-size:.45em;color:var(--dim);letter-spacing:0}.rg p{font-size:16px;color:var(--dim)}.stk{text-align:center;color:var(--dim);font-size:15px;padding:0 16px}
-.pc .hl{position:absolute;inset:8px 0;height:calc(100% - 16px)}.bn .tt{font-size:14px}.zoom .dw{background:light-dark(#e3ecec,#18242b);color:var(--ink)}.dw::after{background:linear-gradient(var(--h1),var(--h2));width:5px}
-.set{border-width:2px;border-radius:22px}.set.ok{background:light-dark(#d2f7f0,#0a3536);border-color:#0000}.set.cur{border-color:var(--ink)}
-.fin .fp{height:210px;margin-top:22px}.fin .hl{width:200px;margin:auto}.fin .fp>.i{position:absolute;width:88px;height:88px;left:50%;top:56px;margin-left:-44px}.fin h2{font-size:42px}.ball b,.b1 b{font-size:32px}.arena{background:#07131c}
+.pc .hl{position:absolute;inset:8px 0;height:calc(100% - 16px)}.bn .tt{font-size:14px}.zoom .dw{background:var(--soft);color:var(--ink)}.dw::after{background:linear-gradient(var(--h1),var(--h2));width:5px}
+.set{border-width:2px;border-radius:22px}.set.ok{background:var(--liq);border-color:#0000}.set.cur{border-color:var(--ink)}
+.fin .fp{height:210px;margin-top:22px}.fin .hl{width:200px;margin:auto}.fin .fp>.i{position:absolute;width:88px;height:88px;left:50%;top:56px;margin-left:-44px}.fin h2{font-size:42px}.ball b,.b1 b{font-size:32px}.arena{background:var(--hd)}
 @media(max-width:360px){.ball{padding-inline:2px}.ball b,.b1 b{font-size:25px}}
 </style>
 </head><body>
@@ -624,15 +624,21 @@ const COL={red:'#ff7058',blue:'#3fb0ec',yellow:'#ffd23f',green:'#43c983',black:'
 const THEMES={red:['Strawberry cream','#ff7f95','#b52c4f','#4d0f26','#ffeccb'],pink:['Raspberry lemonade','#f874bd','#a4246f','#480b36','#ffe27d'],violet:['Grape bubblegum','#b796ff','#6c3fc0','#2b1155','#ff9fda'],blue:['Blueberry yoghurt','#86a6ff','#3658bd','#14205c','#dcc0ff'],teal:['Tropical punch','#4fd8da','#0f7480','#06363f','#ffd766'],green:['Mint choc chip','#74e0b1','#1a7453','#2e1a14','#a8745a'],sunset:['Mango and papaya','#ffb638','#9c5206','#48210a','#ff8a6c'],night:['Chocolate orange','#cb966f','#7f4a30','#321a10','#ffad4f'],
 cream:['Cookies and cream','#e4dccd','#6b625b','#1f1b1b','#a0958a'],banana:['Banana split','#ffdf5e','#8a6500','#3f2708','#ffa3b8'],lime:['Lemon and lime','#c5e550','#5a7710','#22330a','#ffe766'],cola:['Cherry cola','#f7655f','#a8202a','#2c0c10','#b0714c'],razz:['Blue raspberry','#62c6ff','#0f68b8','#0b2350','#ff8ccb'],peach:['Peach melba','#ffb08f','#ad4b31','#4a1c20','#ff8fa6'],matcha:['Matcha latte','#b4cc86','#567137','#24321d','#f2e9cd'],floss:['Candyfloss','#ffb0dc','#a84488','#35225f','#9adcff']};
 const HX=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),blend=(a,b,t)=>'#'+HX(a).map((v,i)=>Math.round(v*t+HX(b)[i]*(1-t)).toString(16).padStart(2,'0')).join(''),night=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-/* the designs. Shaker has flavours, Lava has its own colours and Halo has one look. Each lava is the top and bottom of the pool in light mode, the same in dark mode, and the writing */
-const LOOKN={shaker:'Shaker',lava:'Lava',halo:'Halo'},LAVA={magma:['Magma','#ffb54a','#ff4a86','#cf4524','#a3124f','#33082a'],ultra:['Ultraviolet','#ff9adb','#a684ff','#b8349a','#5227bd','#210b4a'],reactor:['Reactor','#d8f24a','#2fcfa6','#527a0b','#0b6a5e','#06302c'],reef:['Reef','#6ff2df','#5b9dff','#0d7885','#2146b5','#071f4a'],ember:['Ember','#ffd84a','#ff7a3d','#b0480e','#8f1d12','#33120a'],moon:['Moonstone','#efe6f7','#a5b6de','#6b6a94','#39437a','#171c38']};
-let shown='',flavour='red',LK='',lavaK='magma',LQ=[],PAL=THEMES.red;
-function paint(o){const th=Object.hasOwn(THEMES,o.th)?o.th:'red',lk=Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',lc=Object.hasOwn(LAVA,o.lc)?o.lc:'magma',d=night(),id=[th,lk,lc,d].join();if(id===shown)return;shown=id;flavour=th;LK=lk==='shaker'?'':lk;lavaK=lc;const l=LAVA[lc],r=document.documentElement;
-  LQ=[blend(l[1],l[2],.5),blend(l[3],l[4],.5)];PAL=LK==='lava'?['Lava',l[1],l[4],l[5],l[2]]:LK?['Halo','#7fe9d6','#1766e0','#07131c','#2ee6c5']:THEMES[th];
-  const[,a,b,c,s]=PAL,v={milk:a,rich:b,deep:c,sw:s||'initial',swd:s?blend(s,c,.44):'initial',l1:l[1],l2:l[2],n1:l[3],n2:l[4],lq:LQ[0],lqd:LQ[1]};for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.look=lk;
+/* the designs. All three come in the same flavours */
+const LOOKN={shaker:'Shaker',lava:'Lava',halo:'Halo'};
+/* c, moved towards another colour until it stands out enough from bg */
+const lumi=c=>HX(c).reduce((a,v,i)=>a+[.2126,.7152,.0722][i]*((v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4),0),clearBy=(a,b)=>{const[x,y]=[lumi(a),lumi(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)},standOut=(c,to,bg,k)=>{let o=c;for(let t=.94;clearBy(o,bg)<k&&t>0;t-=.06)o=blend(c,to,t);return o};
+/* a flavour as lava: the top and bottom of the pool in light mode, then in dark mode, dark enough there for white writing */
+const lavaOf=k=>{const[,a,b,c,s]=THEMES[k];return[standOut(s,'#ffffff',c,4.5),standOut(a,'#ffffff',c,4.5),standOut(blend(s,c,.62),c,'#ffffff',4.5),standOut(b,c,'#ffffff',4.5)]};
+/* a flavour as light: both ends of the ring in light mode, then in dark mode */
+const haloOf=k=>{const[,a,b,,s]=THEMES[k];return[standOut(a,b,'#ffffff',2.4),b,s,a]};
+let shown='',flavour='red',LK='',LC=[],LQ=[];
+function paint(o){const th=Object.hasOwn(THEMES,o.th)?o.th:'red',lk=Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',d=night(),id=[th,lk,d].join();if(id===shown)return;shown=id;flavour=th;LK=lk==='shaker'?'':lk;const r=document.documentElement,[,a,b,c,s]=THEMES[th],h=haloOf(th);
+  LC=lavaOf(th);LQ=[LC[1],LC[3]];
+  const v={milk:a,rich:b,deep:c,sw:s||'initial',swd:s?blend(s,c,.44):'initial',l1:LC[0],l2:LC[1],n1:LC[2],n2:LC[3],lq:LQ[0],lqd:LQ[1],ha:h[0],hb:h[1],hc:h[2],hd2:h[3]};for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.look=lk;
   document.querySelectorAll('style[data-l]').forEach(e=>e.media=LK&&(e.dataset.l==='all'||e.dataset.l===LK)?'all':'not all');
   const m=LK==='halo'?d?'#000000':'#ffffff':LK?LQ[+d]:d?blend(c,'#000000',.72):blend(a,'#ffffff',.2);document.querySelectorAll('meta[name=theme-color]').forEach(e=>e.content=m)}
-paint({th:pref.get('th'),lk:pref.get('lk'),lc:pref.get('lc')});
+paint({th:pref.get('th'),lk:pref.get('lk')});
 const cv=c=>{const k=Object.hasOwn(COL,c)?c:'black';return`--c:${COL[k]};--o:#15140f`};
 const MUS={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',adductors:'Inner thigh',core:'Core'},GRP={...MUS,cardio:'Cardio'};
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
@@ -707,7 +713,7 @@ const target=(x,e)=>x.t==='c'?pl(e.l,'minute')+(e.g?` at ${num(e.g)}% incline`:'
 const sProg=i=>()=>{const p=PROGS[i];return dh(p.t)+`<div class="sh"><div><p><strong>${p.by}</strong></p><p class="dim">${p.w}</p></div><p>${p.p}</p>${p.r.map(r=>`<div><h3>${pic(r[1],r[2])}${r[0]}</h3><table class="tl pg">${r[2].map(e=>`<tr><td>${esc(exo(e.id).n)}</td><td>${target(exo(e.id),e)}</td></tr>`).join('')}</table></div>`).join('')}
   <div><h3>What’s different here</h3><ul class="dif">${p.ch.map(c=>`<li>${c}</li>`).join('')}</ul></div><a class="quiet" href="${p.u}" target="_blank" rel="noopener noreferrer">Original on ${p.s}</a><p class="dim" style="font-size:14px">From the free page linked above. ${p.by} has no link with this app and has not endorsed it.</p><button class="solid stick" data-a="addprog" data-v="${i}">Add ${p.r.length>1?pl(p.r.length,'routine'):'this routine'}</button></div>`};
 
-const SET0={lk:'shaker',lc:'magma',sh:'classic',th:'red',goal:3,rest:1,sound:1,bar:20,plates:[25,20,15,10,5,2.5,1.25],hab:1,off:[],sx:'',eff:1,ew:''},MEAS={kg:['Body weight','kg',.1],waist:['Waist','cm',.5],chest:['Chest','cm',.5],hips:['Hips','cm',.5],arm:['Upper arm','cm',.5],thigh:['Thigh','cm',.5]};
+const SET0={lk:'shaker',sh:'classic',th:'red',goal:3,rest:1,sound:1,bar:20,plates:[25,20,15,10,5,2.5,1.25],hab:1,off:[],sx:'',eff:1,ew:''},MEAS={kg:['Body weight','kg',.1],waist:['Waist','cm',.5],chest:['Chest','cm',.5],hips:['Hips','cm',.5],arm:['Upper arm','cm',.5],thigh:['Thigh','cm',.5]};
 
 /* ---------- saving: one document per workout, routine, body day and so on ---------- */
 const COLS=['workouts','routines','exercises','body','photos','meta','targets'];
@@ -724,7 +730,7 @@ const NORM={
  photos:o=>({d:isD(o.d)?o.d:today(),ref:String(o.ref||''),at:nn(o.at)}),
  /* one target for each exercise: what to reach, by when, and where it started from */
  targets:o=>({k:nn(o.k,9999),r:nn(o.r,999),t:nn(o.t),d:nn(o.d),by:isD(o.by)?o.by:today(),s:isD(o.s)?o.s:today(),v:nn(o.v)}),
- meta:o=>({lk:Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',lc:Object.hasOwn(LAVA,o.lc)?o.lc:'magma',eff:o.eff===0?0:1,ew:isD(o.ew)?o.ew:'',goal:nn(o.goal,7)||3,rest:o.rest?1:0,sound:o.sound?1:0,bar:nn(o.bar,50),th:Object.hasOwn(THEMES,o.th)?o.th:'red',sh:Object.hasOwn(SHAKER,o.sh)?o.sh:'classic',plates:arr(o.plates).map(p=>nn(p,50)).filter(Boolean),hab:o.hab?1:0,sx:o.sx==='m'||o.sx==='f'?o.sx:'',off:arr(o.off).filter(k=>Object.hasOwn(KITN,k))})};
+ meta:o=>({lk:Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',eff:o.eff===0?0:1,ew:isD(o.ew)?o.ew:'',goal:nn(o.goal,7)||3,rest:o.rest?1:0,sound:o.sound?1:0,bar:nn(o.bar,50),th:Object.hasOwn(THEMES,o.th)?o.th:'red',sh:Object.hasOwn(SHAKER,o.sh)?o.sh:'classic',plates:arr(o.plates).map(p=>nn(p,50)).filter(Boolean),hab:o.hab?1:0,sx:o.sx==='m'||o.sx==='f'?o.sx:'',off:arr(o.off).filter(k=>Object.hasOwn(KITN,k))})};
 const clean=o=>JSON.parse(JSON.stringify(o));
 function write(c,id,v){if(v)D[c][id]=clean(NORM[c](v));else delete D[c][id];rev++;if(!real){pend[c+'/'+id]=v?D[c][id]:null;pump(c+'/'+id)}}
 async function pump(p){
@@ -1018,7 +1024,7 @@ const sRecap=m0=>{let m=m0;const f=()=>{const r=weekSum(m),p=weekSum(add(m,-7)),
   ${r.n&&p.n?`<div><h3>${now?'Against all of last week':'Against the week before'}</h3><table class="tl pg">${[['Sessions',r.n,p.n],['Sets',r.sets,p.sets],['Kilograms lifted',r.kg,p.kg],['Cardio minutes',r.min,p.min],['Personal bests',r.pn,p.pn]].filter(q=>q[1]||q[2]).map(q=>`<tr><td>${q[0]}</td><td>${num(q[1],0)} <span class="dim">(${df(q[1],q[2])})</span></td></tr>`).join('')}</table></div>`:''}</div>`};
   f.wk=n=>{m=add(m,n);draw();drawCard(m)};f.m=()=>m;return f};
 /* the card is drawn on a canvas, so it can leave the app as a picture. It carries no name and no body weight */
-async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=PAL,pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
+async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
   try{await Promise.all(['600 90px ','500 40px '].map(q=>q+FF()).map(f=>document.fonts.load(f)))}catch{}
   const T=(t,x,y,z,col,wt=600,al='left',max)=>{g.font=`${wt} ${z}px ${FF()}`;while(max&&g.measureText(t).width>max&&z>26)g.font=`${wt} ${z-=2}px ${FF()}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width},
     wave=(y,h,col,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(-10,y);for(let x=-10;x<=1090;x+=6)g.lineTo(x,y+Math.sin(x/86+ph)*(LK==='halo'?0:h));g.lineTo(1090,1360);g.lineTo(-10,1360);g.fill()};
@@ -1261,7 +1267,7 @@ for(const ev of['pointermove','pointerdown'])addEventListener(ev,e=>{const c=e.t
 addEventListener('resize',()=>{fitCard();plots();nameBar()});
 
 function render(){
-  if(ready()){const q={...SET0,...(D.meta.settings||real?.meta.settings)};paint(q);if(!real)for(const k of['th','lk','lc'])pref.set(k,q[k])}
+  if(ready()){const q={...SET0,...(D.meta.settings||real?.meta.settings)};paint(q);if(!real)for(const k of['th','lk'])pref.set(k,q[k])}
   const m=$('main');peek(m);if(ready())bodies();
   if(S.w&&!D.workouts[S.w])S.w=null;$('nav').hidden=!!S.w;document.body.classList.toggle('inw',!!S.w);
   $('nav').firstElementChild.innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}${t[1]}</button>`).join('');
@@ -1331,7 +1337,7 @@ const sKit=()=>{const off=cfg().off,st=stuck(),n=k=>allEx().filter(x=>x.st===k).
   ${KIT.map(([t,m])=>`<div><h3>${t}</h3>${Object.keys(m).map(k=>{const o=off.includes(k),l=n(k);return`<div class="li ${o?'off':''}"><span class="t"><strong>${m[k]}</strong><span>${o?'Not in your gym':l.length>1?pl(l.length,'exercise'):GRP[allEx().find(x=>x.st===k).m]}</span></span><button class="${o?'solid':'quiet'}" data-a="kitset" data-v="${k}" aria-label="${o?'Add back':'Remove'} ${m[k]}">${o?'Add back':'Remove'}</button></div>`}).join('')}</div>`).join('')}
   <button class="quiet" data-a="kitnew">${svg('plus')}Add a machine that isn’t listed</button></div>`};
 const sSet=()=>{const c=cfg(),t=(k,n,d)=>`<button class="li" data-a="set" data-v="${k}" role="switch" aria-checked="${!!c[k]}"><span class="t"><strong>${n}</strong><span>${d}</span></span><span class="tog" style="display:grid;place-items:center;height:40px" aria-pressed="${!!c[k]}">${c[k]?'On':'Off'}</span></button>`;
-  return dh('Settings')+`<div class="sh">${real?'':bkBox()}<div><h3 style="margin-bottom:10px">Design</h3><div class="ths three">${Object.entries(LOOKN).map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===c.lk}">${pickLook(k)}${n}</button>`).join('')}</div></div>${c.lk==='lava'?`<div><h3 style="margin-bottom:10px">Lava colour</h3><div class="ths three">${Object.entries(LAVA).map(([k,q])=>`<button data-a="lava" data-v="${k}" aria-pressed="${k===c.lc}"><i class="mb lg" style="--mb1:light-dark(${q[1]},${q[3]});--mb2:light-dark(${q[2]},${q[4]});--p:100%"></i>${q[0]}</button>`).join('')}</div></div>`:c.lk==='halo'?'':`<div><h3 style="margin-bottom:10px">Flavour</h3><div class="ths">${Object.entries(THEMES).map(([k,q])=>`<button data-a="theme" data-v="${k}" aria-pressed="${k===flavour}"><i style="--milk:${q[1]};--rich:${q[2]};--deep:${q[3]};--sw:${q[4]||'initial'};--swd:${q[4]?blend(q[4],q[3],.44):'initial'}"></i>${q[0]}</button>`).join('')}</div></div><div><h3 style="margin-bottom:10px">Shaker</h3><div class="ths five">${Object.keys(SHAKER).map(k=>`<button data-a="shaker" data-v="${k}" aria-pressed="${k===c.sh}">${pickShaker(k)}${SHAKER[k][0]}</button>`).join('')}</div></div>`}<div class="mini" style="align-items:center"><h3 style="flex:1">Sessions a week</h3><div><button class="ib" data-a="goal" data-v="-1" aria-label="Fewer">${svg('minus')}</button><b>${c.goal}</b><button class="ib" data-a="goal" data-v="1" aria-label="More">${svg('plus')}</button></div></div><div>${t('rest','Rest timer','Starts when you log a set')}${t('sound','Sound when rest ends','Plays while the app is open on screen')}${t('eff','Ask how hard each set was','Easy is 3 or more reps left, hard is none')}${hab?t('hab','Tick Gym in Habits','When you finish a workout'):''}</div><button class="quiet" data-a="ranksetup">${svg('medal')}Strength ranks</button><button class="quiet" data-a="kit">${svg('dumbbell')}Machines in my gym</button><button class="quiet" data-a="calc">${svg('disc-3')}Plate calculator</button><button class="quiet" data-a="demo">${real?'Close example data':'Look round with example data'}</button></div>`};
+  return dh('Settings')+`<div class="sh">${real?'':bkBox()}<div><h3 style="margin-bottom:10px">Design</h3><div class="ths three">${Object.entries(LOOKN).map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===c.lk}">${pickLook(k)}${n}</button>`).join('')}</div></div><div><h3 style="margin-bottom:10px">Flavour</h3><div class="ths">${Object.entries(THEMES).map(([k,q])=>`<button data-a="theme" data-v="${k}" aria-pressed="${k===flavour}">${LK?look().swatch(k):`<i style="--milk:${q[1]};--rich:${q[2]};--deep:${q[3]};--sw:${q[4]||'initial'};--swd:${q[4]?blend(q[4],q[3],.44):'initial'}"></i>`}${q[0]}</button>`).join('')}</div></div>${LK?'':`<div><h3 style="margin-bottom:10px">Shaker</h3><div class="ths five">${Object.keys(SHAKER).map(k=>`<button data-a="shaker" data-v="${k}" aria-pressed="${k===c.sh}">${pickShaker(k)}${SHAKER[k][0]}</button>`).join('')}</div></div>`}<div class="mini" style="align-items:center"><h3 style="flex:1">Sessions a week</h3><div><button class="ib" data-a="goal" data-v="-1" aria-label="Fewer">${svg('minus')}</button><b>${c.goal}</b><button class="ib" data-a="goal" data-v="1" aria-label="More">${svg('plus')}</button></div></div><div>${t('rest','Rest timer','Starts when you log a set')}${t('sound','Sound when rest ends','Plays while the app is open on screen')}${t('eff','Ask how hard each set was','Easy is 3 or more reps left, hard is none')}${hab?t('hab','Tick Gym in Habits','When you finish a workout'):''}</div><button class="quiet" data-a="ranksetup">${svg('medal')}Strength ranks</button><button class="quiet" data-a="kit">${svg('dumbbell')}Machines in my gym</button><button class="quiet" data-a="calc">${svg('disc-3')}Plate calculator</button><button class="quiet" data-a="demo">${real?'Close example data':'Look round with example data'}</button></div>`};
 
 /* ---------- messages, celebration, timer ---------- */
 let tt=0,undo=null;
@@ -1488,13 +1494,13 @@ function goo(c,W,H,near,top,low,shade=1){if(c.width!==W||c.height!==H||!c.img){c
     /* lit from above: brighter where an edge faces up, darker where it faces down */
     const m=H>1?y/(H-1):0,s=(gx*.5+gy*.85)/(Math.hypot(gx,gy)||1)*Math.min(1,Math.max(0,(1.9-v)/1.05)),lit=s<0?-s*shade:0,dim=s>0?s*shade:0;for(let j=0;j<3;j++)d[q+j]=top[j]+(low[j]-top[j])*m+lit*(j?58:46)-dim*(j===2?14:46);d[q+3]=Math.min(255,(v-.86)*1700)}}
   c.getContext('2d').putImageData(c.img,0,0)}
-const lavaCols=()=>{const l=LAVA[lavaK],n=night();return[HX(l[n?3:1]),HX(l[n?4:2])]};
+const lavaCols=()=>{const n=night()?2:0;return[HX(LC[n]),HX(LC[n+1])]};
 /* a pool that rises with progress, and seven blobs that slowly leave it and sink back. One full trip takes about half a minute */
 function poolAt(W,H,f,t,kick=0,push=0){const R=Math.min(H,W*.7),B=[];for(let i=0;i<7;i++){const p=(t*.000032*(1+i%3*.35)+i*.37)%1,up=p<.5?p*2:2-p*2,e=up*up*(3-2*up);B.push([W*(.5+.37*Math.sin(i*2.4+t*.00007*(1+i%2*.5)+i))+push*W*.1*(1+i%3*.5)*up,H*(1.1-e*(.5+.5*f)),R*(.08+.035*(i%3)+.02*f)*(1+kick*.35)])}
   for(let i=0;i<5;i++)B.push([W*(i/4)+push*W*.03,H*(1.14-.28*f)+Math.sin(t*.0004+i*1.7)*H*.022+push*(i-2)*H*.022,R*(.17+.05*f)]);return B}
 /* the dial: every mark is a bead of lava. They swell as they reach the middle and join the drop that hangs there */
 function dialGoo(c,t){const d=c.parentNode.querySelector('.dial'),w=c.clientWidth,h=c.clientHeight;if(!d||!w||!h)return;const z=.8,W=Math.round(w*z),H=Math.round(h*z),mid=W/2,big=h>50,k=TICK*z,o=d.scrollLeft/TICK,n=d.childElementCount,L=c.dataset.l|0,y=H*(big?.22:.2),s=Math.sin(t*.0011);
-  const bead=i=>{const x=mid+(i-o)*k,a=Math.exp(-(((x-mid)/(k*1.5))**2));return[x,y+a*1.5,(i%L?2:3.4)*(big?1:.84)*(1+a*(i%L?.8:.4))]},tip=[[mid,-3,big?9:7],[mid+s*.5,H*.13,big?5.5:4.2],[mid,H*.31,big?4:3],[mid,H*(big?.41:.4)+s*.6,big?2.6:1.9]],b=lavaCols()[1],a=HX(LAVA[lavaK][1]);
+  const bead=i=>{const x=mid+(i-o)*k,a=Math.exp(-(((x-mid)/(k*1.5))**2));return[x,y+a*1.5,(i%L?2:3.4)*(big?1:.84)*(1+a*(i%L?.8:.4))]},tip=[[mid,-3,big?9:7],[mid+s*.5,H*.13,big?5.5:4.2],[mid,H*.31,big?4:3],[mid,H*(big?.41:.4)+s*.6,big?2.6:1.9]],b=lavaCols()[1],a=HX(LC[0]);
   goo(c,W,H,x=>{const i=Math.round((x-mid)/k+o),l=Math.abs(x-mid)<34?[...tip]:[];for(let j=i-2;j<=i+2;j++)if(j>=0&&j<n)l.push(bead(j));return l},b,blend3(b,a,3.4));c.o=d.scrollLeft}
 const blend3=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 /* the edge under the coloured top of the other tabs: drips that grow and draw back */
@@ -1523,22 +1529,22 @@ document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="p
 const lightUp=(l,at=0)=>l.forEach((g,i)=>{mv(g,[{opacity:0},{opacity:1}],{duration:200,delay:at+i*160});g.querySelectorAll('path').forEach(p=>{const n=p.getTotalLength();mv(p,[{strokeDasharray:`0 ${n+30}`},{strokeDasharray:`${n+1} ${n+30}`}],{duration:620,delay:at+i*160,easing:INOUT})})});
 
 const LOOKS={
-lava:{font:'Unbounded',done:'Red hot',full:'Done',wash(){const e=document.createElement('i');e.className='swp lvw';e.innerHTML=HUMP+HUMP;document.body.append(e);out(e,[{transform:'translateY(107vh)'},{transform:'translateY(-125vh)'}],()=>e.remove(),{duration:T.story+100,easing:'cubic-bezier(.5,.1,.3,1)'})},
+lava:{font:'Unbounded',swatch:k=>{const l=lavaOf(k);return`<i class="mb lg" style="--mb1:light-dark(${l[0]},${l[2]});--mb2:light-dark(${l[1]},${l[3]});--p:100%"></i>`},done:'Molten',full:'Done',wash(){const e=document.createElement('i');e.className='swp lvw';e.innerHTML=HUMP+HUMP;document.body.append(e);out(e,[{transform:'translateY(107vh)'},{transform:'translateY(-125vh)'}],()=>e.remove(),{duration:T.story+100,easing:'cubic-bezier(.5,.1,.3,1)'})},
   hero:(n,g)=>`<div class="lvh">${pool('week',Math.min(1,n/g))}<div class="in"><b class="big">${n}<small> of ${g}</small></b><p>${weekLine(n,g)}</p></div></div>`,
   pic:(m,n)=>pool('log',Math.min(1,m/Math.max(1,n))),strip:L=>`<canvas class="lv" data-k="dial" data-l="${L}" aria-hidden="true"></canvas>`,
   set(){LAV.kick=1},enter(r){r.querySelectorAll('canvas[data-k=week],canvas[data-k=fin]').forEach(c=>LAV.at[c.dataset.k]=0)},fin:()=>`<div class="fp">${pool('fin',1)}</div>`,
   mini:p=>`<i class="mb" style="--p:${Math.round(p*100)}%"></i>`,
-  async card(g,n,of){const c=document.createElement('canvas'),x=70,y=350,w=440,h=560;const B=poolAt(130,165,Math.min(1,n/of),42e3),l=LAVA[lavaK];goo(c,130,165,()=>B,HX(l[1]),HX(l[2]));g.save();g.beginPath();g.roundRect(x,y,w,h,64);g.fillStyle=blend(l[2],'#ffffff',.2);g.fill();g.clip();g.imageSmoothingQuality='high';g.drawImage(c,x,y,w,h);g.restore();return[x+w/2,y+h/2+30]}},
-halo:{font:'Urbanist',done:'Full circle',full:'Done',wash:bloom,
+  async card(g,n,of){const c=document.createElement('canvas'),x=70,y=350,w=440,h=560;const B=poolAt(130,165,Math.min(1,n/of),42e3),l=LC;goo(c,130,165,()=>B,HX(l[0]),HX(l[1]));g.save();g.beginPath();g.roundRect(x,y,w,h,64);g.fillStyle=blend(l[1],'#ffffff',.2);g.fill();g.clip();g.imageSmoothingQuality='high';g.drawImage(c,x,y,w,h);g.restore();return[x+w/2,y+h/2+30]}},
+halo:{font:'Urbanist',swatch:k=>ringPic(...haloOf(k)),done:'Full circle',full:'Done',wash:bloom,
   hero:(n,g)=>`<div class="rg">${halo(n,g)}<div class="in"><b class="big">${n}<small>/${g}</small></b><p>sessions</p></div></div>${n>=g||streak()>1?`<p class="stk">${n>=g?'Weekly goal done':''}${n>=g&&streak()>1?', ':''}${streak()>1?`${streak()} week streak`:''}</p>`:''}`,
   pic:(m,n)=>halo(m,n,1),strip:()=>'',
   set(on){const g=on.querySelector('.hl .nw');if(g){lightUp([g]);mv(on.querySelector('.hl'),[{transform:'none'},{transform:'scale(1.06)',offset:.4},{transform:'none'}],{duration:620})}},
   enter(r){const h=r.querySelector('.rg')||r.querySelector('.fp');if(h)lightUp([...h.querySelectorAll('.on')],120)},
   fin:()=>`<div class="fp">${halo(4,4)}${svg('check')}</div>`,
   mini:(p,ok)=>`<svg viewBox="0 0 60 72"><circle cx="30" cy="36" r="22" fill="${ok?'var(--q1)':'none'}" stroke="var(--q0)" stroke-width="9"/><circle cx="30" cy="36" r="22" fill="none" stroke="var(--q1)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="${ok?100:Math.max(.1,p*100)} 200" transform="rotate(-90 30 36)"/>${ok?'<path d="M20 37l7 7 14-15" fill="none" stroke="var(--q2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`,
-  async card(g,n,of){const cx=290,cy=620,r=185,q=g.createLinearGradient(130,440,450,800),s=Math.max(1,of),a=s>1?.16:0;q.addColorStop(0,'#12cdb0');q.addColorStop(1,'#1f6bff');g.lineCap='round';g.lineWidth=36;for(let i=0;i<s;i++){g.beginPath();g.arc(cx,cy,r,-Math.PI/2+i/s*Math.PI*2+a,-Math.PI/2+(i+1)/s*Math.PI*2-a);g.strokeStyle=i<n?q:'#d3dfe0';g.stroke()}return[cx,cy+26]}}};
-/* small pictures of each design for Settings */
-const pickLook=k=>k==='shaker'?pickShaker(shape()):k==='lava'?`<i class="mb lg" style="--mb1:${LAVA[lavaK][1]};--mb2:${LAVA[lavaK][2]};--p:100%"></i>`:`<svg class="hp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="none" style="stroke:light-dark(#d3dfe0,#40555f)" stroke-width="8"/><path d="M30 8A22 22 0 1 1 10.900 41" fill="none" style="stroke:light-dark(#12bfa8,#3df0cf)" stroke-width="8" stroke-linecap="round"/></svg>`;
+  async card(g,n,of){const cx=290,cy=620,r=185,q=g.createLinearGradient(130,440,450,800),s=Math.max(1,of),a=s>1?.16:0;const hc=haloOf(flavour);q.addColorStop(0,hc[0]);q.addColorStop(1,hc[1]);g.lineCap='round';g.lineWidth=36;for(let i=0;i<s;i++){g.beginPath();g.arc(cx,cy,r,-Math.PI/2+i/s*Math.PI*2+a,-Math.PI/2+(i+1)/s*Math.PI*2-a);g.strokeStyle=i<n?q:'#ffffff';g.stroke()}return[cx,cy+26]}}};
+/* small pictures for Settings */
+const ringPic=(a,b,c,d)=>`<i class="hp" style="--r1:light-dark(${a},${c});--r2:light-dark(${b},${d})"></i>`,pickLook=k=>k==='shaker'?pickShaker(shape()):LOOKS[k].swatch(flavour);
 
 /* bubbles rise for a win */
 function burst(n=34){if(calm.matches)return;const W=innerWidth,H=innerHeight;for(let i=0;i<n;i++){const b=document.createElement('i'),z=10+Math.random()*24,x=W*(.05+Math.random()*.9),k=(Math.random()-.5)*90,h=H*(.45+Math.random()*.5);b.className='bit';b.style.cssText=`width:${z}px;height:${z}px`;(dlg.open?dlg:document.body).append(b);b.animate([{transform:`translate(${x}px,${H}px) scale(.4)`,opacity:0},{transform:`translate(${x+k*.6}px,${H-h*.35}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(${x+k}px,${H-h*.9}px) scale(1)`,opacity:1,offset:.88},{transform:`translate(${x+k}px,${H-h}px) scale(1.5)`,opacity:0}],{duration:1100+Math.random()*900,delay:Math.random()*350,fill:'backwards',easing:'cubic-bezier(.3,.1,.4,1)'}).onfinish=()=>b.remove()}}
@@ -1561,7 +1567,7 @@ function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
 const A={...COACH,
   tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
-  dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},lava(v){A.dress({lc:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1))},
+  dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},
   begin(v){begin(from(v))},solo(v){const x=exo(v);begin({n:x.n,c:'orange',x:[ent(v)]})},resume(){S.w=liveW();S.cur=curOf(D.workouts[S.w]);S.dr={};render();keep();wake()},
   leave(){const w=D.workouts[S.w];if(w?.e&&!count(w)){write('workouts',S.w,null);toast('Nothing logged, so it was not saved')}S.w=null;S.ed=null;S.dr={};sleep();render()},
@@ -1676,7 +1682,7 @@ function demo(){
     if(d===5&&rnd()>.15){const w=gap(add(t,-83),k)/7;o.workouts['c'+k]=NORM.workouts({n:'Run',c:'orange',d:k,s,e:s+2e6,x:[{id:'run',s:1,l:25,h:25,l2:[{d:Math.round((3+w*.2)*10)/10,t:Math.round((3+w*.2)*(372-w*4)),at:s}]}]})}
     if(d===0)o.body[k]={kg:Math.round((82.4-gap(add(t,-83),k)*.028+rnd()*.7)*10)/10,...(par(k).getDate()<8?{waist:Math.round((90-gap(add(t,-83),k)*.03)*2)/2}:{})}}
   o.targets['bench-press']=NORM.targets({k:Math.ceil(st['bench-press'].k*1.12/5)*5,r:3,by:add(t,60),s:add(t,-30),v:st['bench-press'].k});o.targets['run']=NORM.targets({d:10,by:add(t,75),s:add(t,-30),v:4});
-  o.meta.settings=NORM.meta({...SET0,lk:cfg().lk,lc:cfg().lc,sx:'m'});return clean(o)}
+  o.meta.settings=NORM.meta({...SET0,lk:cfg().lk,sx:'m'});return clean(o)}
 
 /* ---------- start ---------- */
 render();

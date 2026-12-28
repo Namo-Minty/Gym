@@ -19,15 +19,21 @@ const COL={red:'#ff7058',blue:'#3fb0ec',yellow:'#ffd23f',green:'#43c983',black:'
 const THEMES={red:['Strawberry cream','#ff7f95','#b52c4f','#4d0f26','#ffeccb'],pink:['Raspberry lemonade','#f874bd','#a4246f','#480b36','#ffe27d'],violet:['Grape bubblegum','#b796ff','#6c3fc0','#2b1155','#ff9fda'],blue:['Blueberry yoghurt','#86a6ff','#3658bd','#14205c','#dcc0ff'],teal:['Tropical punch','#4fd8da','#0f7480','#06363f','#ffd766'],green:['Mint choc chip','#74e0b1','#1a7453','#2e1a14','#a8745a'],sunset:['Mango and papaya','#ffb638','#9c5206','#48210a','#ff8a6c'],night:['Chocolate orange','#cb966f','#7f4a30','#321a10','#ffad4f'],
 cream:['Cookies and cream','#e4dccd','#6b625b','#1f1b1b','#a0958a'],banana:['Banana split','#ffdf5e','#8a6500','#3f2708','#ffa3b8'],lime:['Lemon and lime','#c5e550','#5a7710','#22330a','#ffe766'],cola:['Cherry cola','#f7655f','#a8202a','#2c0c10','#b0714c'],razz:['Blue raspberry','#62c6ff','#0f68b8','#0b2350','#ff8ccb'],peach:['Peach melba','#ffb08f','#ad4b31','#4a1c20','#ff8fa6'],matcha:['Matcha latte','#b4cc86','#567137','#24321d','#f2e9cd'],floss:['Candyfloss','#ffb0dc','#a84488','#35225f','#9adcff']};
 const HX=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),blend=(a,b,t)=>'#'+HX(a).map((v,i)=>Math.round(v*t+HX(b)[i]*(1-t)).toString(16).padStart(2,'0')).join(''),night=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
-/* the designs. Shaker has flavours, Lava has its own colours and Halo has one look. Each lava is the top and bottom of the pool in light mode, the same in dark mode, and the writing */
-const LOOKN={shaker:'Shaker',lava:'Lava',halo:'Halo'},LAVA={magma:['Magma','#ffb54a','#ff4a86','#cf4524','#a3124f','#33082a'],ultra:['Ultraviolet','#ff9adb','#a684ff','#b8349a','#5227bd','#210b4a'],reactor:['Reactor','#d8f24a','#2fcfa6','#527a0b','#0b6a5e','#06302c'],reef:['Reef','#6ff2df','#5b9dff','#0d7885','#2146b5','#071f4a'],ember:['Ember','#ffd84a','#ff7a3d','#b0480e','#8f1d12','#33120a'],moon:['Moonstone','#efe6f7','#a5b6de','#6b6a94','#39437a','#171c38']};
-let shown='',flavour='red',LK='',lavaK='magma',LQ=[],PAL=THEMES.red;
-function paint(o){const th=Object.hasOwn(THEMES,o.th)?o.th:'red',lk=Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',lc=Object.hasOwn(LAVA,o.lc)?o.lc:'magma',d=night(),id=[th,lk,lc,d].join();if(id===shown)return;shown=id;flavour=th;LK=lk==='shaker'?'':lk;lavaK=lc;const l=LAVA[lc],r=document.documentElement;
-  LQ=[blend(l[1],l[2],.5),blend(l[3],l[4],.5)];PAL=LK==='lava'?['Lava',l[1],l[4],l[5],l[2]]:LK?['Halo','#7fe9d6','#1766e0','#07131c','#2ee6c5']:THEMES[th];
-  const[,a,b,c,s]=PAL,v={milk:a,rich:b,deep:c,sw:s||'initial',swd:s?blend(s,c,.44):'initial',l1:l[1],l2:l[2],n1:l[3],n2:l[4],lq:LQ[0],lqd:LQ[1]};for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.look=lk;
+/* the designs. All three come in the same flavours */
+const LOOKN={shaker:'Shaker',lava:'Lava',halo:'Halo'};
+/* c, moved towards another colour until it stands out enough from bg */
+const lumi=c=>HX(c).reduce((a,v,i)=>a+[.2126,.7152,.0722][i]*((v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4),0),clearBy=(a,b)=>{const[x,y]=[lumi(a),lumi(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)},standOut=(c,to,bg,k)=>{let o=c;for(let t=.94;clearBy(o,bg)<k&&t>0;t-=.06)o=blend(c,to,t);return o};
+/* a flavour as lava: the top and bottom of the pool in light mode, then in dark mode, dark enough there for white writing */
+const lavaOf=k=>{const[,a,b,c,s]=THEMES[k];return[standOut(s,'#ffffff',c,4.5),standOut(a,'#ffffff',c,4.5),standOut(blend(s,c,.62),c,'#ffffff',4.5),standOut(b,c,'#ffffff',4.5)]};
+/* a flavour as light: both ends of the ring in light mode, then in dark mode */
+const haloOf=k=>{const[,a,b,,s]=THEMES[k];return[standOut(a,b,'#ffffff',2.4),b,s,a]};
+let shown='',flavour='red',LK='',LC=[],LQ=[];
+function paint(o){const th=Object.hasOwn(THEMES,o.th)?o.th:'red',lk=Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',d=night(),id=[th,lk,d].join();if(id===shown)return;shown=id;flavour=th;LK=lk==='shaker'?'':lk;const r=document.documentElement,[,a,b,c,s]=THEMES[th],h=haloOf(th);
+  LC=lavaOf(th);LQ=[LC[1],LC[3]];
+  const v={milk:a,rich:b,deep:c,sw:s||'initial',swd:s?blend(s,c,.44):'initial',l1:LC[0],l2:LC[1],n1:LC[2],n2:LC[3],lq:LQ[0],lqd:LQ[1],ha:h[0],hb:h[1],hc:h[2],hd2:h[3]};for(const k in v)r.style.setProperty('--'+k,v[k]);r.dataset.look=lk;
   document.querySelectorAll('style[data-l]').forEach(e=>e.media=LK&&(e.dataset.l==='all'||e.dataset.l===LK)?'all':'not all');
   const m=LK==='halo'?d?'#000000':'#ffffff':LK?LQ[+d]:d?blend(c,'#000000',.72):blend(a,'#ffffff',.2);document.querySelectorAll('meta[name=theme-color]').forEach(e=>e.content=m)}
-paint({th:pref.get('th'),lk:pref.get('lk'),lc:pref.get('lc')});
+paint({th:pref.get('th'),lk:pref.get('lk')});
 const cv=c=>{const k=Object.hasOwn(COL,c)?c:'black';return`--c:${COL[k]};--o:#15140f`};
 const MUS={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',adductors:'Inner thigh',core:'Core'},GRP={...MUS,cardio:'Cardio'};
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
@@ -56,7 +62,7 @@ const X=(n,s,l,h)=>({id:Object.values(LIB).find(x=>x.n===n).id,s,l,h}),PLANS=[
   ['Pull','blue',[X('Barbell row',3,6,10),X('Lat pulldown',3,8,12),X('Seated cable row',3,8,12),X('Face pull',3,12,15),X('Dumbbell curl',3,8,12)]],
   ['Legs','green',[X('Squat',3,5,8),X('Romanian deadlift',3,8,12),X('Leg press',3,8,12),X('Lying leg curl',3,10,15),X('Standing calf raise',3,10,15)]]]]];
 /*PROGS*/
-const SET0={lk:'shaker',lc:'magma',sh:'classic',th:'red',goal:3,rest:1,sound:1,bar:20,plates:[25,20,15,10,5,2.5,1.25],hab:1,off:[],sx:'',eff:1,ew:''},MEAS={kg:['Body weight','kg',.1],waist:['Waist','cm',.5],chest:['Chest','cm',.5],hips:['Hips','cm',.5],arm:['Upper arm','cm',.5],thigh:['Thigh','cm',.5]};
+const SET0={lk:'shaker',sh:'classic',th:'red',goal:3,rest:1,sound:1,bar:20,plates:[25,20,15,10,5,2.5,1.25],hab:1,off:[],sx:'',eff:1,ew:''},MEAS={kg:['Body weight','kg',.1],waist:['Waist','cm',.5],chest:['Chest','cm',.5],hips:['Hips','cm',.5],arm:['Upper arm','cm',.5],thigh:['Thigh','cm',.5]};
 
 /* ---------- saving: one document per workout, routine, body day and so on ---------- */
 const COLS=['workouts','routines','exercises','body','photos','meta','targets'];
@@ -73,7 +79,7 @@ const NORM={
  photos:o=>({d:isD(o.d)?o.d:today(),ref:String(o.ref||''),at:nn(o.at)}),
  /* one target for each exercise: what to reach, by when, and where it started from */
  targets:o=>({k:nn(o.k,9999),r:nn(o.r,999),t:nn(o.t),d:nn(o.d),by:isD(o.by)?o.by:today(),s:isD(o.s)?o.s:today(),v:nn(o.v)}),
- meta:o=>({lk:Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',lc:Object.hasOwn(LAVA,o.lc)?o.lc:'magma',eff:o.eff===0?0:1,ew:isD(o.ew)?o.ew:'',goal:nn(o.goal,7)||3,rest:o.rest?1:0,sound:o.sound?1:0,bar:nn(o.bar,50),th:Object.hasOwn(THEMES,o.th)?o.th:'red',sh:Object.hasOwn(SHAKER,o.sh)?o.sh:'classic',plates:arr(o.plates).map(p=>nn(p,50)).filter(Boolean),hab:o.hab?1:0,sx:o.sx==='m'||o.sx==='f'?o.sx:'',off:arr(o.off).filter(k=>Object.hasOwn(KITN,k))})};
+ meta:o=>({lk:Object.hasOwn(LOOKN,o.lk)?o.lk:'shaker',eff:o.eff===0?0:1,ew:isD(o.ew)?o.ew:'',goal:nn(o.goal,7)||3,rest:o.rest?1:0,sound:o.sound?1:0,bar:nn(o.bar,50),th:Object.hasOwn(THEMES,o.th)?o.th:'red',sh:Object.hasOwn(SHAKER,o.sh)?o.sh:'classic',plates:arr(o.plates).map(p=>nn(p,50)).filter(Boolean),hab:o.hab?1:0,sx:o.sx==='m'||o.sx==='f'?o.sx:'',off:arr(o.off).filter(k=>Object.hasOwn(KITN,k))})};
 const clean=o=>JSON.parse(JSON.stringify(o));
 function write(c,id,v){if(v)D[c][id]=clean(NORM[c](v));else delete D[c][id];rev++;if(!real){pend[c+'/'+id]=v?D[c][id]:null;pump(c+'/'+id)}}
 async function pump(p){
@@ -287,7 +293,7 @@ for(const ev of['pointermove','pointerdown'])addEventListener(ev,e=>{const c=e.t
 addEventListener('resize',()=>{fitCard();plots();nameBar()});
 
 function render(){
-  if(ready()){const q={...SET0,...(D.meta.settings||real?.meta.settings)};paint(q);if(!real)for(const k of['th','lk','lc'])pref.set(k,q[k])}
+  if(ready()){const q={...SET0,...(D.meta.settings||real?.meta.settings)};paint(q);if(!real)for(const k of['th','lk'])pref.set(k,q[k])}
   const m=$('main');peek(m);if(ready())bodies();
   if(S.w&&!D.workouts[S.w])S.w=null;$('nav').hidden=!!S.w;document.body.classList.toggle('inw',!!S.w);
   $('nav').firstElementChild.innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}${t[1]}</button>`).join('');
@@ -357,7 +363,7 @@ const sKit=()=>{const off=cfg().off,st=stuck(),n=k=>allEx().filter(x=>x.st===k).
   ${KIT.map(([t,m])=>`<div><h3>${t}</h3>${Object.keys(m).map(k=>{const o=off.includes(k),l=n(k);return`<div class="li ${o?'off':''}"><span class="t"><strong>${m[k]}</strong><span>${o?'Not in your gym':l.length>1?pl(l.length,'exercise'):GRP[allEx().find(x=>x.st===k).m]}</span></span><button class="${o?'solid':'quiet'}" data-a="kitset" data-v="${k}" aria-label="${o?'Add back':'Remove'} ${m[k]}">${o?'Add back':'Remove'}</button></div>`}).join('')}</div>`).join('')}
   <button class="quiet" data-a="kitnew">${svg('plus')}Add a machine that isn’t listed</button></div>`};
 const sSet=()=>{const c=cfg(),t=(k,n,d)=>`<button class="li" data-a="set" data-v="${k}" role="switch" aria-checked="${!!c[k]}"><span class="t"><strong>${n}</strong><span>${d}</span></span><span class="tog" style="display:grid;place-items:center;height:40px" aria-pressed="${!!c[k]}">${c[k]?'On':'Off'}</span></button>`;
-  return dh('Settings')+`<div class="sh">${real?'':bkBox()}<div><h3 style="margin-bottom:10px">Design</h3><div class="ths three">${Object.entries(LOOKN).map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===c.lk}">${pickLook(k)}${n}</button>`).join('')}</div></div>${c.lk==='lava'?`<div><h3 style="margin-bottom:10px">Lava colour</h3><div class="ths three">${Object.entries(LAVA).map(([k,q])=>`<button data-a="lava" data-v="${k}" aria-pressed="${k===c.lc}"><i class="mb lg" style="--mb1:light-dark(${q[1]},${q[3]});--mb2:light-dark(${q[2]},${q[4]});--p:100%"></i>${q[0]}</button>`).join('')}</div></div>`:c.lk==='halo'?'':`<div><h3 style="margin-bottom:10px">Flavour</h3><div class="ths">${Object.entries(THEMES).map(([k,q])=>`<button data-a="theme" data-v="${k}" aria-pressed="${k===flavour}"><i style="--milk:${q[1]};--rich:${q[2]};--deep:${q[3]};--sw:${q[4]||'initial'};--swd:${q[4]?blend(q[4],q[3],.44):'initial'}"></i>${q[0]}</button>`).join('')}</div></div><div><h3 style="margin-bottom:10px">Shaker</h3><div class="ths five">${Object.keys(SHAKER).map(k=>`<button data-a="shaker" data-v="${k}" aria-pressed="${k===c.sh}">${pickShaker(k)}${SHAKER[k][0]}</button>`).join('')}</div></div>`}<div class="mini" style="align-items:center"><h3 style="flex:1">Sessions a week</h3><div><button class="ib" data-a="goal" data-v="-1" aria-label="Fewer">${svg('minus')}</button><b>${c.goal}</b><button class="ib" data-a="goal" data-v="1" aria-label="More">${svg('plus')}</button></div></div><div>${t('rest','Rest timer','Starts when you log a set')}${t('sound','Sound when rest ends','Plays while the app is open on screen')}${t('eff','Ask how hard each set was','Easy is 3 or more reps left, hard is none')}${hab?t('hab','Tick Gym in Habits','When you finish a workout'):''}</div><button class="quiet" data-a="ranksetup">${svg('medal')}Strength ranks</button><button class="quiet" data-a="kit">${svg('dumbbell')}Machines in my gym</button><button class="quiet" data-a="calc">${svg('disc-3')}Plate calculator</button><button class="quiet" data-a="demo">${real?'Close example data':'Look round with example data'}</button></div>`};
+  return dh('Settings')+`<div class="sh">${real?'':bkBox()}<div><h3 style="margin-bottom:10px">Design</h3><div class="ths three">${Object.entries(LOOKN).map(([k,n])=>`<button data-a="look" data-v="${k}" aria-pressed="${k===c.lk}">${pickLook(k)}${n}</button>`).join('')}</div></div><div><h3 style="margin-bottom:10px">Flavour</h3><div class="ths">${Object.entries(THEMES).map(([k,q])=>`<button data-a="theme" data-v="${k}" aria-pressed="${k===flavour}">${LK?look().swatch(k):`<i style="--milk:${q[1]};--rich:${q[2]};--deep:${q[3]};--sw:${q[4]||'initial'};--swd:${q[4]?blend(q[4],q[3],.44):'initial'}"></i>`}${q[0]}</button>`).join('')}</div></div>${LK?'':`<div><h3 style="margin-bottom:10px">Shaker</h3><div class="ths five">${Object.keys(SHAKER).map(k=>`<button data-a="shaker" data-v="${k}" aria-pressed="${k===c.sh}">${pickShaker(k)}${SHAKER[k][0]}</button>`).join('')}</div></div>`}<div class="mini" style="align-items:center"><h3 style="flex:1">Sessions a week</h3><div><button class="ib" data-a="goal" data-v="-1" aria-label="Fewer">${svg('minus')}</button><b>${c.goal}</b><button class="ib" data-a="goal" data-v="1" aria-label="More">${svg('plus')}</button></div></div><div>${t('rest','Rest timer','Starts when you log a set')}${t('sound','Sound when rest ends','Plays while the app is open on screen')}${t('eff','Ask how hard each set was','Easy is 3 or more reps left, hard is none')}${hab?t('hab','Tick Gym in Habits','When you finish a workout'):''}</div><button class="quiet" data-a="ranksetup">${svg('medal')}Strength ranks</button><button class="quiet" data-a="kit">${svg('dumbbell')}Machines in my gym</button><button class="quiet" data-a="calc">${svg('disc-3')}Plate calculator</button><button class="quiet" data-a="demo">${real?'Close example data':'Look round with example data'}</button></div>`};
 
 /* ---------- messages, celebration, timer ---------- */
 let tt=0,undo=null;
@@ -390,7 +396,7 @@ function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
 const A={...COACH,
   tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
-  dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},lava(v){A.dress({lc:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1))},
+  dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},
   begin(v){begin(from(v))},solo(v){const x=exo(v);begin({n:x.n,c:'orange',x:[ent(v)]})},resume(){S.w=liveW();S.cur=curOf(D.workouts[S.w]);S.dr={};render();keep();wake()},
   leave(){const w=D.workouts[S.w];if(w?.e&&!count(w)){write('workouts',S.w,null);toast('Nothing logged, so it was not saved')}S.w=null;S.ed=null;S.dr={};sleep();render()},
@@ -505,7 +511,7 @@ function demo(){
     if(d===5&&rnd()>.15){const w=gap(add(t,-83),k)/7;o.workouts['c'+k]=NORM.workouts({n:'Run',c:'orange',d:k,s,e:s+2e6,x:[{id:'run',s:1,l:25,h:25,l2:[{d:Math.round((3+w*.2)*10)/10,t:Math.round((3+w*.2)*(372-w*4)),at:s}]}]})}
     if(d===0)o.body[k]={kg:Math.round((82.4-gap(add(t,-83),k)*.028+rnd()*.7)*10)/10,...(par(k).getDate()<8?{waist:Math.round((90-gap(add(t,-83),k)*.03)*2)/2}:{})}}
   o.targets['bench-press']=NORM.targets({k:Math.ceil(st['bench-press'].k*1.12/5)*5,r:3,by:add(t,60),s:add(t,-30),v:st['bench-press'].k});o.targets['run']=NORM.targets({d:10,by:add(t,75),s:add(t,-30),v:4});
-  o.meta.settings=NORM.meta({...SET0,lk:cfg().lk,lc:cfg().lc,sx:'m'});return clean(o)}
+  o.meta.settings=NORM.meta({...SET0,lk:cfg().lk,sx:'m'});return clean(o)}
 
 /* ---------- start ---------- */
 render();
