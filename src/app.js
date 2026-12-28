@@ -30,7 +30,7 @@ const KIT=[
  ['Leg and core machines',{'leg-press':'Leg press','leg-press-45':'45 degree leg press','leg-ext':'Leg extension','seated-curl':'Seated leg curl','lying-curl':'Lying leg curl',abductor:'Hip abductor',adductor:'Hip adductor',calf:'Calf raise machine',hack:'Hack squat',glute:'Glute drive',ab:'Ab machine','back-ext':'Back extension'}],
  ['Cables and Smith',{cable:'Cable machine',smith:'Smith machine'}],
  ['Cardio machines',{treadmill:'Treadmill',cross:'Cross trainer',bike:'Exercise bike',rower:'Rowing machine',stairs:'Stair climber',stepper:'Stepper'}],
- ['Free weights and the rest',{barbell:'Barbells and squat rack',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
+ ['Free weights and the rest',{barbell:'Barbells and squat rack',trapbar:'Trap bar',decline:'Decline bench',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
 const TYPES={w:'Weight and reps',b:'Body weight reps',a:'Assisted reps',t:'Timed hold',c:'Cardio'};
 const X=(n,s,l,h)=>({id:Object.values(LIB).find(x=>x.n===n).id,s,l,h}),PLANS=[
  ['PureGym machine starter','Based on PureGym’s beginner routine, two workouts to alternate',[

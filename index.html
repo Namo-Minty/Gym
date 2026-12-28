@@ -357,6 +357,26 @@ Dumbbell reverse curl|forearms|biceps|w|dumbbell|1|0|dumbbell|dumbbell-reverse-c
 Cable wrist curl|forearms||w|cable|1.25|0|cable|cable-wrist-curl
 Cable reverse curl|forearms|biceps|w|cable|2.5|0|cable|cable-reverse-curl
 Plate pinch hold|forearms||t|weight plates|0|0|barbell|plate-pinch-hold
+Dumbbell fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-fly
+Decline bench press|chest|triceps,shoulders|w|barbell|2.5|1|decline|decline-bench-press
+Arnold press|shoulders|triceps|w|dumbbell|1|1|dumbbell|arnold-press
+Dumbbell front raise|shoulders||w|dumbbell|1|0|dumbbell|dumbbell-front-raise
+Incline dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|incline-dumbbell-curl
+Rope hammer curl|biceps|forearms|w|cable|2.5|0|cable|rope-hammer-curl
+Dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|dumbbell-overhead-tricep-extension
+Trap bar deadlift|back|quads,hamstrings,glutes|w|barbell|5|1|trapbar|trap-bar-deadlift
+Sumo deadlift|back|glutes,hamstrings,quads|w|barbell|5|1|barbell|sumo-deadlift
+Rack pull|back|glutes,hamstrings|w|barbell|5|1|barbell|rack-pull
+Cable pull-through|glutes|hamstrings|w|cable|2.5|0|cable|cable-pull-through
+Crunches|core||b|bodyweight|2.5|0||crunches
+Lying leg raise|core||b|bodyweight|2.5|0||lying-leg-raise
+Pallof press|core||w|cable|1.25|0|cable|pallof-press
+Cable woodchop|core|shoulders|w|cable|2.5|0|cable|cable-woodchop
+Bodyweight squat|quads|glutes|b|bodyweight|2.5|0||bodyweight-squat
+Wall sit|quads|glutes|t|bodyweight|0|0||wall-sit
+Mountain climbers|core|shoulders|t|bodyweight|0|0||mountain-climbers
+Burpees|quads|chest,shoulders,core|b|bodyweight|0|0||burpees
+Dead bug|core||b|bodyweight|0|0||dead-bug
 `;
 const GUIDES=`bench-press|flat bench, barbell bench, chest press|Lie on a flat bench with your eyes under the bar and your feet on the floor. Lower the bar to the middle of your chest, then press it up until your arms are straight.
 incline-bench-press|incline barbell press|Set the bench to a slight slope. Lower the bar to your upper chest, then press it straight up.
@@ -389,7 +409,7 @@ upright-row|barbell upright row|Hold the bar in front of your thighs. Pull it up
 barbell-curl|bicep curl, ez bar curl, bb curl|Stand with your palms facing forward and your elbows by your sides. Curl the bar up without swinging, then lower it slowly.
 dumbbell-curl|bicep curl, db curl|Stand with a dumbbell in each hand and your elbows by your sides. Curl them up without swinging, then lower slowly.
 hammer-curl|neutral grip curl|Hold the dumbbells with your palms facing each other. Curl them up with your elbows still, then lower slowly.
-preacher-curl|ez bar preacher|Rest the backs of your upper arms on the sloping pad. Curl the bar up, then lower it until your arms are nearly straight.
+preacher-curl|ez bar preacher, preacher bench, barbell preacher|Rest the backs of your upper arms on the sloping pad. Curl the bar up, then lower it until your arms are nearly straight.
 cable-curl|bicep curl, cable bicep curl|Stand facing a low pulley with your elbows by your sides. Curl the bar up to your chest, then lower it slowly.
 triceps-pushdown|triceps pushdown, tricep push down, rope pushdown, cable pushdown, press down|Stand facing a high pulley with your elbows by your sides. Push the bar or rope down until your arms are straight, moving only your forearms.
 overhead-triceps-extension|triceps extension, rope overhead extension|Face away from the pulley with the rope behind your head. Keep your elbows pointing forward and straighten your arms.
@@ -441,7 +461,7 @@ close-grip-lat-pulldown|narrow grip pulldown, v bar pulldown, lats|Hold the clos
 reverse-grip-lat-pulldown|underhand pulldown, supinated pulldown, lats|Hold the bar with your palms facing you, about shoulder width apart. Pull it to your upper chest, then let it rise slowly.
 single-arm-lat-pulldown|one arm pulldown, lats|Hold a high handle in one hand. Pull your elbow down to your side, then let your arm straighten. Do both sides.
 reverse-fly-machine|rear delt machine, reverse pec deck, rear delt fly, flye, flies|Sit facing the pad with the handles at shoulder height. Open your arms out wide and back, then return slowly.
-bicep-curl-machine|biceps curl, machine curl, arm curl|Rest your upper arms on the pad and line your elbows up with the pivot. Curl the handles up, then lower until your arms are nearly straight.
+bicep-curl-machine|preacher curl machine, biceps curl, machine curl, arm curl|Rest your upper arms on the pad and line your elbows up with the pivot. Curl the handles up, then lower until your arms are nearly straight.
 tricep-extension-machine|triceps extension, machine triceps, tricep press|Rest your upper arms on the pad and line your elbows up with the pivot. Push the handles until your arms are straight, then return slowly.
 ab-crunch-machine|abs, machine crunch, crunches, ab machine|Set the seat so the pads sit comfortably. Curl your chest down towards your hips with your stomach, not your arms.
 degree-leg-press|45 leg press, incline leg press, sled|Sit back with your feet about hip width apart on the plate, then release the safety handles. Lower the sled until your knees reach your chest, or just before your hips lift, then push up without locking your knees.
@@ -494,6 +514,26 @@ dumbbell-reverse-curl|db reverse curl, overhand curl|Stand with a dumbbell in ea
 cable-wrist-curl|wrist curl, wrist flexion|Put the pulley low and use a straight bar. Sit or kneel facing it with your forearms resting on a bench or your thighs, palms up. Let your wrists drop back, then curl them up.
 cable-reverse-curl|overhand cable curl, reverse grip cable curl|Stand facing a low pulley with a straight bar, palms facing down and elbows by your sides. Curl the bar up with your wrists straight, then lower slowly.
 plate-pinch-hold|plate pinch, pinch grip, grip hold|Put two light plates together with the smooth sides facing out. Pinch them between your fingers and thumb and hold them by your side. Keep your feet clear in case they slip.
+dumbbell-fly|db fly, flat fly, chest fly, flye|Lie on a flat bench with the dumbbells above your chest, palms facing each other and elbows slightly bent. Open your arms wide until you feel a stretch, then squeeze them back up.
+decline-bench-press|decline press, lower chest|Hook your feet under the pads and lie back on the sloping bench. Lower the bar to the bottom of your chest, then press it up. Use a spotter or the safety arms.
+arnold-press|arnie press, rotating shoulder press|Sit with the dumbbells in front of your shoulders and your palms facing you. Press up, turning your palms to face forward as you go, then reverse it on the way down.
+dumbbell-front-raise|front raise, db front raise, front delts|Stand with the dumbbells in front of your thighs. Lift them straight out in front to shoulder height without swinging, then lower slowly.
+incline-dumbbell-curl|incline curl, seated incline curl, db incline curl|Sit back on a sloping bench and let your arms hang straight down. Curl the dumbbells up with your upper arms still, then lower all the way.
+rope-hammer-curl|cable hammer curl, rope curl|Clip the rope to a low pulley and hold it with your palms facing each other. Curl it up with your elbows by your sides, then lower slowly.
+dumbbell-overhead-tricep-extension|french press, overhead extension, db tricep extension|Hold one dumbbell above your head with both hands. Bend your elbows to lower it behind your head, keeping them close in, then straighten your arms.
+trap-bar-deadlift|hex bar deadlift, hexagon bar|Stand in the middle of the bar and hold the side handles. Keep your back flat and chest up, then push the floor away until you are standing tall. Lower it under control.
+sumo-deadlift|wide stance deadlift|Take a wide stance with your toes turned out and hold the bar inside your knees. Keep your back flat and chest up, then push your feet into the floor and stand up.
+rack-pull|block pull, partial deadlift|Set the bar on the rack's safety bars at about knee height. Keep your back flat and pull it up until you are standing tall, then lower it gently back.
+cable-pull-through|pull through, rope pull through|Face away from a low pulley and hold the rope between your legs. Push your hips back with a flat back, then drive them forward and squeeze your bottom.
+crunches|crunch, ab crunch, abs|Lie on your back with your knees bent. Curl your head and shoulders off the floor towards your knees, then lower slowly. Your lower back stays down.
+lying-leg-raise|leg raises, floor leg raise, lower abs|Lie on your back with your legs straight. Lift them until they point up, then lower slowly without letting your lower back come off the floor.
+pallof-press|anti rotation press, paloff press|Stand side on to a pulley at chest height and hold the handle at your chest. Press it straight out without letting it turn you, pause, then bring it back. Do both sides.
+cable-woodchop|wood chop, woodchopper, cable chop|Stand side on to a high pulley and hold the handle with both hands. Pull it down and across your body to the far hip, turning as you go, then return slowly. Do both sides.
+bodyweight-squat|air squat, body weight squats, no kit squat|Stand with your feet about shoulder width apart. Sit down and back until your thighs are about level with the floor, then stand up. Keep your heels down.
+wall-sit|wall squat, wall hold|Lean your back against a wall and slide down until your knees are bent at a right angle. Hold it there and keep breathing.
+mountain-climbers|mountain climber|Start in a press-up position. Bring one knee towards your chest, then swap legs quickly, as if you were running on the spot. Keep your hips low.
+burpees|burpee, full body|Squat down and put your hands on the floor. Jump your feet back, do a press-up if you like, jump your feet in, then leap up with your arms above your head.
+dead-bug|deadbug, anti extension|Lie on your back with your arms up and your knees bent above your hips. Lower one arm and the opposite leg towards the floor, bring them back, then swap. Keep your lower back pressed down.
 `;
 </script>
 <script>
@@ -529,7 +569,7 @@ const KIT=[
  ['Leg and core machines',{'leg-press':'Leg press','leg-press-45':'45 degree leg press','leg-ext':'Leg extension','seated-curl':'Seated leg curl','lying-curl':'Lying leg curl',abductor:'Hip abductor',adductor:'Hip adductor',calf:'Calf raise machine',hack:'Hack squat',glute:'Glute drive',ab:'Ab machine','back-ext':'Back extension'}],
  ['Cables and Smith',{cable:'Cable machine',smith:'Smith machine'}],
  ['Cardio machines',{treadmill:'Treadmill',cross:'Cross trainer',bike:'Exercise bike',rower:'Rowing machine',stairs:'Stair climber',stepper:'Stepper'}],
- ['Free weights and the rest',{barbell:'Barbells and squat rack',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
+ ['Free weights and the rest',{barbell:'Barbells and squat rack',trapbar:'Trap bar',decline:'Decline bench',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
 const TYPES={w:'Weight and reps',b:'Body weight reps',a:'Assisted reps',t:'Timed hold',c:'Cardio'};
 const X=(n,s,l,h)=>({id:Object.values(LIB).find(x=>x.n===n).id,s,l,h}),PLANS=[
  ['PureGym machine starter','Based on PureGym’s beginner routine, two workouts to alternate',[
@@ -725,8 +765,11 @@ const STD={
 'pec-deck':[[37,58,85,118,154],[13,24,40,59,80]],'machine-row':[[41,67,100,141,186],[21,35,53,75,100]],'lateral-raise':[[4.5,9,16,24,34],[3,5.5,9,13,18]],'ab-crunch-machine':[[26,46,74,107,145],[14,26,43,65,89]],
 'cable-crunch':[[23,41,65,95,128],[16,29,48,72,98]],'hack-squat':[[58,99,152,217,289],[26,53,92,142,200]],'smith-machine-bench-press':[[45,65,90,120,152],[17,29,46,67,90]],'dumbbell-bench-press':[[17,26,39,53,69],[7,13,20,29,40]],
 'barbell-wrist-curl':[[6,19,41,71,109],[1,9,24,46,74]],'barbell-reverse-wrist-curl':[[2,14,37,71,114],[1,8,22,42,67]],'reverse-curl':[[13,24,38,56,77],[7,13,22,32,44]],
-'dumbbell-wrist-curl':[[6.5,14,25.5,40,57],[3,7.5,15.5,25,36.5]],'dumbbell-reverse-wrist-curl':[[2,7,16,28,42],[2,5,11,18,27]],'dumbbell-reverse-curl':[[4,9,18,29,43],[4,7,10,15,20]]},
-LIKE={'incline-chest-press-machine':['machine-chest-press',.9],'incline-dumbbell-press':['dumbbell-bench-press',.9],'dumbbell-shoulder-press':['dumbbell-bench-press',.75],'close-grip-bench-press':['bench-press',.85],'front-squat':['squat',.8],'smith-machine-squat':['squat',1],'smith-machine-incline-press':['incline-bench-press',1],'smith-machine-shoulder-press':['overhead-press',1],'smith-machine-calf-raise':['standing-calf-raise',1],'romanian-deadlift':['deadlift',.8],'barbell-row':['seated-cable-row',1],'close-grip-lat-pulldown':['lat-pulldown',1],'reverse-grip-lat-pulldown':['lat-pulldown',1],'lying-leg-curl':['seated-leg-curl',.9],'barbell-curl':['cable-curl',1],'preacher-curl':['cable-curl',.9],'hammer-curl':['dumbbell-curl',1],'dumbbell-preacher-curl':['dumbbell-curl',.9],'close-grip-dumbbell-press':['dumbbell-bench-press',.85],'tricep-extension-machine':['triceps-pushdown',1],'overhead-triceps-extension':['triceps-pushdown',.8],'glute-drive-machine':['hip-thrust',1],'glute-bridge':['hip-thrust',1],'cable-reverse-curl':['reverse-curl',1],'cable-wrist-curl':['barbell-wrist-curl',1]},
+'dumbbell-wrist-curl':[[6.5,14,25.5,40,57],[3,7.5,15.5,25,36.5]],'dumbbell-reverse-wrist-curl':[[2,7,16,28,42],[2,5,11,18,27]],'dumbbell-reverse-curl':[[4,9,18,29,43],[4,7,10,15,20]],
+'dumbbell-fly':[[7,14,23,34,48],[4,7,12,18,24]],'decline-bench-press':[[52,76,105,140,178],[20,35,54,79,106]],'arnold-press':[[9,16,24,34,45],[6,9,12,17,22]],'dumbbell-front-raise':[[4,9,17,27,39],[3,6,9,14,20]],
+'incline-dumbbell-curl':[[8,13,19,25,33],[5,8,11,15,20]],'dumbbell-overhead-tricep-extension':[[5,11,20,33,47],[3,7,12,18,25]],'trap-bar-deadlift':[[91,125,166,214,264],[50,71,98,129,163]],
+'sumo-deadlift':[[90,125,168,217,269],[48,69,95,125,158]],'rack-pull':[[96,138,192,253,320],[55,82,116,155,198]],'cable-pull-through':[[13,32,60,97,140],[10,22,40,64,92]],'cable-woodchop':[[7,19,36,60,88],[6,12,21,33,46]]},
+LIKE={'incline-chest-press-machine':['machine-chest-press',.9],'incline-dumbbell-press':['dumbbell-bench-press',.9],'dumbbell-shoulder-press':['dumbbell-bench-press',.75],'close-grip-bench-press':['bench-press',.85],'front-squat':['squat',.8],'smith-machine-squat':['squat',1],'smith-machine-incline-press':['incline-bench-press',1],'smith-machine-shoulder-press':['overhead-press',1],'smith-machine-calf-raise':['standing-calf-raise',1],'romanian-deadlift':['deadlift',.8],'barbell-row':['seated-cable-row',1],'close-grip-lat-pulldown':['lat-pulldown',1],'reverse-grip-lat-pulldown':['lat-pulldown',1],'lying-leg-curl':['seated-leg-curl',.9],'barbell-curl':['cable-curl',1],'preacher-curl':['cable-curl',.9],'hammer-curl':['dumbbell-curl',1],'dumbbell-preacher-curl':['dumbbell-curl',.9],'close-grip-dumbbell-press':['dumbbell-bench-press',.85],'tricep-extension-machine':['triceps-pushdown',1],'overhead-triceps-extension':['triceps-pushdown',.8],'glute-drive-machine':['hip-thrust',1],'glute-bridge':['hip-thrust',1],'cable-reverse-curl':['reverse-curl',1],'cable-wrist-curl':['barbell-wrist-curl',1],'rope-hammer-curl':['cable-curl',1]},
 /* pull-ups and dips count the weight you really move, as a share of body weight, so help takes some off and a belt adds some */
 OWN=[[.98,1.18,1.41,1.67,1.93],[.75,.93,1.13,1.35,1.59]],BWT={'pull-ups':1,'chin-ups':1.03,'assisted-pull-up':1,'dips':1.12,'assisted-dip':1.12};
 const TIER=[['Chalk','#d8d2c2'],['Clay','#c9794a'],['Iron','#85827d'],['Steel','#a5c0d4'],['Cobalt','#3b74ff'],['Amethyst','#a565f5'],['Ruby','#ee3158'],['Topaz','#ffab1f'],['Aurora','#2be3b4']],FLOOR=[0,150,250,350,450,550,650,750,850,1000],AT=[200,350,500,650,800],ROM=['I','II','III'];

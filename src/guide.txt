@@ -29,7 +29,7 @@ upright-row|barbell upright row|Hold the bar in front of your thighs. Pull it up
 barbell-curl|bicep curl, ez bar curl, bb curl|Stand with your palms facing forward and your elbows by your sides. Curl the bar up without swinging, then lower it slowly.
 dumbbell-curl|bicep curl, db curl|Stand with a dumbbell in each hand and your elbows by your sides. Curl them up without swinging, then lower slowly.
 hammer-curl|neutral grip curl|Hold the dumbbells with your palms facing each other. Curl them up with your elbows still, then lower slowly.
-preacher-curl|ez bar preacher|Rest the backs of your upper arms on the sloping pad. Curl the bar up, then lower it until your arms are nearly straight.
+preacher-curl|ez bar preacher, preacher bench, barbell preacher|Rest the backs of your upper arms on the sloping pad. Curl the bar up, then lower it until your arms are nearly straight.
 cable-curl|bicep curl, cable bicep curl|Stand facing a low pulley with your elbows by your sides. Curl the bar up to your chest, then lower it slowly.
 triceps-pushdown|triceps pushdown, tricep push down, rope pushdown, cable pushdown, press down|Stand facing a high pulley with your elbows by your sides. Push the bar or rope down until your arms are straight, moving only your forearms.
 overhead-triceps-extension|triceps extension, rope overhead extension|Face away from the pulley with the rope behind your head. Keep your elbows pointing forward and straighten your arms.
@@ -81,7 +81,7 @@ close-grip-lat-pulldown|narrow grip pulldown, v bar pulldown, lats|Hold the clos
 reverse-grip-lat-pulldown|underhand pulldown, supinated pulldown, lats|Hold the bar with your palms facing you, about shoulder width apart. Pull it to your upper chest, then let it rise slowly.
 single-arm-lat-pulldown|one arm pulldown, lats|Hold a high handle in one hand. Pull your elbow down to your side, then let your arm straighten. Do both sides.
 reverse-fly-machine|rear delt machine, reverse pec deck, rear delt fly, flye, flies|Sit facing the pad with the handles at shoulder height. Open your arms out wide and back, then return slowly.
-bicep-curl-machine|biceps curl, machine curl, arm curl|Rest your upper arms on the pad and line your elbows up with the pivot. Curl the handles up, then lower until your arms are nearly straight.
+bicep-curl-machine|preacher curl machine, biceps curl, machine curl, arm curl|Rest your upper arms on the pad and line your elbows up with the pivot. Curl the handles up, then lower until your arms are nearly straight.
 tricep-extension-machine|triceps extension, machine triceps, tricep press|Rest your upper arms on the pad and line your elbows up with the pivot. Push the handles until your arms are straight, then return slowly.
 ab-crunch-machine|abs, machine crunch, crunches, ab machine|Set the seat so the pads sit comfortably. Curl your chest down towards your hips with your stomach, not your arms.
 degree-leg-press|45 leg press, incline leg press, sled|Sit back with your feet about hip width apart on the plate, then release the safety handles. Lower the sled until your knees reach your chest, or just before your hips lift, then push up without locking your knees.
@@ -134,3 +134,23 @@ dumbbell-reverse-curl|db reverse curl, overhand curl|Stand with a dumbbell in ea
 cable-wrist-curl|wrist curl, wrist flexion|Put the pulley low and use a straight bar. Sit or kneel facing it with your forearms resting on a bench or your thighs, palms up. Let your wrists drop back, then curl them up.
 cable-reverse-curl|overhand cable curl, reverse grip cable curl|Stand facing a low pulley with a straight bar, palms facing down and elbows by your sides. Curl the bar up with your wrists straight, then lower slowly.
 plate-pinch-hold|plate pinch, pinch grip, grip hold|Put two light plates together with the smooth sides facing out. Pinch them between your fingers and thumb and hold them by your side. Keep your feet clear in case they slip.
+dumbbell-fly|db fly, flat fly, chest fly, flye|Lie on a flat bench with the dumbbells above your chest, palms facing each other and elbows slightly bent. Open your arms wide until you feel a stretch, then squeeze them back up.
+decline-bench-press|decline press, lower chest|Hook your feet under the pads and lie back on the sloping bench. Lower the bar to the bottom of your chest, then press it up. Use a spotter or the safety arms.
+arnold-press|arnie press, rotating shoulder press|Sit with the dumbbells in front of your shoulders and your palms facing you. Press up, turning your palms to face forward as you go, then reverse it on the way down.
+dumbbell-front-raise|front raise, db front raise, front delts|Stand with the dumbbells in front of your thighs. Lift them straight out in front to shoulder height without swinging, then lower slowly.
+incline-dumbbell-curl|incline curl, seated incline curl, db incline curl|Sit back on a sloping bench and let your arms hang straight down. Curl the dumbbells up with your upper arms still, then lower all the way.
+rope-hammer-curl|cable hammer curl, rope curl|Clip the rope to a low pulley and hold it with your palms facing each other. Curl it up with your elbows by your sides, then lower slowly.
+dumbbell-overhead-tricep-extension|french press, overhead extension, db tricep extension|Hold one dumbbell above your head with both hands. Bend your elbows to lower it behind your head, keeping them close in, then straighten your arms.
+trap-bar-deadlift|hex bar deadlift, hexagon bar|Stand in the middle of the bar and hold the side handles. Keep your back flat and chest up, then push the floor away until you are standing tall. Lower it under control.
+sumo-deadlift|wide stance deadlift|Take a wide stance with your toes turned out and hold the bar inside your knees. Keep your back flat and chest up, then push your feet into the floor and stand up.
+rack-pull|block pull, partial deadlift|Set the bar on the rack's safety bars at about knee height. Keep your back flat and pull it up until you are standing tall, then lower it gently back.
+cable-pull-through|pull through, rope pull through|Face away from a low pulley and hold the rope between your legs. Push your hips back with a flat back, then drive them forward and squeeze your bottom.
+crunches|crunch, ab crunch, abs|Lie on your back with your knees bent. Curl your head and shoulders off the floor towards your knees, then lower slowly. Your lower back stays down.
+lying-leg-raise|leg raises, floor leg raise, lower abs|Lie on your back with your legs straight. Lift them until they point up, then lower slowly without letting your lower back come off the floor.
+pallof-press|anti rotation press, paloff press|Stand side on to a pulley at chest height and hold the handle at your chest. Press it straight out without letting it turn you, pause, then bring it back. Do both sides.
+cable-woodchop|wood chop, woodchopper, cable chop|Stand side on to a high pulley and hold the handle with both hands. Pull it down and across your body to the far hip, turning as you go, then return slowly. Do both sides.
+bodyweight-squat|air squat, body weight squats, no kit squat|Stand with your feet about shoulder width apart. Sit down and back until your thighs are about level with the floor, then stand up. Keep your heels down.
+wall-sit|wall squat, wall hold|Lean your back against a wall and slide down until your knees are bent at a right angle. Hold it there and keep breathing.
+mountain-climbers|mountain climber|Start in a press-up position. Bring one knee towards your chest, then swap legs quickly, as if you were running on the spot. Keep your hips low.
+burpees|burpee, full body|Squat down and put your hands on the floor. Jump your feet back, do a press-up if you like, jump your feet in, then leap up with your arms above your head.
+dead-bug|deadbug, anti extension|Lie on your back with your arms up and your knees bent above your hips. Lower one arm and the opposite leg towards the floor, bring them back, then swap. Keep your lower back pressed down.

@@ -134,3 +134,23 @@ Dumbbell reverse curl|forearms|biceps|w|dumbbell|1|0|dumbbell|dumbbell-reverse-c
 Cable wrist curl|forearms||w|cable|1.25|0|cable|cable-wrist-curl
 Cable reverse curl|forearms|biceps|w|cable|2.5|0|cable|cable-reverse-curl
 Plate pinch hold|forearms||t|weight plates|0|0|barbell|plate-pinch-hold
+Dumbbell fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-fly
+Decline bench press|chest|triceps,shoulders|w|barbell|2.5|1|decline|decline-bench-press
+Arnold press|shoulders|triceps|w|dumbbell|1|1|dumbbell|arnold-press
+Dumbbell front raise|shoulders||w|dumbbell|1|0|dumbbell|dumbbell-front-raise
+Incline dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|incline-dumbbell-curl
+Rope hammer curl|biceps|forearms|w|cable|2.5|0|cable|rope-hammer-curl
+Dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|dumbbell-overhead-tricep-extension
+Trap bar deadlift|back|quads,hamstrings,glutes|w|barbell|5|1|trapbar|trap-bar-deadlift
+Sumo deadlift|back|glutes,hamstrings,quads|w|barbell|5|1|barbell|sumo-deadlift
+Rack pull|back|glutes,hamstrings|w|barbell|5|1|barbell|rack-pull
+Cable pull-through|glutes|hamstrings|w|cable|2.5|0|cable|cable-pull-through
+Crunches|core||b|bodyweight|2.5|0||crunches
+Lying leg raise|core||b|bodyweight|2.5|0||lying-leg-raise
+Pallof press|core||w|cable|1.25|0|cable|pallof-press
+Cable woodchop|core|shoulders|w|cable|2.5|0|cable|cable-woodchop
+Bodyweight squat|quads|glutes|b|bodyweight|2.5|0||bodyweight-squat
+Wall sit|quads|glutes|t|bodyweight|0|0||wall-sit
+Mountain climbers|core|shoulders|t|bodyweight|0|0||mountain-climbers
+Burpees|quads|chest,shoulders,core|b|bodyweight|0|0||burpees
+Dead bug|core||b|bodyweight|0|0||dead-bug
