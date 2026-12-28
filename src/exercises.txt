@@ -7,25 +7,25 @@ Cable fly|chest|shoulders|w|cable|2.5|0|cable|cable-fly
 Machine fly|chest||w|machine|5|0|fly|pec-deck
 Dips|chest|triceps,shoulders|b|bodyweight|2.5|1|dip|dips
 Press-ups|chest|triceps,shoulders|b|bodyweight|2.5|0||press-ups
-Deadlift|back|hamstrings,glutes|w|barbell|5|1|barbell|deadlift
-Barbell row|back|biceps|w|barbell|2.5|1|barbell|barbell-row
-Dumbbell row|back|biceps|w|dumbbell|2|1|dumbbell|dumbbell-row
-Seated cable row|back|biceps|w|cable|5|1|cable-row|seated-cable-row
-Seated row machine|back|biceps|w|machine|5|1|row|machine-row
-Lat pulldown|back|biceps|w|cable|5|1|pulldown|lat-pulldown
-Pull-ups|back|biceps|b|bodyweight|2.5|1|bar|pull-ups
-Chin-ups|back|biceps|b|bodyweight|2.5|1|bar|chin-ups
-Straight-arm pulldown|back||w|cable|2.5|0|cable|straight-arm-pulldown
-Back extension|back|glutes,hamstrings|b|bodyweight|5|0|back-ext|back-extension
-Shrugs|back||w|dumbbell|2|0|dumbbell|shrugs
+Deadlift|lowback|hamstrings,glutes,traps|w|barbell|5|1|barbell|deadlift
+Barbell row|upback|lats,biceps|w|barbell|2.5|1|barbell|barbell-row
+Dumbbell row|lats|upback,biceps|w|dumbbell|2|1|dumbbell|dumbbell-row
+Seated cable row|upback|lats,biceps|w|cable|5|1|cable-row|seated-cable-row
+Seated row machine|upback|lats,biceps|w|machine|5|1|row|machine-row
+Lat pulldown|lats|upback,biceps|w|cable|5|1|pulldown|lat-pulldown
+Pull-ups|lats|upback,biceps|b|bodyweight|2.5|1|bar|pull-ups
+Chin-ups|lats|biceps,upback|b|bodyweight|2.5|1|bar|chin-ups
+Straight-arm pulldown|lats||w|cable|2.5|0|cable|straight-arm-pulldown
+Back extension|lowback|glutes,hamstrings|b|bodyweight|5|0|back-ext|back-extension
+Shrugs|traps||w|dumbbell|2|0|dumbbell|shrugs
 Overhead press|shoulders|triceps|w|barbell|2.5|1|barbell|overhead-press
 Dumbbell shoulder press|shoulders|triceps|w|dumbbell|2|1|dumbbell|dumbbell-shoulder-press
 Shoulder press machine|shoulders|triceps|w|machine|5|1|shoulder-press|machine-shoulder-press
 Lateral raise|shoulders||w|dumbbell|1|0|dumbbell|lateral-raise
 Cable lateral raise|shoulders||w|cable|1.25|0|cable|cable-lateral-raise
-Face pull|shoulders|back|w|cable|2.5|0|cable|face-pull
-Reverse fly|shoulders|back|w|dumbbell|1|0|dumbbell|reverse-fly
-Upright row|shoulders|back|w|barbell|2.5|0|barbell|upright-row
+Face pull|shoulders|upback,traps|w|cable|2.5|0|cable|face-pull
+Reverse fly|shoulders|upback|w|dumbbell|1|0|dumbbell|reverse-fly
+Upright row|shoulders|traps|w|barbell|2.5|0|barbell|upright-row
 Barbell curl|biceps||w|barbell|2.5|0|barbell|barbell-curl
 Dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-curl
 Hammer curl|biceps|forearms|w|dumbbell|1|0|dumbbell|hammer-curl
@@ -43,10 +43,10 @@ Leg extension|quads||w|machine|5|0|leg-ext|leg-extension
 Bulgarian split squat|quads|glutes|w|dumbbell|2|1|dumbbell|bulgarian-split-squat
 Lunges|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|lunges
 Goblet squat|quads|glutes|w|dumbbell|2|1|dumbbell|goblet-squat
-Romanian deadlift|hamstrings|glutes,back|w|barbell|2.5|1|barbell|romanian-deadlift
+Romanian deadlift|hamstrings|glutes,lowback|w|barbell|2.5|1|barbell|romanian-deadlift
 Lying leg curl|hamstrings||w|machine|5|0|lying-curl|lying-leg-curl
 Seated leg curl|hamstrings||w|machine|5|0|seated-curl|seated-leg-curl
-Good morning|hamstrings|back,glutes|w|barbell|2.5|1|barbell|good-morning
+Good morning|hamstrings|lowback,glutes|w|barbell|2.5|1|barbell|good-morning
 Hip thrust|glutes|hamstrings|w|barbell|5|1|barbell|hip-thrust
 Glute bridge|glutes|hamstrings|w|barbell|5|0|barbell|glute-bridge
 Seated hip abduction|glutes||w|machine|5|0|abductor|hip-abduction
@@ -55,14 +55,14 @@ Standing calf raise|calves||w|machine|5|0|calf|standing-calf-raise
 Seated calf raise|calves||w|machine|5|0|calf|seated-calf-raise
 Plank|core||t|bodyweight|0|0||plank
 Side plank|core||t|bodyweight|0|0||side-plank
-Dead hang|back|forearms|t|bodyweight|0|0|bar|dead-hang
+Dead hang|lats|forearms|t|bodyweight|0|0|bar|dead-hang
 Hanging leg raise|core||b|bodyweight|2.5|0|bar|hanging-leg-raise
 Cable crunch|core||w|cable|2.5|0|cable|cable-crunch
 Sit-ups|core||b|bodyweight|2.5|0||sit-ups
 Ab wheel|core||b|bodyweight|2.5|0|wheel|ab-wheel
 Russian twist|core||b|bodyweight|2.5|0||russian-twist
-Kettlebell swing|glutes|hamstrings,back|w|kettlebell|4|0|kettlebell|kettlebell-swing
-Farmer's walk|back|core,forearms|t|dumbbell|0|0|dumbbell|farmer-s-walk
+Kettlebell swing|glutes|hamstrings,lowback|w|kettlebell|4|0|kettlebell|kettlebell-swing
+Farmer's walk|traps|core,forearms|t|dumbbell|0|0|dumbbell|farmer-s-walk
 Run|cardio||c|outdoors|0|0||run
 Treadmill|cardio||c|machine|0|0|treadmill|treadmill
 Walk|cardio||c|outdoors|0|0||walk
@@ -75,12 +75,12 @@ Stair climber|cardio||c|machine|0|0|stairs|stair-climber
 Swim|cardio||c|pool|0|0||swim
 Skipping|cardio||c|bodyweight|0|0||skipping
 Incline chest press machine|chest|shoulders,triceps|w|machine|5|1|chest-incline|incline-chest-press-machine
-Assisted pull-up|back|biceps|a|machine|5|1|assisted|assisted-pull-up
+Assisted pull-up|lats|upback,biceps|a|machine|5|1|assisted|assisted-pull-up
 Assisted dip|chest|triceps,shoulders|a|machine|5|1|assisted|assisted-dip
-Close grip lat pulldown|back|biceps|w|cable|5|1|pulldown|close-grip-lat-pulldown
-Reverse grip lat pulldown|back|biceps|w|cable|5|1|pulldown|reverse-grip-lat-pulldown
-Single arm lat pulldown|back|biceps|w|cable|2.5|0|cable|single-arm-lat-pulldown
-Reverse fly machine|shoulders|back|w|machine|5|0|fly|reverse-fly-machine
+Close grip lat pulldown|lats|upback,biceps|w|cable|5|1|pulldown|close-grip-lat-pulldown
+Reverse grip lat pulldown|lats|biceps,upback|w|cable|5|1|pulldown|reverse-grip-lat-pulldown
+Single arm lat pulldown|lats|biceps|w|cable|2.5|0|cable|single-arm-lat-pulldown
+Reverse fly machine|shoulders|upback|w|machine|5|0|fly|reverse-fly-machine
 Bicep curl machine|biceps||w|machine|5|0|curl|bicep-curl-machine
 Tricep extension machine|triceps||w|machine|5|0|tricep|tricep-extension-machine
 Ab crunch machine|core||w|machine|5|0|ab|ab-crunch-machine
@@ -94,32 +94,32 @@ Smith machine bench press|chest|triceps,shoulders|w|Smith machine|2.5|1|smith|sm
 Smith machine incline press|chest|shoulders,triceps|w|Smith machine|2.5|1|smith|smith-machine-incline-press
 Smith machine shoulder press|shoulders|triceps|w|Smith machine|2.5|1|smith|smith-machine-shoulder-press
 Smith machine calf raise|calves||w|Smith machine|5|0|smith|smith-machine-calf-raise
-Cable rear delt fly|shoulders|back|w|cable|1.25|0|cable|cable-rear-delt-fly
+Cable rear delt fly|shoulders|upback|w|cable|1.25|0|cable|cable-rear-delt-fly
 Cable front raise|shoulders||w|cable|1.25|0|cable|cable-front-raise
 Cable hip abduction|glutes||w|cable|1.25|0|cable|cable-hip-abduction
-TRX row|back|biceps|b|TRX|0|0|trx|trx-row
+TRX row|upback|lats,biceps|b|TRX|0|0|trx|trx-row
 Battle ropes|shoulders|core|t|ropes|0|0|ropes|battle-ropes
 Stepper|cardio||c|machine|0|0|stepper|stepper
 Dumbbell squat|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-squat
-Dumbbell deadlift|back|hamstrings,glutes|w|dumbbell|2|1|dumbbell|dumbbell-deadlift
-Dumbbell Romanian deadlift|hamstrings|glutes,back|w|dumbbell|2|1|dumbbell|dumbbell-romanian-deadlift
+Dumbbell deadlift|lowback|hamstrings,glutes,traps|w|dumbbell|2|1|dumbbell|dumbbell-deadlift
+Dumbbell Romanian deadlift|hamstrings|glutes,lowback|w|dumbbell|2|1|dumbbell|dumbbell-romanian-deadlift
 Dumbbell hip thrust|glutes|hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-hip-thrust
 Dumbbell glute bridge|glutes|hamstrings|w|dumbbell|2|0|dumbbell|dumbbell-glute-bridge
 Dumbbell skull crushers|triceps||w|dumbbell|1|0|dumbbell|dumbbell-skull-crushers
 Close-grip dumbbell press|triceps|chest,shoulders|w|dumbbell|2|1|dumbbell|close-grip-dumbbell-press
-Dumbbell upright row|shoulders|back|w|dumbbell|1|0|dumbbell|dumbbell-upright-row
+Dumbbell upright row|shoulders|traps|w|dumbbell|1|0|dumbbell|dumbbell-upright-row
 Dumbbell preacher curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-preacher-curl
-Barbell shrugs|back||w|barbell|2.5|0|barbell|barbell-shrugs
+Barbell shrugs|traps||w|barbell|2.5|0|barbell|barbell-shrugs
 Barbell lunges|quads|glutes,hamstrings|w|barbell|2.5|1|barbell|barbell-lunges
 Barbell Bulgarian split squat|quads|glutes|w|barbell|2.5|1|barbell|barbell-bulgarian-split-squat
 Dumbbell step-up|quads|glutes|w|dumbbell|2|1|dumbbell|dumbbell-step-up
 Reverse lunge|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|reverse-lunge
 Single-leg Romanian deadlift|hamstrings|glutes|w|dumbbell|2|1|dumbbell|single-leg-romanian-deadlift
-Chest-supported row|back|biceps|w|dumbbell|2|1|dumbbell|chest-supported-row
-T-bar row|back|biceps|w|plate-loaded|2.5|1|barbell|t-bar-row
-Snatch-grip deadlift|back|hamstrings,glutes|w|barbell|2.5|1|barbell|snatch-grip-deadlift
-Dumbbell pullover|back|chest|w|dumbbell|2|0|dumbbell|dumbbell-pullover
-Dumbbell high pull|shoulders|back|w|dumbbell|1|0|dumbbell|dumbbell-high-pull
+Chest-supported row|upback|lats,biceps|w|dumbbell|2|1|dumbbell|chest-supported-row
+T-bar row|upback|lats,biceps|w|plate-loaded|2.5|1|barbell|t-bar-row
+Snatch-grip deadlift|lowback|hamstrings,glutes,upback|w|barbell|2.5|1|barbell|snatch-grip-deadlift
+Dumbbell pullover|lats|chest|w|dumbbell|2|0|dumbbell|dumbbell-pullover
+Dumbbell high pull|shoulders|traps|w|dumbbell|1|0|dumbbell|dumbbell-high-pull
 Dumbbell floor fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-floor-fly
 Cable external rotation|shoulders||w|cable|1.25|0|cable|cable-external-rotation
 Concentration curl|biceps||w|dumbbell|1|0|dumbbell|concentration-curl
@@ -141,9 +141,9 @@ Dumbbell front raise|shoulders||w|dumbbell|1|0|dumbbell|dumbbell-front-raise
 Incline dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|incline-dumbbell-curl
 Rope hammer curl|biceps|forearms|w|cable|2.5|0|cable|rope-hammer-curl
 Dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|dumbbell-overhead-tricep-extension
-Trap bar deadlift|back|quads,hamstrings,glutes|w|barbell|5|1|trapbar|trap-bar-deadlift
-Sumo deadlift|back|glutes,hamstrings,quads|w|barbell|5|1|barbell|sumo-deadlift
-Rack pull|back|glutes,hamstrings|w|barbell|5|1|barbell|rack-pull
+Trap bar deadlift|lowback|quads,hamstrings,glutes|w|barbell|5|1|trapbar|trap-bar-deadlift
+Sumo deadlift|lowback|glutes,hamstrings,quads|w|barbell|5|1|barbell|sumo-deadlift
+Rack pull|lowback|glutes,hamstrings,traps|w|barbell|5|1|barbell|rack-pull
 Cable pull-through|glutes|hamstrings|w|cable|2.5|0|cable|cable-pull-through
 Crunches|core||b|bodyweight|2.5|0||crunches
 Lying leg raise|core||b|bodyweight|2.5|0||lying-leg-raise
@@ -154,3 +154,8 @@ Wall sit|quads|glutes|t|bodyweight|0|0||wall-sit
 Mountain climbers|core|shoulders|t|bodyweight|0|0||mountain-climbers
 Burpees|quads|chest,shoulders,core|b|bodyweight|0|0||burpees
 Dead bug|core||b|bodyweight|0|0||dead-bug
+Narrow grip cable row|lats|upback,biceps|w|cable|5|1|cable-row|narrow-grip-cable-row
+Wide grip cable row|upback|traps,lats,biceps|w|cable|5|1|cable-row|wide-grip-cable-row
+Narrow grip machine row|lats|upback,biceps|w|machine|5|1|row|narrow-grip-machine-row
+Wide grip machine row|upback|traps,lats,biceps|w|machine|5|1|row|wide-grip-machine-row
+Smith machine row|upback|lats,biceps|w|Smith machine|2.5|1|smith|smith-machine-row

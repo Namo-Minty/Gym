@@ -35,7 +35,9 @@ function paint(o){const th=Object.hasOwn(THEMES,o.th)?o.th:'red',lk=Object.hasOw
   const m=LK==='halo'?d?'#000000':'#ffffff':LK?LQ[+d]:d?blend(c,'#000000',.72):blend(a,'#ffffff',.2);document.querySelectorAll('meta[name=theme-color]').forEach(e=>e.content=m)}
 paint({th:pref.get('th'),lk:pref.get('lk')});
 const cv=c=>{const k=Object.hasOwn(COL,c)?c:'black';return`--c:${COL[k]};--o:#15140f`};
-const MUS={chest:'Chest',back:'Back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',adductors:'Inner thigh',core:'Core'},GRP={...MUS,cardio:'Cardio'};
+const MUS={chest:'Chest',lats:'Lats',upback:'Upper back',traps:'Traps',lowback:'Lower back',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',adductors:'Inner thigh',core:'Core'},GRP={...MUS,cardio:'Cardio'};
+/* the parts of the back. Exercises people made before it was split say 'back', so their names decide which part they are for. Lats and upper back can stand in for each other */
+const SPINE=['lats','upback','traps','lowback'],backOf=n=>/shrug|trap(?! ?bar)/i.test(n)?'traps':/dead ?lift|extension|hyper|lower|rack pull/i.test(n)?'lowback':/row|upper|rhomboid/i.test(n)?'upback':'lats',kin=(a,b)=>a===b||['lats','upback'].includes(a)&&['lats','upback'].includes(b);
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 const LIB=Object.fromEntries(EXS.trim().split('\n').map(l=>{const[n,m,o,t,q,i,c,st,id]=l.split('|');return[id,{id,st,n,m,o:o?o.split(','):[],t,q,i:+i,c:+c}]}));
 /* the kit in the gym, from PureGym's own equipment and exercise pages. Removing a piece hides every exercise that needs it */
@@ -74,7 +76,7 @@ const nSet=s=>({k:nn(s?.k),r:nn(s?.r),t:nn(s?.t),d:nn(s?.d),w:s?.w?1:0,at:nn(s?.
 const NORM={
  workouts:o=>({n:String(o.n||'Workout'),c:String(o.c||'black'),r:String(o.r||''),d:isD(o.d)?o.d:today(),s:nn(o.s),e:nn(o.e),ru:nn(o.ru),rl:nn(o.rl),note:String(o.note||''),x:arr(o.x).map(e=>({...nEnt(e),t0:nn(e?.t0),l2:arr(e?.l2).map(nSet)}))}),
  routines:o=>({n:String(o.n||'Routine'),c:String(o.c||'black'),o:nn(o.o),x:arr(o.x).map(nEnt)}),
- exercises:o=>({n:String(o.n||''),m:Object.hasOwn(GRP,o.m)?o.m:'core',t:Object.hasOwn(TYPES,o.t)?o.t:'w',i:nn(o.i,100),rest:o.rest===undefined?undefined:nn(o.rest,900),note:String(o.note||''),own:o.own?1:0}),
+ exercises:o=>({n:String(o.n||''),m:Object.hasOwn(GRP,o.m)?o.m:o.m==='back'?backOf(String(o.n||'')):'core',t:Object.hasOwn(TYPES,o.t)?o.t:'w',i:nn(o.i,100),rest:o.rest===undefined?undefined:nn(o.rest,900),note:String(o.note||''),own:o.own?1:0}),
  body:o=>Object.fromEntries(Object.keys(MEAS).filter(k=>nn(o[k])>0).map(k=>[k,nn(o[k],999)])),
  photos:o=>({d:isD(o.d)?o.d:today(),ref:String(o.ref||''),at:nn(o.at)}),
  /* one target for each exercise: what to reach, by when, and where it started from */
@@ -112,10 +114,10 @@ const exo=id=>{const o=D.exercises[id],b=Object.hasOwn(LIB,id)?LIB[id]:null;if(b
 const allEx=()=>[...Object.keys(LIB),...Object.keys(D.exercises).filter(i=>D.exercises[i].own)].map(exo).sort((a,b)=>a.n.localeCompare(b.n));
 const has=x=>!x.st||!cfg().off.includes(x.st);
 /* the closest exercise this gym can do: same muscle, same kind of movement, not already in the list */
-const alt=(id,not=[])=>{const x=exo(id),g=t=>t==='c'?1:t==='t'?2:0;return allEx().filter(y=>y.id!==id&&y.m===x.m&&g(y.t)===g(x.t)&&has(y)&&!not.includes(y.id)).map(y=>({y,p:(y.c===x.c?4:0)+(y.q===x.q?2:0)+(y.q==='machine'||y.q==='cable'?1:0)+(y.t===x.t?1:0)})).sort((a,b)=>b.p-a.p)[0]?.y.id};
+const alt=(id,not=[])=>{const x=exo(id),g=t=>t==='c'?1:t==='t'?2:0;return allEx().filter(y=>y.id!==id&&kin(x.m,y.m)&&g(y.t)===g(x.t)&&has(y)&&!not.includes(y.id)).map(y=>({y,p:(y.m===x.m?5:0)+(y.c===x.c?4:0)+(y.q===x.q?2:0)+(y.q==='machine'||y.q==='cable'?1:0)+(y.t===x.t?1:0)})).sort((a,b)=>b.p-a.p)[0]?.y.id};
 /* somewhere else to go when the kit is taken: the same muscle on different equipment, leaning towards what has been done before */
 const backup=(id,not,tried=[id])=>{const x=exo(id),busy=tried.map(exo),g=t=>t==='c'?1:t==='t'?2:0,rack=y=>['barbell','Smith machine'].includes(y.q);
-  return allEx().filter(y=>y.id!==id&&y.m===x.m&&g(y.t)===g(x.t)&&has(y)&&!not.includes(y.id)&&!busy.some(b=>b.st&&b.st===y.st)).map(y=>({y,p:(TWIN[id]===y.id?6:0)+(y.c===x.c?4:0)+x.o.filter(m=>y.o.includes(m)).length+(hist(y.id).length?2:0)+(y.t===x.t?2:0)-(busy.some(rack)&&rack(y)?4:0)})).sort((a,b)=>b.p-a.p)[0]?.y.id};
+  return allEx().filter(y=>y.id!==id&&kin(x.m,y.m)&&g(y.t)===g(x.t)&&has(y)&&!not.includes(y.id)&&!busy.some(b=>b.st&&b.st===y.st)).map(y=>({y,p:(TWIN[id]===y.id?9:0)+(y.m===x.m?3:0)+(y.c===x.c?4:0)+x.o.filter(m=>y.o.includes(m)).length+(hist(y.id).length?2:0)+(y.t===x.t?2:0)-(busy.some(rack)&&rack(y)?4:0)})).sort((a,b)=>b.p-a.p)[0]?.y.id};
 const stuck=()=>Object.entries(D.routines).flatMap(([r,o])=>o.x.flatMap((e,i)=>has(exo(e.id))?[]:[{r,i,id:e.id,n:o.n,to:alt(e.id,o.x.map(q=>q.id))}]));
 /* the same lift with a barbell and with dumbbells, so one tap changes over. Each keeps its own weights and history */
 const TWIN={};for(const[b,d]of[['bench-press','dumbbell-bench-press'],['incline-bench-press','incline-dumbbell-press'],['close-grip-bench-press','close-grip-dumbbell-press'],['overhead-press','dumbbell-shoulder-press'],['upright-row','dumbbell-upright-row'],['barbell-shrugs','shrugs'],['barbell-row','dumbbell-row'],['deadlift','dumbbell-deadlift'],['barbell-curl','dumbbell-curl'],['preacher-curl','dumbbell-preacher-curl'],['skull-crushers','dumbbell-skull-crushers'],['squat','dumbbell-squat'],['front-squat','goblet-squat'],['barbell-lunges','lunges'],['barbell-bulgarian-split-squat','bulgarian-split-squat'],['romanian-deadlift','dumbbell-romanian-deadlift'],['hip-thrust','dumbbell-hip-thrust'],['glute-bridge','dumbbell-glute-bridge'],['barbell-wrist-curl','dumbbell-wrist-curl'],['barbell-reverse-wrist-curl','dumbbell-reverse-wrist-curl'],['reverse-curl','dumbbell-reverse-curl']]){TWIN[b]=d;TWIN[d]=b}
@@ -472,7 +474,7 @@ const A={...COACH,
   async export(){try{await dl.save({filename:'gym-backup-'+today()+'.json',data:JSON.stringify({app:'gym',v:1,...Object.fromEntries(COLS.filter(c=>c!=='photos').map(c=>[c,D[c]]))})});pref.set('bk',today());toast('Backup saved');if(S.dlg.length)draw();if(!S.w)render()}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The backup was not saved')}},
   demo(){noUndo();if(real){D=real;real=null}else{real=D;D=demo()}rev++;S.w=null;S.dr={};S.ed=null;S.tab='train';S.at=null;shut();render()}};
 document.addEventListener('click',twice,true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v??'',b.dataset.i,b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');/* a sheet that is sliding shut no longer listens */if(b&&!b.disabled&&(S.dlg.length||!dlg.contains(b)))A[b.dataset.a]?.(b.dataset.v??'',b.dataset.i,b)});
 /* typing goes straight into the set being logged, without redrawing */
 /* only a finger, mouse, wheel or arrow key on the dial changes the weight, never the page putting the dial in place */
 let turning=null,held=0,dt=0;
