@@ -7,7 +7,7 @@ icons=json.loads((s/'icons.json').read_text());r=lambda n:(s/n).read_text()
 HEAD='''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>Gym tracker</title>
-<meta name="claude:search" content="A personal gym tracker for a phone. A person starts a routine, slides a dial to set the weight, logs reps or cardio, sees last session's numbers and a suggestion, and gets a rest timer, personal bests, charts, sets per muscle, body measurements and photos. Each exercise and muscle earns a strength rank shown on a body map, with levels, weekly quests and medals. Lift targets, alerts for stalled lifts and easier weeks, and a weekly recap card to share. Programmes from well-known coaches. The look is a protein shaker: its lid is the weight dial and it fills as sets are logged, in eight flavours and five bottle shapes. Also known as a workout log, lifting log or training diary.">
+<meta name="claude:search" content="A personal gym tracker for a phone. A person starts a routine, slides a dial to set the weight, logs reps or cardio, sees last session's numbers and a suggestion, and gets a rest timer, personal bests, charts, sets per muscle, body measurements and photos. Each exercise and muscle earns a strength rank shown on a body map, with levels, weekly quests and medals. Lift targets, alerts for stalled lifts and easier weeks, and a weekly recap card to share. Programmes from well-known coaches. The look is a protein shaker: its lid is the weight dial and it fills as sets are logged, in sixteen flavours and five bottle shapes. Also known as a workout log, lifting log or training diary.">
 '''
 BODY='''</head><body>
 <main id="main"></main>
