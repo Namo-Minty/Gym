@@ -273,7 +273,7 @@ function plot(el,at){
   el.innerHTML=`<svg aria-hidden="true"><clipPath id="${id}"><rect x="0" y="-40" width="${R}" height="${floor+40}" rx="20"/></clipPath><g clip-path="url(#${id})"><rect width="${R}" height="${floor}" fill="var(--card)"/><path d="${area}" fill="var(--liq)"/></g>${[0,.5,1].map(q=>{const v=a+(b-a)*q;return`${q===.5?`<line x1="0" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-opacity=".16"/>`:''}<text x="${W}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`}).join('')}<text x="4" y="${H-6}">${fd(ps[0].d)}</text>${t1>t0?`<text x="${R}" y="${H-6}" text-anchor="end">${fd(ps.at(-1).d)}</text>`:''}${at!=null?`<line x1="${x(c)}" x2="${x(c)}" y1="6" y2="${floor}" stroke="var(--ink)" stroke-width="2"/>`:''}${one?'':`<path d="${l}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`}${rec.slice(0,-1).map(j=>`<circle cx="${q[j][0]}" cy="${q[j][1]}" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>`).join('')}<circle cx="${x(c)}" cy="${y(c.y)}" r="7" fill="var(--ink)" stroke="var(--card)" stroke-width="2.5"/>${u!=null?cupBest(q[u][0],q[u][1]):''}</svg>`;
   el.pick=cx=>{const r=el.getBoundingClientRect();let q=0,m=1e9;ps.forEach((p,j)=>{const g=Math.abs(x(p)-(cx-r.left));if(g<=m){m=g;q=j}});show(q)};el.at=i;
   const show=el.show=j=>{j=Math.max(0,Math.min(ps.length-1,j));plot(el,j);const rd=$('rd-'+k.replace('.','_'));if(rd)rd.innerHTML=read(k,ps[j])}}
-const plots=()=>{document.querySelectorAll('.ch').forEach(e=>plot(e));document.querySelectorAll('.dial').forEach(d=>{if(d!==turning)seat(d)})};
+const plots=()=>{document.querySelectorAll('.ch:not(.gh *)').forEach(e=>plot(e));document.querySelectorAll('.dial:not(.gh *)').forEach(d=>{if(d!==turning)seat(d)})};
 for(const ev of['pointermove','pointerdown'])addEventListener(ev,e=>{const c=e.target.closest?.('.ch');if(c?.pick)c.pick(e.clientX)});
 addEventListener('resize',()=>{fitCard();plots();nameBar()});
 
@@ -283,22 +283,22 @@ function render(){
   if(S.w&&!D.workouts[S.w])S.w=null;$('nav').hidden=!!S.w;document.body.classList.toggle('inw',!!S.w);
   $('nav').firstElementChild.innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" ${S.tab===t[0]?'aria-current="page"':''}>${svg(t[2])}${t[1]}</button>`).join('');
   if(!ready()){m.innerHTML=`<div class="band"><div class="top"><h1>Train</h1></div></div><section><p>${S.err||(S.slow?'Still trying to reach your saved workouts. Check your connection.':'Loading your workouts')}</p></section>`;return}
-  const at=S.w?'w'+S.w:S.tab,sc=S.at===at?m.scrollTop:0;S.at=at;
+  const at=S.w?'w'+S.w:S.tab,sc=S.at===at?m.scrollTop:0;S.at=at;lift(m,at);
   m.innerHTML=(real?`<div class="demo"><span>Example data, nothing is saved</span><button data-a="demo">Close</button></div>`:'')+(S.w?vWork():{train:vTrain,ranks:vRanks,history:vHistory,progress:vProgress,body:vBody}[S.tab]());
   m.scrollTop=sc;for(const s of m.querySelectorAll('.sets.one')){const c=s.querySelector('.ed,.cur');if(c)s.scrollLeft=c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2}fitCard();plots();pics();asking();tick();settleIn(m);nameBar();steps()}
 /* short screens get a tighter card, so the exercise's name and the Log button both fit. What counts is the room left under the title bar */
-const LV=['sh1','sh3','sh2'],fitCard=()=>{const b=document.querySelector('.wt'),h=innerHeight-(b?.offsetHeight||0),k=S.w+'|'+S.cur+'|'+innerWidth+'|'+innerHeight;if(S.lk!==k){S.lk=k;S.lv=0}const n=!b?0:Math.max(S.lv,h<650?3:h<690?2:h<745?1:0);LV.forEach((c,i)=>document.body.classList.toggle(c,i<n));return n};
+const LV=['sh1','sh3','sh2'],fitCard=()=>{const b=document.querySelector('#main .wt'),h=innerHeight-(b?.offsetHeight||0),k=S.w+'|'+S.cur+'|'+innerWidth+'|'+innerHeight;if(S.lk!==k){S.lk=k;S.lv=0}const n=!b?0:Math.max(S.lv,h<650?3:h<690?2:h<745?1:0);LV.forEach((c,i)=>document.body.classList.toggle(c,i<n));return n};
 /* once the name has gone under the title bar, the bar says it instead */
-const nameBar=()=>{const h=document.querySelector('.wt h2'),n=document.querySelector('.ex.on h2'),m=$('main');if(!h||!n)return;let y=0;for(let e=n;e&&e!==m;e=e.offsetParent)y+=e.offsetTop;const t=y+n.offsetHeight-m.scrollTop<h.closest('.wt').offsetHeight-4,w=t?n.textContent:D.workouts[S.w]?.n||'';if(h.textContent!==w)h.textContent=w};
+const nameBar=()=>{const h=document.querySelector('#main .wt h2'),n=document.querySelector('#main .ex.on h2'),m=$('main');if(!h||!n)return;let y=0;for(let e=n;e&&e!==m;e=e.offsetParent)y+=e.offsetTop;const t=y+n.offsetHeight-m.scrollTop<h.closest('.wt').offsetHeight-4,w=t?n.textContent:D.workouts[S.w]?.n||'';if(h.textContent!==w)h.textContent=w};
 $('main').addEventListener('scroll',nameBar,{passive:true});
-const toCur=()=>{const c=$('cur');if(c){const m=$('main'),h=document.querySelector('.wt').offsetHeight;m.scrollTop+=c.getBoundingClientRect().top-m.getBoundingClientRect().top-h}};
+const toCur=()=>{const c=$('cur');if(c){const m=$('main'),h=document.querySelector('#main .wt').offsetHeight;m.scrollTop+=c.getBoundingClientRect().top-m.getBoundingClientRect().top-h}};
 /* the exercise sits at the top. On a small screen it moves up just enough that the Log button is never under the rest timer */
-const keep=()=>{const b=()=>document.querySelector('.ex.on .log')||document.querySelector('.ex.on .acts .solid');
+const keep=()=>{const b=()=>document.querySelector('#main .ex.on .log')||document.querySelector('#main .ex.on .acts .solid');
   for(;;){const n=fitCard();toCur();if(!b())break;const m=$('main'),d=b().getBoundingClientRect().bottom+10-m.getBoundingClientRect().bottom;if(d>18&&n<3){S.lv=n+1;continue}if(d>0)m.scrollTop+=d;break}plots();nameBar()};
 
 /* ---------- sheets ---------- */
 const dlg=$('dlg');
-function draw(){const f=S.dlg.at(-1);if(!f){if(dlg.open){dlg.rise?.cancel();dlg.close();if(S.fin){S.fin=0;queueMicrotask(()=>{if(S.at==='train')S.at=null;render()})}}dlg.n=0;steps();return}const same=dlg.f===f&&dlg.open,n=S.dlg.length,kind=!dlg.open?'open':same?'same':n<dlg.n?'back':'deeper',old=same&&{seg:marks(dlg),len:lens(dlg)},sc=dlg.scrollTop,ts=$('toast'),inn=dlg.contains(ts);if(inn)document.body.append(ts);dlg.innerHTML=f();if(inn)dlg.append(ts);dlg.f=f;if(!dlg.open)dlg.showModal();dlg.scrollTop=same?sc:0;dlg.n=n;if(f.form)f.was??=sig(f);plots();pics();sheetIn(kind,old);steps()}
+function draw(){const f=S.dlg.at(-1);if(!f){if(dlg.open){dlg.rise?.cancel();dlg.close();if(S.fin){S.fin=0;queueMicrotask(()=>{if(S.at==='train')S.at=null;render()})}}dlg.n=0;steps();return}const same=dlg.f===f&&dlg.open,n=S.dlg.length,kind=!dlg.open?'open':same?'same':n<dlg.n?'back':'deeper',old=same&&{seg:marks(dlg),len:lens(dlg),rows:rowsAt(dlg)},sc=dlg.scrollTop,ts=$('toast'),inn=dlg.contains(ts);if(inn)document.body.append(ts);dlg.innerHTML=f();if(inn)dlg.append(ts);dlg.f=f;if(!dlg.open)dlg.showModal();dlg.scrollTop=same?sc:0;dlg.n=n;if(f.form)f.was??=sig(f);plots();pics();sheetIn(kind,old);steps()}
 const push=(f,live)=>{f.live=live;S.dlg.push(f);draw()},back=()=>{S.dlg.pop();draw()},shut=()=>{S.dlg=[];draw()};
 dlg.addEventListener('cancel',e=>{e.preventDefault();tryBack()});/* some phones close it themselves on Back */dlg.addEventListener('close',()=>{if(S.dlg.length&&!dlg.open){if(S.dlg.at(-1).form)dlg.showModal();tryBack()}});dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)tryBack()}});
 const dh=(t,b='')=>`<div class="dh">${S.dlg.length>1?`<button class="ib bk" data-a="back" aria-label="Back">${svg('chevron-left')}</button>`:''}<h2>${t}</h2>${b}${S.dlg.length>1?'':`<button class="ib" data-a="back" aria-label="Close">${svg('x')}</button>`}</div>`;
@@ -353,8 +353,8 @@ const sSet=()=>{const c=cfg(),t=(k,n,d)=>`<button class="li" data-a="set" data-v
 /* ---------- messages, celebration, timer ---------- */
 let tt=0,undo=null;
 /* an undo from before the workout ended, or from before the example was shown, no longer fits */
-const noUndo=()=>{undo=null;$('toast').hidden=true};
-function toast(m,u,ms){const t=$('toast');t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);undo=u;if(u){const b=document.createElement('button');b.dataset.a='undo';b.textContent='Undo';t.append(b)}(dlg.open?dlg:document.body).append(t);t.hidden=false;mv(t,[{opacity:0,transform:'translate(-50%,24px) scale(.96)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:T.base});clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms&&u?ms:u?6e3:3e3)}
+const noUndo=()=>{undo=null;offToast()},offToast=()=>{const t=$('toast');if(t.hidden||t.off)return;t.inert=true;t.off=out(t,[{opacity:1,transform:'translate(-50%,0)'},{opacity:0,transform:'translate(-50%,12px) scale(.97)'}],()=>{t.hidden=true;t.off=null})};
+function toast(m,u,ms){const t=$('toast');t.off?.cancel();t.off=null;t.inert=false;t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);undo=u;if(u){const b=document.createElement('button');b.dataset.a='undo';b.textContent='Undo';t.append(b)}(dlg.open?dlg:document.body).append(t);t.hidden=false;mv(t,[{opacity:0,transform:'translate(-50%,24px) scale(.96)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:T.base});clearTimeout(tt);tt=setTimeout(offToast,ms&&u?ms:u?6e3:3e3)}
 dlg.addEventListener('close',()=>{if(dlg.contains($('toast')))document.body.append($('toast'))});
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 /*MOTION*/
@@ -368,7 +368,7 @@ function tick(){
   asking();
   const id=liveW(),w=id&&D.workouts[id],r=$('rest'),now=Date.now();
   if(w&&S.w===id){const e=$('el');if(e)e.textContent=clock((now-w.s)/1000);const s=$('sw'),q=w.x[S.cur];if(s&&q?.t0)s.textContent='Stop, '+clock((now-q.t0)/1000)}
-  const left=w?.ru?Math.ceil((w.ru-now)/1000):-99,on=left>-20&&w;if(r.hidden===!!on){r.hidden=!on;if(on)mv(r,[{transform:'translateY(100%)'},{transform:'none'}],{easing:DRAWER})}if(!on)return;
+  const left=w?.ru?Math.ceil((w.ru-now)/1000):-99,on=left>-20&&w;if(r.hidden===!!on){if(!on)sink(r);r.hidden=!on;if(on)mv(r,[{transform:'translateY(100%)'},{transform:'none'}],{easing:DRAWER})}if(!on)return;
   const go=left<=0,rt=$('rt'),say1=go?'Go':clock(left);if(rt.textContent!==say1){if(left<4&&left>=0&&S.beep!==w.ru)pop(rt);rt.textContent=say1}r.classList.toggle('go',go);$('rs').textContent=go?'Rest is over':S.q||'Rest';$('rm').hidden=$('rp').hidden=go;r.firstElementChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(w.ru-now-250)/w.rl/1000))})`;
   if(go&&S.beep!==w.ru){S.beep=w.ru;if(left>-3)beep()}}
 setInterval(tick,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();wake()}});
@@ -379,14 +379,14 @@ function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=
   const s=when?+par(when):n;write('workouts',id,{n:o.n,c:o.c,r:o.r||'',d:when||today(),s,e:when?s:0,x:o.x.map(e=>({...(easyLeft()&&!when?lighten(e):e),l2:[]})),note:''});S.ask=null;S.w=id;S.cur=0;S.ed=null;S.dr={};shut();render();if(!o.x.length)A.addex();else keep();wake()}
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
 const A={...COACH,
-  tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;$('toast').hidden=true;u?.();render()},
+  tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
   theme(v){const f=()=>{write('meta','settings',{...cfg(),th:v});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f);else f()},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},
   begin(v){begin(from(v))},solo(v){const x=exo(v);begin({n:x.n,c:'orange',x:[ent(v)]})},resume(){S.w=liveW();S.cur=curOf(D.workouts[S.w]);S.dr={};render();keep();wake()},
   leave(){const w=D.workouts[S.w];if(w?.e&&!count(w)){write('workouts',S.w,null);toast('Nothing logged, so it was not saved')}S.w=null;S.ed=null;S.dr={};sleep();render()},
   cur(v){S.cur=+v;S.ed=null;S.dr={};render();keep()},
   use(v){const e=D.workouts[S.w].x[v],a=sug(e,exo(e.id)),s=draft(+v);s.k=a.k;s.r=a.r;withBar(s,exo(e.id));render();keep()},
-  fine(){const w=D.workouts[S.w],x=w&&exo(w.x[S.cur]?.id);if(!x)return;const on=!fine(x);pref.set('fine-'+x.id,on?'1':'');held=0;turning=null;render();mv(document.querySelector('.log-s .ld'),[{transform:'none'},{transform:'scale(1.05)'},{transform:'none'}],{duration:T.slow,easing:'ease-in-out'});try{navigator.vibrate?.(15)}catch{}toast(on?'Fine tune on: 1 kg steps':'Fine tune off')},
+  fine(){const w=D.workouts[S.w],x=w&&exo(w.x[S.cur]?.id);if(!x)return;const on=!fine(x);pref.set('fine-'+x.id,on?'1':'');held=0;turning=null;render();mv(document.querySelector('#main .log-s .ld'),[{transform:'none'},{transform:'scale(1.05)'},{transform:'none'}],{duration:T.slow,easing:'ease-in-out'});try{navigator.vibrate?.(15)}catch{}toast(on?'Fine tune on: 1 kg steps':'Fine tune off')},
   side(){pref.set('side',side()?'both':'one');render()},
   warm(v){const e=D.workouts[S.w].x[v],x=exo(e.id),s=draft(+v);if(s.w){S.dr[dk(+v)]=S.pre?.k===dk(+v)?S.pre.s:undefined;if(!S.dr[dk(+v)])delete S.dr[dk(+v)];render();return}S.pre={k:dk(+v),s:clone(s)};s.w=1;if(!S.ed&&x.t==='w'&&s.k&&!work(e).length){const q=ramp(x,s.k,e.l2.filter(z=>z.w).length,s.b);s.k=q.k;s.r=q.r;if(s.b>s.k)s.b=s.k}render()},
   drop(v){v=+v;const s=draft(v),e=D.workouts[S.w].x[v],x=exo(e.id);if(s.dr){delete S.dr[dk(v)];render();return}const l=e.l2.filter(q=>!q.w).at(-1);if(!l)return;const st=fine(x)?1:x.i||2.5;Object.assign(s,{...clone(l),ef:undefined},{dr:1,w:0,k:Math.max(barred(x)?l.b||0:0,Math.min(Math.round(l.k*.8/st)*st,Math.max(0,l.k-st)))});if(!D.workouts[S.w].e)mut(w=>{w.ru=0});render()},

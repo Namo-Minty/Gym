@@ -4,7 +4,7 @@ const FEEL=['','Easy','Just right','Hard'],LEFT=['','3+ reps left','1 or 2 left'
 const feelRow=(t,on)=>`<div class="ef" role="group" aria-label="How hard was the set?">${t?`<span>${t}</span>`:''}${[1,2,3].map(i=>`<button data-a="feel" data-v="${i}" aria-pressed="${on===i}">${FEEL[i]}<small>${LEFT[i]}</small></button>`).join('')}</div>`;
 /* one tap after a set. It takes the place of the rest timer's buttons, so it covers nothing, or gets its own strip when there is no rest. It goes once tapped, or after 45 seconds */
 function asking(){const q=S.ask,w=S.w&&D.workouts[S.w],s=q&&q.w===S.w&&w?.x[q.xi]?.l2[q.si],n=Date.now(),on=!!s&&!s.ef&&!S.ed&&n<q.at+45e3,t=on?q.xi===S.cur?'That set was':exo(w.x[q.xi].id).n+' was':'',rest=on&&w.ru>n,a=$('ra'),b=$('ask');S.q=rest?t:'';$('rest').classList.toggle('q',rest);
-  for(const[el,go]of[[a,rest],[b,on&&!rest]]){const was=!el.hidden;if(go&&(el.h!==t||!was)){el.h=t;el.innerHTML=feelRow(el===a?'':esc(t),0)}if(was===go)continue;el.hidden=!go;if(go)mv(el,[{transform:el===a?'translateY(14px)':'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{easing:DRAWER})}}
+  for(const[el,go]of[[a,rest],[b,on&&!rest]]){const was=!el.hidden;if(go&&(el.h!==t||!was)){el.h=t;el.innerHTML=feelRow(el===a?'':esc(t),0)}if(was===go)continue;if(!go&&el===b)sink(el);el.hidden=!go;if(go)mv(el,[{transform:el===a?'translateY(14px)':'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{easing:DRAWER})}}
 /* what the last set says about the next one */
 function nowTip(e,x){const l=work(e).at(-1);if(!l?.ef||e.ez||work(e).length>=e.s)return null;const st=fine(x)?1:x.i||2.5,g=asst(x)?-1:1;
   if(l.ef===1&&l.r>=(x.t==='w'?e.l:e.h)){const k=Math.max(0,l.k+st*g);if(k===l.k)return null;return{k,r:l.r,up:1,now:1,b:asst(x)?`Try ${num(k)} kg of help`:`Try ${x.t==='b'?'+':''}${num(k)} kg`,y:'That set was easy'}}
@@ -63,7 +63,7 @@ const sTarget=id=>form(()=>{const x=exo(id),g=D.targets[id],h=heavy(id).at(-1)?.
 
 /* ---------- Train's extras fold away. Each stays as it was left ---------- */
 const fold=(k,t,y,pic,body)=>`<details class="qbox fold" data-f="${k}" ${pref.get('open-'+k)==='1'?'open':''}><summary>${pic}<span class="t"><strong>${t}</strong><span>${y}</span></span>${svg('chevron-right')}</summary><div>${body}</div></details>`;
-document.addEventListener('click',e=>{const s=e.target.closest('.fold>summary');if(!s)return;const d=s.parentNode;pref.set('open-'+d.dataset.f,d.open?'':'1');if(!d.open)d.addEventListener('toggle',()=>{if(calm.matches)return;slide(d.lastElementChild,0,0,-10);fill(d.lastElementChild)},{once:true})});
+document.addEventListener('click',e=>{const s=e.target.closest('.fold>summary');if(!s)return;const d=s.parentNode;if(d.shut){e.preventDefault();return}pref.set('open-'+d.dataset.f,d.open?'':'1');if(calm.matches)return;e.preventDefault();unfold(d,!d.open)});
 /* ---------- things worth knowing, on Train ---------- */
 S.hid={};const hush=(k,n)=>{if(S.hid[(real?'d':'')+k])return true;if(real)return false;const d=pref.get('hide-'+k);return!!d&&isD(d)&&gap(d,today())<n};
 const inRt=id=>Object.values(D.routines).filter(r=>r.x.some(e=>e.id===id)),fresher=id=>{const l=inRt(id);if(!l.length)return null;const not=l.flatMap(r=>r.x.map(e=>e.id));return twin(id)&&!not.includes(twin(id))?twin(id):backup(id,not)};

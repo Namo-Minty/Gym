@@ -152,6 +152,9 @@ input[type=text],input[type=date],input[type=search],textarea,select{width:100%;
 .od{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;padding-inline:.1em;margin-inline:-.1em}.od,.od>span{font-size:inherit!important;color:inherit!important;font-weight:inherit!important}.od>span{opacity:0}.od::before{content:attr(data-n);white-space:pre;position:absolute;left:.1em;top:0;transform:var(--e)}
 .swp{position:fixed;inset:0;z-index:15;pointer-events:none;background:var(--liq)}.swp .wv{width:max(1560px,200vw)}
 ::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.24s}
+/* what is on its way out: the old screen, a bar that has gone, and drops from the drink */
+.gh{position:fixed;z-index:4;overflow:hidden;background:var(--bg);pointer-events:none}.drp{position:absolute;border-radius:50% 50% 50% 50%/62% 62% 40% 40%;background:var(--liq);pointer-events:none}.rt{background:var(--bg)}.demo{position:relative;z-index:1}nav>div{isolation:isolate}nav button[aria-current=page]{z-index:-1}.swp b{position:absolute;left:0;right:0;top:calc(100% - 1px);height:22px;background:var(--liq);-webkit-mask:var(--drip) 0 0/98px 100%;mask:var(--drip) 0 0/98px 100%}
+.shutting>summary>svg{transform:none!important}
 .bit{position:fixed;left:0;top:0;border:3px solid light-dark(#fff,var(--milk));background:light-dark(#fff6,#fff2);border-radius:50%;pointer-events:none;z-index:99}
 .bn .tt input[type=text]{font-size:66px}.bn .pr .sm-i[type=text]{font-size:20px;border:2px solid var(--ink);border-radius:12px;background:var(--card)}
 @media(max-width:350px){.st button{width:32px}.st input[type=text]{font-size:24px}.dl input[type=text]{font-size:24px}.lvl .ln{flex-wrap:wrap;gap:0 10px}.tot{flex-wrap:wrap}}

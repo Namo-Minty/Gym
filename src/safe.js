@@ -2,7 +2,7 @@
    Each answer is [label, what it does, red or not]. The first is the safe one.
    It sits in its own small box on top, so a half-filled form behind it is left as it was. Tapping outside or going back answers nothing. */
 const qst=$('qst'),qShut=()=>{S.qs=null;if(qst.open)qst.close();steps()};
-function qBox(title,text,l){S.qs=l;qst.innerHTML=`<h2 id="qh">${title}</h2><p class="dim">${text}</p><div class="asks">${l.map((q,i)=>`<button class="${i?'quiet':'solid'}${q[2]?' bad':''}" data-a="answer" data-v="${i}">${q[0]}</button>`).join('')}</div>`;if(!qst.open)qst.showModal();mv(qst,[{transform:'scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:T.base});steps()}
+function qBox(title,text,l){S.qs=l;qst.innerHTML=`<h2 id="qh">${title}</h2><p class="dim">${text}</p><div class="asks">${l.map((q,i)=>`<button class="${i?'quiet':'solid'}${q[2]?' bad':''}" data-a="answer" data-v="${i}">${q[0]}</button>`).join('')}</div>`;const fresh=!qst.open;if(fresh){qst.showModal();mv(qst,[{opacity:0},{opacity:1}],{pseudoElement:'::backdrop',duration:T.base})}mv(qst,[{transform:'scale(.92)',opacity:0},{transform:'none',opacity:1}],{duration:T.base});steps()}
 qst.addEventListener('cancel',e=>{e.preventDefault();qShut()});qst.addEventListener('close',()=>{if(S.qs&&!qst.open)qShut()});
 qst.addEventListener('click',e=>{if(e.target!==qst)return;const r=qst.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)qShut()});
 
