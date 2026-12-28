@@ -1,12 +1,12 @@
-Bench press|chest|triceps,shoulders|w|barbell|2.5|1|barbell|bench-press
-Incline bench press|chest|shoulders,triceps|w|barbell|2.5|1|barbell|incline-bench-press
-Dumbbell bench press|chest|triceps,shoulders|w|dumbbell|2|1|dumbbell|dumbbell-bench-press
-Incline dumbbell press|chest|shoulders,triceps|w|dumbbell|2|1|dumbbell|incline-dumbbell-press
-Seated chest press|chest|triceps,shoulders|w|machine|5|1|chest-press|machine-chest-press
-Cable fly|chest|shoulders|w|cable|2.5|0|cable|cable-fly
-Machine fly|chest||w|machine|5|0|fly|pec-deck
-Dips|chest|triceps,shoulders|b|bodyweight|2.5|1|dip|dips
-Press-ups|chest|triceps,shoulders|b|bodyweight|2.5|0||press-ups
+Bench press|midchest|lowchest,triceps,frontdelt|w|barbell|2.5|1|barbell|bench-press
+Incline bench press|upchest|frontdelt,midchest,triceps|w|barbell|2.5|1|barbell|incline-bench-press
+Dumbbell bench press|midchest|lowchest,triceps,frontdelt|w|dumbbell|2|1|dumbbell|dumbbell-bench-press
+Incline dumbbell press|upchest|frontdelt,midchest,triceps|w|dumbbell|2|1|dumbbell|incline-dumbbell-press
+Seated chest press|midchest|lowchest,triceps,frontdelt|w|machine|5|1|chest-press|machine-chest-press
+Cable fly|midchest|lowchest,frontdelt|w|cable|2.5|0|cable|cable-fly
+Machine fly|midchest|frontdelt|w|machine|5|0|fly|pec-deck
+Dips|lowchest|triceps,midchest,frontdelt|b|bodyweight|2.5|1|dip|dips
+Press-ups|midchest|lowchest,triceps,frontdelt|b|bodyweight|2.5|0||press-ups
 Deadlift|lowback|hamstrings,glutes,traps|w|barbell|5|1|barbell|deadlift
 Barbell row|upback|lats,biceps|w|barbell|2.5|1|barbell|barbell-row
 Dumbbell row|lats|upback,biceps|w|dumbbell|2|1|dumbbell|dumbbell-row
@@ -18,14 +18,14 @@ Chin-ups|lats|biceps,upback|b|bodyweight|2.5|1|bar|chin-ups
 Straight-arm pulldown|lats||w|cable|2.5|0|cable|straight-arm-pulldown
 Back extension|lowback|glutes,hamstrings|b|bodyweight|5|0|back-ext|back-extension
 Shrugs|traps||w|dumbbell|2|0|dumbbell|shrugs
-Overhead press|shoulders|triceps|w|barbell|2.5|1|barbell|overhead-press
-Dumbbell shoulder press|shoulders|triceps|w|dumbbell|2|1|dumbbell|dumbbell-shoulder-press
-Shoulder press machine|shoulders|triceps|w|machine|5|1|shoulder-press|machine-shoulder-press
-Lateral raise|shoulders||w|dumbbell|1|0|dumbbell|lateral-raise
-Cable lateral raise|shoulders||w|cable|1.25|0|cable|cable-lateral-raise
-Face pull|shoulders|upback,traps|w|cable|2.5|0|cable|face-pull
-Reverse fly|shoulders|upback|w|dumbbell|1|0|dumbbell|reverse-fly
-Upright row|shoulders|traps|w|barbell|2.5|0|barbell|upright-row
+Overhead press|frontdelt|triceps,sidedelt|w|barbell|2.5|1|barbell|overhead-press
+Dumbbell shoulder press|frontdelt|triceps,sidedelt|w|dumbbell|2|1|dumbbell|dumbbell-shoulder-press
+Shoulder press machine|frontdelt|triceps,sidedelt|w|machine|5|1|shoulder-press|machine-shoulder-press
+Lateral raise|sidedelt||w|dumbbell|1|0|dumbbell|lateral-raise
+Cable lateral raise|sidedelt||w|cable|1.25|0|cable|cable-lateral-raise
+Face pull|reardelt|upback,traps|w|cable|2.5|0|cable|face-pull
+Reverse fly|reardelt|upback|w|dumbbell|1|0|dumbbell|reverse-fly
+Upright row|sidedelt|traps|w|barbell|2.5|0|barbell|upright-row
 Barbell curl|biceps||w|barbell|2.5|0|barbell|barbell-curl
 Dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-curl
 Hammer curl|biceps|forearms|w|dumbbell|1|0|dumbbell|hammer-curl
@@ -34,7 +34,7 @@ Cable curl|biceps||w|cable|2.5|0|cable|cable-curl
 Tricep pushdown|triceps||w|cable|2.5|0|cable|triceps-pushdown
 Overhead tricep extension|triceps||w|cable|2.5|0|cable|overhead-triceps-extension
 Skull crushers|triceps||w|barbell|2.5|0|barbell|skull-crushers
-Close-grip bench press|triceps|chest,shoulders|w|barbell|2.5|1|barbell|close-grip-bench-press
+Close-grip bench press|triceps|midchest,frontdelt|w|barbell|2.5|1|barbell|close-grip-bench-press
 Squat|quads|glutes,hamstrings|w|barbell|2.5|1|barbell|squat
 Front squat|quads|glutes,core|w|barbell|2.5|1|barbell|front-squat
 Hack squat|quads|glutes|w|plate-loaded|5|1|hack|hack-squat
@@ -74,13 +74,13 @@ Cross trainer|cardio||c|machine|0|0|cross|cross-trainer
 Stair climber|cardio||c|machine|0|0|stairs|stair-climber
 Swim|cardio||c|pool|0|0||swim
 Skipping|cardio||c|bodyweight|0|0||skipping
-Incline chest press machine|chest|shoulders,triceps|w|machine|5|1|chest-incline|incline-chest-press-machine
+Incline chest press machine|upchest|frontdelt,midchest,triceps|w|machine|5|1|chest-incline|incline-chest-press-machine
 Assisted pull-up|lats|upback,biceps|a|machine|5|1|assisted|assisted-pull-up
-Assisted dip|chest|triceps,shoulders|a|machine|5|1|assisted|assisted-dip
+Assisted dip|lowchest|triceps,midchest,frontdelt|a|machine|5|1|assisted|assisted-dip
 Close grip lat pulldown|lats|upback,biceps|w|cable|5|1|pulldown|close-grip-lat-pulldown
 Reverse grip lat pulldown|lats|biceps,upback|w|cable|5|1|pulldown|reverse-grip-lat-pulldown
 Single arm lat pulldown|lats|biceps|w|cable|2.5|0|cable|single-arm-lat-pulldown
-Reverse fly machine|shoulders|upback|w|machine|5|0|fly|reverse-fly-machine
+Reverse fly machine|reardelt|upback|w|machine|5|0|fly|reverse-fly-machine
 Bicep curl machine|biceps||w|machine|5|0|curl|bicep-curl-machine
 Tricep extension machine|triceps||w|machine|5|0|tricep|tricep-extension-machine
 Ab crunch machine|core||w|machine|5|0|ab|ab-crunch-machine
@@ -90,15 +90,15 @@ Leg press calf raise|calves||w|machine|5|0|leg-press|leg-press-calf-raise
 Glute drive machine|glutes|hamstrings|w|plate-loaded|5|1|glute|glute-drive-machine
 Seated hip adduction|adductors||w|machine|5|0|adductor|seated-hip-adduction
 Smith machine squat|quads|glutes,hamstrings|w|Smith machine|2.5|1|smith|smith-machine-squat
-Smith machine bench press|chest|triceps,shoulders|w|Smith machine|2.5|1|smith|smith-machine-bench-press
-Smith machine incline press|chest|shoulders,triceps|w|Smith machine|2.5|1|smith|smith-machine-incline-press
-Smith machine shoulder press|shoulders|triceps|w|Smith machine|2.5|1|smith|smith-machine-shoulder-press
+Smith machine bench press|midchest|lowchest,triceps,frontdelt|w|Smith machine|2.5|1|smith|smith-machine-bench-press
+Smith machine incline press|upchest|frontdelt,midchest,triceps|w|Smith machine|2.5|1|smith|smith-machine-incline-press
+Smith machine shoulder press|frontdelt|triceps,sidedelt|w|Smith machine|2.5|1|smith|smith-machine-shoulder-press
 Smith machine calf raise|calves||w|Smith machine|5|0|smith|smith-machine-calf-raise
-Cable rear delt fly|shoulders|upback|w|cable|1.25|0|cable|cable-rear-delt-fly
-Cable front raise|shoulders||w|cable|1.25|0|cable|cable-front-raise
+Cable rear delt fly|reardelt|upback|w|cable|1.25|0|cable|cable-rear-delt-fly
+Cable front raise|frontdelt||w|cable|1.25|0|cable|cable-front-raise
 Cable hip abduction|glutes||w|cable|1.25|0|cable|cable-hip-abduction
 TRX row|upback|lats,biceps|b|TRX|0|0|trx|trx-row
-Battle ropes|shoulders|core|t|ropes|0|0|ropes|battle-ropes
+Battle ropes|frontdelt|sidedelt,core|t|ropes|0|0|ropes|battle-ropes
 Stepper|cardio||c|machine|0|0|stepper|stepper
 Dumbbell squat|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-squat
 Dumbbell deadlift|lowback|hamstrings,glutes,traps|w|dumbbell|2|1|dumbbell|dumbbell-deadlift
@@ -106,8 +106,8 @@ Dumbbell Romanian deadlift|hamstrings|glutes,lowback|w|dumbbell|2|1|dumbbell|dum
 Dumbbell hip thrust|glutes|hamstrings|w|dumbbell|2|1|dumbbell|dumbbell-hip-thrust
 Dumbbell glute bridge|glutes|hamstrings|w|dumbbell|2|0|dumbbell|dumbbell-glute-bridge
 Dumbbell skull crushers|triceps||w|dumbbell|1|0|dumbbell|dumbbell-skull-crushers
-Close-grip dumbbell press|triceps|chest,shoulders|w|dumbbell|2|1|dumbbell|close-grip-dumbbell-press
-Dumbbell upright row|shoulders|traps|w|dumbbell|1|0|dumbbell|dumbbell-upright-row
+Close-grip dumbbell press|triceps|midchest,frontdelt|w|dumbbell|2|1|dumbbell|close-grip-dumbbell-press
+Dumbbell upright row|sidedelt|traps|w|dumbbell|1|0|dumbbell|dumbbell-upright-row
 Dumbbell preacher curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-preacher-curl
 Barbell shrugs|traps||w|barbell|2.5|0|barbell|barbell-shrugs
 Barbell lunges|quads|glutes,hamstrings|w|barbell|2.5|1|barbell|barbell-lunges
@@ -115,13 +115,13 @@ Barbell Bulgarian split squat|quads|glutes|w|barbell|2.5|1|barbell|barbell-bulga
 Dumbbell step-up|quads|glutes|w|dumbbell|2|1|dumbbell|dumbbell-step-up
 Reverse lunge|quads|glutes,hamstrings|w|dumbbell|2|1|dumbbell|reverse-lunge
 Single-leg Romanian deadlift|hamstrings|glutes|w|dumbbell|2|1|dumbbell|single-leg-romanian-deadlift
-Chest-supported row|upback|lats,biceps|w|dumbbell|2|1|dumbbell|chest-supported-row
+Chest-supported row|upback|lats,biceps,reardelt|w|dumbbell|2|1|dumbbell|chest-supported-row
 T-bar row|upback|lats,biceps|w|plate-loaded|2.5|1|barbell|t-bar-row
 Snatch-grip deadlift|lowback|hamstrings,glutes,upback|w|barbell|2.5|1|barbell|snatch-grip-deadlift
-Dumbbell pullover|lats|chest|w|dumbbell|2|0|dumbbell|dumbbell-pullover
-Dumbbell high pull|shoulders|traps|w|dumbbell|1|0|dumbbell|dumbbell-high-pull
-Dumbbell floor fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-floor-fly
-Cable external rotation|shoulders||w|cable|1.25|0|cable|cable-external-rotation
+Dumbbell pullover|lats|lowchest|w|dumbbell|2|0|dumbbell|dumbbell-pullover
+Dumbbell high pull|sidedelt|traps|w|dumbbell|1|0|dumbbell|dumbbell-high-pull
+Dumbbell floor fly|midchest|frontdelt|w|dumbbell|1|0|dumbbell|dumbbell-floor-fly
+Cable external rotation|reardelt||w|cable|1.25|0|cable|cable-external-rotation
 Concentration curl|biceps||w|dumbbell|1|0|dumbbell|concentration-curl
 Cable tricep kickback|triceps||w|cable|1.25|0|cable|cable-tricep-kickback
 Clamshell|glutes||b|bodyweight|1.25|0||clamshell
@@ -134,10 +134,10 @@ Dumbbell reverse curl|forearms|biceps|w|dumbbell|1|0|dumbbell|dumbbell-reverse-c
 Cable wrist curl|forearms||w|cable|1.25|0|cable|cable-wrist-curl
 Cable reverse curl|forearms|biceps|w|cable|2.5|0|cable|cable-reverse-curl
 Plate pinch hold|forearms||t|weight plates|0|0|barbell|plate-pinch-hold
-Dumbbell fly|chest|shoulders|w|dumbbell|1|0|dumbbell|dumbbell-fly
-Decline bench press|chest|triceps,shoulders|w|barbell|2.5|1|decline|decline-bench-press
-Arnold press|shoulders|triceps|w|dumbbell|1|1|dumbbell|arnold-press
-Dumbbell front raise|shoulders||w|dumbbell|1|0|dumbbell|dumbbell-front-raise
+Dumbbell fly|midchest|frontdelt|w|dumbbell|1|0|dumbbell|dumbbell-fly
+Decline bench press|lowchest|midchest,triceps,frontdelt|w|barbell|2.5|1|decline|decline-bench-press
+Arnold press|frontdelt|sidedelt,triceps|w|dumbbell|1|1|dumbbell|arnold-press
+Dumbbell front raise|frontdelt||w|dumbbell|1|0|dumbbell|dumbbell-front-raise
 Incline dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|incline-dumbbell-curl
 Rope hammer curl|biceps|forearms|w|cable|2.5|0|cable|rope-hammer-curl
 Dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|dumbbell-overhead-tricep-extension
@@ -148,16 +148,16 @@ Cable pull-through|glutes|hamstrings|w|cable|2.5|0|cable|cable-pull-through
 Crunches|core||b|bodyweight|2.5|0||crunches
 Lying leg raise|core||b|bodyweight|2.5|0||lying-leg-raise
 Pallof press|core||w|cable|1.25|0|cable|pallof-press
-Cable woodchop|core|shoulders|w|cable|2.5|0|cable|cable-woodchop
+Cable woodchop|core|frontdelt|w|cable|2.5|0|cable|cable-woodchop
 Bodyweight squat|quads|glutes|b|bodyweight|2.5|0||bodyweight-squat
 Wall sit|quads|glutes|t|bodyweight|0|0||wall-sit
-Mountain climbers|core|shoulders|t|bodyweight|0|0||mountain-climbers
-Burpees|quads|chest,shoulders,core|b|bodyweight|0|0||burpees
+Mountain climbers|core|frontdelt|t|bodyweight|0|0||mountain-climbers
+Burpees|quads|midchest,frontdelt,core|b|bodyweight|0|0||burpees
 Dead bug|core||b|bodyweight|0|0||dead-bug
 Narrow grip cable row|lats|upback,biceps|w|cable|5|1|cable-row|narrow-grip-cable-row
-Wide grip cable row|upback|traps,lats,biceps|w|cable|5|1|cable-row|wide-grip-cable-row
+Wide grip cable row|upback|reardelt,traps,lats,biceps|w|cable|5|1|cable-row|wide-grip-cable-row
 Narrow grip machine row|lats|upback,biceps|w|machine|5|1|row|narrow-grip-machine-row
-Wide grip machine row|upback|traps,lats,biceps|w|machine|5|1|row|wide-grip-machine-row
+Wide grip machine row|upback|reardelt,traps,lats,biceps|w|machine|5|1|row|wide-grip-machine-row
 Smith machine row|upback|lats,biceps|w|Smith machine|2.5|1|smith|smith-machine-row
 EZ-bar curl|biceps||w|EZ bar|2.5|0|ezbar|ez-bar-curl
 EZ-bar overhead tricep extension|triceps||w|EZ bar|2.5|0|ezbar|ez-bar-overhead-tricep-extension
@@ -166,25 +166,46 @@ Glute kickback machine|glutes|hamstrings|w|machine|5|0|kickback|glute-kickback-m
 Smith machine Romanian deadlift|hamstrings|glutes,lowback|w|Smith machine|2.5|1|smith|smith-machine-romanian-deadlift
 Smith machine hip thrust|glutes|hamstrings|w|Smith machine|5|1|smith|smith-machine-hip-thrust
 Smith machine split squat|quads|glutes|w|Smith machine|2.5|1|smith|smith-machine-split-squat
-Smith machine close-grip bench press|triceps|chest,shoulders|w|Smith machine|2.5|1|smith|smith-machine-close-grip-bench-press
+Smith machine close-grip bench press|triceps|midchest,frontdelt|w|Smith machine|2.5|1|smith|smith-machine-close-grip-bench-press
 Smith machine shrugs|traps||w|Smith machine|5|0|smith|smith-machine-shrugs
-Low to high cable fly|chest|shoulders|w|cable|2.5|0|cable|low-to-high-cable-fly
-High to low cable fly|chest|shoulders|w|cable|2.5|0|cable|high-to-low-cable-fly
-Cable chest press|chest|triceps,shoulders|w|cable|2.5|1|cable|cable-chest-press
+Low to high cable fly|upchest|frontdelt,midchest|w|cable|2.5|0|cable|low-to-high-cable-fly
+High to low cable fly|lowchest|midchest|w|cable|2.5|0|cable|high-to-low-cable-fly
+Cable chest press|midchest|lowchest,triceps,frontdelt|w|cable|2.5|1|cable|cable-chest-press
 Single arm cable row|lats|upback,biceps|w|cable|2.5|1|cable|single-arm-cable-row
-Cable Y raise|shoulders|traps|w|cable|1.25|0|cable|cable-y-raise
-Cable upright row|shoulders|traps|w|cable|2.5|0|cable|cable-upright-row
+Cable Y raise|sidedelt|traps|w|cable|1.25|0|cable|cable-y-raise
+Cable upright row|sidedelt|traps|w|cable|2.5|0|cable|cable-upright-row
 Cable shrugs|traps||w|cable|5|0|cable|cable-shrugs
 Single arm tricep pushdown|triceps||w|cable|1.25|0|cable|single-arm-tricep-pushdown
 Cross-body tricep extension|triceps||w|cable|1.25|0|cable|cross-body-tricep-extension
 Overhead cable curl|biceps||w|cable|1.25|0|cable|overhead-cable-curl
 Zercher squat|quads|glutes,core|w|barbell|2.5|1|barbell|zercher-squat
-Seated barbell shoulder press|shoulders|triceps|w|barbell|2.5|1|barbell|seated-barbell-shoulder-press
-JM press|triceps|chest|w|barbell|2.5|1|barbell|jm-press
-Incline dumbbell fly|chest|shoulders|w|dumbbell|1|0|dumbbell|incline-dumbbell-fly
+Seated barbell shoulder press|frontdelt|triceps,sidedelt|w|barbell|2.5|1|barbell|seated-barbell-shoulder-press
+JM press|triceps|midchest|w|barbell|2.5|1|barbell|jm-press
+Incline dumbbell fly|upchest|frontdelt,midchest|w|dumbbell|1|0|dumbbell|incline-dumbbell-fly
 Dumbbell tricep kickback|triceps||w|dumbbell|1|0|dumbbell|dumbbell-tricep-kickback
 Neutral grip pull-ups|lats|upback,biceps|b|bodyweight|2.5|1|bar|neutral-grip-pull-ups
-Muscle-up|lats|upback,chest,triceps|b|bodyweight|2.5|1|bar|muscle-up
-Incline press-ups|chest|triceps,shoulders|b|bodyweight|2.5|0||incline-press-ups
-Decline press-ups|chest|shoulders,triceps|b|bodyweight|2.5|0||decline-press-ups
-Plate-loaded incline press|chest|shoulders,triceps|w|plate-loaded|5|1|incline-plate|plate-loaded-incline-press
+Muscle-up|lats|upback,lowchest,triceps|b|bodyweight|2.5|1|bar|muscle-up
+Incline press-ups|lowchest|midchest,triceps,frontdelt|b|bodyweight|2.5|0||incline-press-ups
+Decline press-ups|upchest|frontdelt,midchest,triceps|b|bodyweight|2.5|0||decline-press-ups
+Plate-loaded incline press|upchest|frontdelt,midchest,triceps|w|plate-loaded|5|1|incline-plate|plate-loaded-incline-press
+Single arm cable curl|biceps||w|cable|1.25|0|cable|single-arm-cable-curl
+Single arm overhead tricep extension|triceps||w|cable|1.25|0|cable|single-arm-overhead-tricep-extension
+Single arm cable fly|midchest|lowchest,frontdelt|w|cable|1.25|0|cable|single-arm-cable-fly
+Single arm cable chest press|midchest|lowchest,triceps,frontdelt|w|cable|1.25|1|cable|single-arm-cable-chest-press
+Single arm cable rear delt fly|reardelt|upback|w|cable|1.25|0|cable|single-arm-cable-rear-delt-fly
+Single arm chest press machine|midchest|lowchest,triceps,frontdelt|w|machine|2.5|1|chest-press|single-arm-chest-press-machine
+Single arm incline chest press machine|upchest|frontdelt,midchest,triceps|w|machine|2.5|1|chest-incline|single-arm-incline-chest-press-machine
+Single arm machine fly|midchest|frontdelt|w|machine|2.5|0|fly|single-arm-machine-fly
+Single arm reverse fly machine|reardelt|upback|w|machine|2.5|0|fly|single-arm-reverse-fly-machine
+Single arm shoulder press machine|frontdelt|triceps,sidedelt|w|machine|2.5|1|shoulder-press|single-arm-shoulder-press-machine
+Single arm row machine|upback|lats,biceps|w|machine|2.5|1|row|single-arm-row-machine
+Single arm bicep curl machine|biceps||w|machine|2.5|0|curl|single-arm-bicep-curl-machine
+Single arm tricep extension machine|triceps||w|machine|2.5|0|tricep|single-arm-tricep-extension-machine
+Single arm dumbbell bench press|midchest|lowchest,triceps,frontdelt|w|dumbbell|2|1|dumbbell|single-arm-dumbbell-bench-press
+Single arm incline dumbbell press|upchest|frontdelt,midchest,triceps|w|dumbbell|2|1|dumbbell|single-arm-incline-dumbbell-press
+Single arm dumbbell shoulder press|frontdelt|triceps,sidedelt|w|dumbbell|2|1|dumbbell|single-arm-dumbbell-shoulder-press
+Single arm lateral raise|sidedelt||w|dumbbell|1|0|dumbbell|single-arm-lateral-raise
+Single arm reverse fly|reardelt|upback|w|dumbbell|1|0|dumbbell|single-arm-reverse-fly
+Single arm dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|single-arm-dumbbell-curl
+Single arm hammer curl|biceps|forearms|w|dumbbell|1|0|dumbbell|single-arm-hammer-curl
+Single arm dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|single-arm-dumbbell-overhead-tricep-extension

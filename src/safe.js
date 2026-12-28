@@ -46,7 +46,7 @@ const oddBody=(k,v)=>{const[a,b]=BODY[k],u=MEAS[k][1];if(v>=a&&v<=b)return'';con
 /* ---------- finding an exercise by whatever people call it ---------- */
 const GUIDE=Object.fromEntries(GUIDES.trim().split('\n').map(l=>{const[id,a,h]=l.split('|');return[id,{a,h}]}));
 const howTo=id=>Object.hasOwn(GUIDE,id)?GUIDE[id].h:'';
-const MALIAS={chest:'pecs',lats:'back wings',upback:'back rhomboids middle',traps:'back neck trapezius',lowback:'back spine erectors',shoulders:'delts',biceps:'arms',triceps:'arms',forearms:'arms grip wrists',quads:'legs thighs',hamstrings:'legs',glutes:'legs bum',calves:'legs calf',adductors:'legs thighs',core:'abs stomach',cardio:''};
+const MALIAS={upchest:'pecs clavicular',midchest:'pecs middle',lowchest:'pecs',lats:'back wings',upback:'back rhomboids middle',traps:'back neck trapezius',lowback:'back spine erectors',frontdelt:'shoulders anterior',sidedelt:'shoulders lateral',reardelt:'shoulders posterior',biceps:'arms',triceps:'arms',forearms:'arms grip wrists',quads:'legs thighs',hamstrings:'legs',glutes:'legs bum',calves:'legs calf',adductors:'legs thighs',core:'abs stomach',cardio:''};
 const stem=t=>t.length>3&&t.endsWith('ies')?t.slice(0,-3)+'y':t.endsWith('sses')?t.slice(0,-2):t.length>3&&/[^s]s$/.test(t)?t.slice(0,-1):t;
 const words=t=>t.toLowerCase().replace(/['’]/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(stem);
 const HAY={},hay=x=>HAY[x.id+x.n]??=(()=>{const n=words(x.n),a=words(Object.hasOwn(GUIDE,x.id)?GUIDE[x.id].a:''),o=words(GRP[x.m]+' '+MALIAS[x.m]+' '+x.q);return{n,all:[...n,...a,...o],run:[x.n,...(Object.hasOwn(GUIDE,x.id)?GUIDE[x.id].a.split(','):[])].map(t=>words(t).join('')).join(' ')}})();
