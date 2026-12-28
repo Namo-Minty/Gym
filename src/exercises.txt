@@ -28,7 +28,7 @@ Reverse fly|shoulders|back|w|dumbbell|1|0|dumbbell|reverse-fly
 Upright row|shoulders|back|w|barbell|2.5|0|barbell|upright-row
 Barbell curl|biceps||w|barbell|2.5|0|barbell|barbell-curl
 Dumbbell curl|biceps||w|dumbbell|1|0|dumbbell|dumbbell-curl
-Hammer curl|biceps||w|dumbbell|1|0|dumbbell|hammer-curl
+Hammer curl|biceps|forearms|w|dumbbell|1|0|dumbbell|hammer-curl
 Preacher curl|biceps||w|barbell|2.5|0|barbell|preacher-curl
 Cable curl|biceps||w|cable|2.5|0|cable|cable-curl
 Tricep pushdown|triceps||w|cable|2.5|0|cable|triceps-pushdown
@@ -55,14 +55,14 @@ Standing calf raise|calves||w|machine|5|0|calf|standing-calf-raise
 Seated calf raise|calves||w|machine|5|0|calf|seated-calf-raise
 Plank|core||t|bodyweight|0|0||plank
 Side plank|core||t|bodyweight|0|0||side-plank
-Dead hang|back||t|bodyweight|0|0|bar|dead-hang
+Dead hang|back|forearms|t|bodyweight|0|0|bar|dead-hang
 Hanging leg raise|core||b|bodyweight|2.5|0|bar|hanging-leg-raise
 Cable crunch|core||w|cable|2.5|0|cable|cable-crunch
 Sit-ups|core||b|bodyweight|2.5|0||sit-ups
 Ab wheel|core||b|bodyweight|2.5|0|wheel|ab-wheel
 Russian twist|core||b|bodyweight|2.5|0||russian-twist
 Kettlebell swing|glutes|hamstrings,back|w|kettlebell|4|0|kettlebell|kettlebell-swing
-Farmer's walk|back|core|t|dumbbell|0|0|dumbbell|farmer-s-walk
+Farmer's walk|back|core,forearms|t|dumbbell|0|0|dumbbell|farmer-s-walk
 Run|cardio||c|outdoors|0|0||run
 Treadmill|cardio||c|machine|0|0|treadmill|treadmill
 Walk|cardio||c|outdoors|0|0||walk
@@ -125,3 +125,12 @@ Cable external rotation|shoulders||w|cable|1.25|0|cable|cable-external-rotation
 Concentration curl|biceps||w|dumbbell|1|0|dumbbell|concentration-curl
 Cable tricep kickback|triceps||w|cable|1.25|0|cable|cable-tricep-kickback
 Clamshell|glutes||b|bodyweight|1.25|0||clamshell
+Barbell wrist curl|forearms||w|barbell|2.5|0|barbell|barbell-wrist-curl
+Dumbbell wrist curl|forearms||w|dumbbell|1|0|dumbbell|dumbbell-wrist-curl
+Barbell reverse wrist curl|forearms||w|barbell|2.5|0|barbell|barbell-reverse-wrist-curl
+Dumbbell reverse wrist curl|forearms||w|dumbbell|1|0|dumbbell|dumbbell-reverse-wrist-curl
+Reverse curl|forearms|biceps|w|barbell|2.5|0|barbell|reverse-curl
+Dumbbell reverse curl|forearms|biceps|w|dumbbell|1|0|dumbbell|dumbbell-reverse-curl
+Cable wrist curl|forearms||w|cable|1.25|0|cable|cable-wrist-curl
+Cable reverse curl|forearms|biceps|w|cable|2.5|0|cable|cable-reverse-curl
+Plate pinch hold|forearms||t|weight plates|0|0|barbell|plate-pinch-hold
