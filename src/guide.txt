@@ -26,7 +26,7 @@ cable-lateral-raise|lat raise, side raise, side delts|Stand side-on to a low pul
 face-pull|rear delts, rope face pull|Set a rope at about head height. Pull it towards your face with your elbows high and wide, and finish with your hands beside your ears.
 reverse-fly|rear delt fly, rear delt raise, flye, flies|Lean forward from your hips with a flat back. With a slight bend in your elbows, lift the dumbbells out to the sides.
 upright-row|barbell upright row|Hold the bar in front of your thighs. Pull it up close to your body until your elbows reach shoulder height, and stop lower if your shoulders pinch.
-barbell-curl|bicep curl, ez bar curl, bb curl|Stand with your palms facing forward and your elbows by your sides. Curl the bar up without swinging, then lower it slowly.
+barbell-curl|bicep curl, bb curl|Stand with your palms facing forward and your elbows by your sides. Curl the bar up without swinging, then lower it slowly.
 dumbbell-curl|bicep curl, db curl|Stand with a dumbbell in each hand and your elbows by your sides. Curl them up without swinging, then lower slowly.
 hammer-curl|neutral grip curl|Hold the dumbbells with your palms facing each other. Curl them up with your elbows still, then lower slowly.
 preacher-curl|ez bar preacher, preacher bench, barbell preacher|Rest the backs of your upper arms on the sloping pad. Curl the bar up, then lower it until your arms are nearly straight.
@@ -159,3 +159,6 @@ wide-grip-cable-row|wide rowing, wide row, wide cable row|Fix the long bar and h
 narrow-grip-machine-row|narrow rowing, close grip row, close grip machine row, neutral grip row|Hold the inner handles, the ones that face each other. Keep your chest on the pad and pull your elbows back close to your sides, then let the handles return slowly.
 wide-grip-machine-row|wide rowing, wide row, wide machine row|Hold the outer handles with your palms down. Keep your chest on the pad, pull with your elbows out to the sides and squeeze your shoulder blades together, then let the handles return slowly.
 smith-machine-row|smith rowing, smith row, smith bent over row|Set the bar just below your knees and turn it to unhook it. Lean forward from your hips with a flat back, pull the bar to your lower ribs, then lower it slowly. Turn it back to lock.
+ez-bar-curl|ez curl, easy bar curl, bicep curl, cambered bar curl|Hold the bent parts of the bar with your palms turned slightly in and your elbows by your sides. Curl the bar up without swinging, then lower it slowly.
+ez-bar-overhead-tricep-extension|ez bar french press, overhead extension, triceps extension|Sit or stand with the bar held above your head, hands on the inner bends. Keep your elbows pointing forward, lower the bar behind your head, then straighten your arms.
+bayesian-curl|baysien curl, behind the body cable curl, behind back cable curl, single arm cable curl|Set the pulley low, hold one handle and step forward so your arm is pulled back behind you. Curl without letting your elbow drift forward, then lower it slowly until your arm is straight. Do both arms.

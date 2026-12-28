@@ -46,7 +46,7 @@ const KIT=[
  ['Leg and core machines',{'leg-press':'Leg press','leg-press-45':'45 degree leg press','leg-ext':'Leg extension','seated-curl':'Seated leg curl','lying-curl':'Lying leg curl',abductor:'Hip abductor',adductor:'Hip adductor',calf:'Calf raise machine',hack:'Hack squat',glute:'Glute drive',ab:'Ab machine','back-ext':'Back extension'}],
  ['Cables and Smith',{cable:'Cable machine',smith:'Smith machine'}],
  ['Cardio machines',{treadmill:'Treadmill',cross:'Cross trainer',bike:'Exercise bike',rower:'Rowing machine',stairs:'Stair climber',stepper:'Stepper'}],
- ['Free weights and the rest',{barbell:'Barbells and squat rack',trapbar:'Trap bar',decline:'Decline bench',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
+ ['Free weights and the rest',{barbell:'Barbells and squat rack',ezbar:'EZ bar',trapbar:'Trap bar',decline:'Decline bench',dumbbell:'Dumbbells',kettlebell:'Kettlebells',bar:'Pull-up bar',dip:'Dip bars',wheel:'Ab wheel',trx:'TRX',ropes:'Battle ropes'}]],KITN=Object.assign({},...KIT.map(k=>k[1]));
 const TYPES={w:'Weight and reps',b:'Body weight reps',a:'Assisted reps',t:'Timed hold',c:'Cardio'};
 const X=(n,s,l,h)=>({id:Object.values(LIB).find(x=>x.n===n).id,s,l,h}),PLANS=[
  ['PureGym machine starter','Based on PureGym’s beginner routine, two workouts to alternate',[
@@ -174,8 +174,8 @@ function fresh(wid,xi){
   if(z&&!c)return{k:Math.round(Math.max(...p.map(s=>s.k))*(e.ez===2?LIGHT:.67)/(x.i||2.5))*(x.i||2.5),r:e.l,t:0,d:0,w:0};
   const s=nSet(c||a);delete s.ef;if(c&&a){s.k=Math.max(0,c.k+(b?a.k-b.k:0));s.r=c.k===b?.k?a.r:c.r;s.t=a.t}s.w=0;if(e.g&&!c)s.g=e.g;return s}
 /* lifts loaded with plates: k is always the total, b is how much of it is the bar (or the empty machine) */
-const barred=x=>x.t==='w'&&['barbell','Smith machine','plate-loaded'].includes(x.q),side=()=>pref.get('side')!=='both',plOf=s=>Math.max(0,s.k-(s.b||0))/(side()?2:1);
-function withBar(s,x){if(!barred(x))return s;if(s.b==null){const l=hist(x.id).flatMap(h=>h.l).filter(q=>q.b!=null).at(-1);s.b=l?l.b:x.q==='barbell'?cfg().bar:0}if(!s.k)s.k=s.b;else if(s.b>s.k)s.b=s.k;return s}
+const barred=x=>x.t==='w'&&['barbell','EZ bar','Smith machine','plate-loaded'].includes(x.q),side=()=>pref.get('side')!=='both',plOf=s=>Math.max(0,s.k-(s.b||0))/(side()?2:1);
+function withBar(s,x){if(!barred(x))return s;if(s.b==null){const l=hist(x.id).flatMap(h=>h.l).filter(q=>q.b!=null).at(-1);s.b=l?l.b:x.q==='barbell'?cfg().bar:x.q==='EZ bar'?10:0}if(!s.k)s.k=s.b;else if(s.b>s.k)s.b=s.k;return s}
 const dk=xi=>S.w+'|'+xi,draft=xi=>S.dr[dk(xi)]??=withBar(S.ed&&S.ed.xi===xi?nSet(D.workouts[S.w].x[xi].l2[S.ed.si]):fresh(S.w,xi),exo(D.workouts[S.w].x[xi].id));
 const curOf=w=>{const i=w.x.findIndex(e=>work(e).length<e.s);return i<0?w.x.length-1:i};
 const mut=(f,id=S.w)=>{const w=clone(D.workouts[id]);f(w);write('workouts',id,w)};

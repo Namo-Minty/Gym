@@ -159,3 +159,6 @@ Wide grip cable row|upback|traps,lats,biceps|w|cable|5|1|cable-row|wide-grip-cab
 Narrow grip machine row|lats|upback,biceps|w|machine|5|1|row|narrow-grip-machine-row
 Wide grip machine row|upback|traps,lats,biceps|w|machine|5|1|row|wide-grip-machine-row
 Smith machine row|upback|lats,biceps|w|Smith machine|2.5|1|smith|smith-machine-row
+EZ-bar curl|biceps||w|EZ bar|2.5|0|ezbar|ez-bar-curl
+EZ-bar overhead tricep extension|triceps||w|EZ bar|2.5|0|ezbar|ez-bar-overhead-tricep-extension
+Bayesian curl|biceps||w|cable|1.25|0|cable|bayesian-curl
