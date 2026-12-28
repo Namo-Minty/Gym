@@ -162,3 +162,29 @@ Smith machine row|upback|lats,biceps|w|Smith machine|2.5|1|smith|smith-machine-r
 EZ-bar curl|biceps||w|EZ bar|2.5|0|ezbar|ez-bar-curl
 EZ-bar overhead tricep extension|triceps||w|EZ bar|2.5|0|ezbar|ez-bar-overhead-tricep-extension
 Bayesian curl|biceps||w|cable|1.25|0|cable|bayesian-curl
+Glute kickback machine|glutes|hamstrings|w|machine|5|0|kickback|glute-kickback-machine
+Smith machine Romanian deadlift|hamstrings|glutes,lowback|w|Smith machine|2.5|1|smith|smith-machine-romanian-deadlift
+Smith machine hip thrust|glutes|hamstrings|w|Smith machine|5|1|smith|smith-machine-hip-thrust
+Smith machine split squat|quads|glutes|w|Smith machine|2.5|1|smith|smith-machine-split-squat
+Smith machine close-grip bench press|triceps|chest,shoulders|w|Smith machine|2.5|1|smith|smith-machine-close-grip-bench-press
+Smith machine shrugs|traps||w|Smith machine|5|0|smith|smith-machine-shrugs
+Low to high cable fly|chest|shoulders|w|cable|2.5|0|cable|low-to-high-cable-fly
+High to low cable fly|chest|shoulders|w|cable|2.5|0|cable|high-to-low-cable-fly
+Cable chest press|chest|triceps,shoulders|w|cable|2.5|1|cable|cable-chest-press
+Single arm cable row|lats|upback,biceps|w|cable|2.5|1|cable|single-arm-cable-row
+Cable Y raise|shoulders|traps|w|cable|1.25|0|cable|cable-y-raise
+Cable upright row|shoulders|traps|w|cable|2.5|0|cable|cable-upright-row
+Cable shrugs|traps||w|cable|5|0|cable|cable-shrugs
+Single arm tricep pushdown|triceps||w|cable|1.25|0|cable|single-arm-tricep-pushdown
+Cross-body tricep extension|triceps||w|cable|1.25|0|cable|cross-body-tricep-extension
+Overhead cable curl|biceps||w|cable|1.25|0|cable|overhead-cable-curl
+Zercher squat|quads|glutes,core|w|barbell|2.5|1|barbell|zercher-squat
+Seated barbell shoulder press|shoulders|triceps|w|barbell|2.5|1|barbell|seated-barbell-shoulder-press
+JM press|triceps|chest|w|barbell|2.5|1|barbell|jm-press
+Incline dumbbell fly|chest|shoulders|w|dumbbell|1|0|dumbbell|incline-dumbbell-fly
+Dumbbell tricep kickback|triceps||w|dumbbell|1|0|dumbbell|dumbbell-tricep-kickback
+Neutral grip pull-ups|lats|upback,biceps|b|bodyweight|2.5|1|bar|neutral-grip-pull-ups
+Muscle-up|lats|upback,chest,triceps|b|bodyweight|2.5|1|bar|muscle-up
+Incline press-ups|chest|triceps,shoulders|b|bodyweight|2.5|0||incline-press-ups
+Decline press-ups|chest|shoulders,triceps|b|bodyweight|2.5|0||decline-press-ups
+Plate-loaded incline press|chest|shoulders,triceps|w|plate-loaded|5|1|incline-plate|plate-loaded-incline-press
