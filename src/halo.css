@@ -1,0 +1,10 @@
+/* the plain one: white or true black, one ring, one accent */
+:root{--head:Urbanist,system-ui,sans-serif;--bw:700;--big:50px;--ph:clamp(170px,25vh,212px);--ph1:158px;--ph2:140px;--r1:26px;--r2:16px;--r3:26px;--h1:light-dark(#12cdb0,#3df0cf);--h2:light-dark(#1f6bff,#3a7dff);--q0:light-dark(#d3dfe0,#1f2f38);--q1:light-dark(#10bfa6,#3df0cf);--q2:light-dark(#fff,#00120f);
+--bg:light-dark(#fff,#000);--ink:light-dark(#07131c,#f4fbfa);--dim:light-dark(#51646c,#93a7ae);--card:light-dark(#f2f6f6,#0d161b);--soft:light-dark(#e3ecec,#18242b);--line:light-dark(#d5e0e1,#1f2d35);--liq:light-dark(#bff3e8,#0b3a4c);--liq2:var(--liq);--low:var(--liq);--chart:light-dark(#1766e0,#3df0cf);--pop:#3df0cf;--hd:#07131c;--lift:none}
+body{font-family:Urbanist,system-ui,sans-serif;font-weight:500}h1{letter-spacing:-.035em}.band{background:none}.band::after{display:none}
+.solid,.next,.tip button,#ask .ef button,#ra .ef button{background:light-dark(#07131c,#f4fbfa);color:light-dark(#fff,#07131c)}
+.hl{display:block;width:100%;overflow:visible;transform-origin:center}.rg{position:relative;width:min(68vw,32vh,300px);margin:14px auto 6px}.rg .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rg .big{font-size:clamp(52px,min(19vw,10vh),84px);line-height:.9;letter-spacing:-.05em}.rg small{font-size:.45em;color:var(--dim);letter-spacing:0}.rg p{font-size:16px;color:var(--dim)}.stk{text-align:center;color:var(--dim);font-size:15px;padding:0 16px}
+.pc .hl{position:absolute;inset:8px 0;height:calc(100% - 16px)}.bn .tt{font-size:14px}.zoom .dw{background:light-dark(#e3ecec,#18242b);color:var(--ink)}.dw::after{background:linear-gradient(var(--h1),var(--h2));width:5px}
+.set{border-width:2px;border-radius:22px}.set.ok{background:light-dark(#d2f7f0,#0a3536);border-color:#0000}.set.cur{border-color:var(--ink)}
+.fin .fp{height:210px;margin-top:22px}.fin .hl{width:200px;margin:auto}.fin .fp>.i{position:absolute;width:88px;height:88px;left:50%;top:56px;margin-left:-44px}.fin h2{font-size:42px}.ball b,.b1 b{font-size:32px}.arena{background:#07131c}
+@media(max-width:360px){.ball{padding-inline:2px}.ball b,.b1 b{font-size:25px}}

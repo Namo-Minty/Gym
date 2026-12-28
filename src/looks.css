@@ -1,0 +1,21 @@
+/* shared by Lava and Halo. Shapes come from --r1 (buttons), --r2 (boxes) and --r3 (cards and sheets), the picture's height from --ph */
+.solid,.quiet,.next,.log,.tip button,.seg,.seg button,.seg [aria-pressed=true]::before,.chips button,.tog,.fix .li>button,.zc .sm button,.tk,.stick,.st>div,#ask .ef button,#ra .ef button,nav [aria-current=page]::before{border-radius:var(--r1)}
+.tip,.note,.shelf,.xp,.zc .fld label,.pr .sm-i[type=text],input[type=text],input[type=date],input[type=search],textarea,select,.rd .pbt,.ph button,.fix{border-radius:var(--r2)}
+.ex.on,.qbox,.lvl,.arena,#qst,#rc{border-radius:var(--r3)}dialog,nav,#rest,#ask{border-radius:var(--r3) var(--r3) 0 0}@media(min-width:640px){dialog{border-radius:var(--r3)}}.cols span{border-radius:var(--r2) var(--r2) 0 0}
+h1,h2,.big,.lvl b,.figs b,#rt,.bn .tt b,.bn .tt input[type=text],.ball b{font-family:var(--head)}h1,h2,.big,.figs b,.ball b,.lvl b,#rt,.arena .big{font-weight:var(--bw)!important}
+.lkh{padding-top:4px}.lkh+section{margin-top:14px}
+/* logging: picture, then dial, then the controls. The weight sits on the picture, its label and box in the row below */
+body{--pp:var(--ph)}body.sh1{--pp:var(--ph1)}body.sh2{--pp:var(--ph2)}body.sh3{--pp:calc(var(--ph2) - 24px)}
+.zoom{position:relative;background:var(--card);border-radius:0 0 var(--r3) var(--r3);margin:0 -14px -18px}.log-s{position:relative;inset:auto;display:block}.pc{position:relative;height:var(--pp);overflow:hidden}
+.log-s .ld,.sh1 .log-s .ld,.sh2 .log-s .ld{margin:0;height:62px;border-radius:0;box-shadow:none;position:relative;background:none}.log-s .ld:empty{display:none}.log-s .ld::after{display:none}.sh2 .log-s .ld{height:56px}
+.ld .dw{border-radius:0}.ld .dial b,.sh2 .ld .dial b{top:21px;line-height:1}.ld .dial i::before{height:10px}.ld .dial .m::before{height:17px}.ld .dw::after{height:22px}.dw small,.sh2 .dw small{bottom:5px}.zoom .dw::before{background:none}
+.zc,.sh1 .zc,.sh2 .zc{margin-top:0;position:static;padding-top:12px}.zc .bn,.sh1 .bn,.sh2 .bn{height:auto;min-height:0;max-width:none;background:none;box-shadow:none;color:var(--ink);color-scheme:inherit;margin:0 auto 10px}.bn .pr{margin:0;justify-content:center}
+.bn .tt{position:absolute;z-index:2;left:0;right:0;top:calc(var(--pp)*var(--ty,.5));transform:translateY(-50%);text-align:center;font-size:15px;font-weight:600;pointer-events:none}.bn .tt input{pointer-events:auto}
+.bn .tt b,.bn .tt input[type=text]{display:block;margin:auto;font-size:var(--big);line-height:1;letter-spacing:-.04em;height:auto;font-weight:var(--bw)!important;color:inherit}.bn .tt input[type=text]{width:180px;text-align:center}.sh1 .bn .tt b,.sh1 .bn .tt input[type=text],.sh2 .bn .tt b,.sh2 .bn .tt input[type=text]{font-size:calc(var(--big)*.78);height:auto}
+.zc .fld label,.zc .sm button{box-shadow:none;background:none}.zc .fld label{padding:0 4px}.zc .sm button{background:var(--soft)}
+/* a finished workout */
+.fin{min-height:0;padding:0 16px 20px;background:none}.fin .fp{margin:0 -16px;position:relative}.fin h2{line-height:1.02;margin-top:14px}
+.balls{position:static;height:auto;max-width:460px;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ball{position:static;width:auto!important;height:auto!important;margin:0!important;flex:1 1 28%;padding:12px 8px;border-radius:var(--r2);background:var(--card)}.balls:has(>:nth-child(4)) .ball{flex-basis:40%}
+/* quests */
+.fm{width:auto;gap:4px}.fm>svg{width:26px;height:32px;display:block;flex:none}.shelf .qp{margin-bottom:12px}.shelf .qp svg{width:80px;height:96px;display:block}
+.blm{position:fixed;inset:0;z-index:15;pointer-events:none;background:var(--bg)}

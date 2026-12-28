@@ -90,20 +90,20 @@ const sRecap=m0=>{let m=m0;const f=()=>{const r=weekSum(m),p=weekSum(add(m,-7)),
   ${r.n&&p.n?`<div><h3>${now?'Against all of last week':'Against the week before'}</h3><table class="tl pg">${[['Sessions',r.n,p.n],['Sets',r.sets,p.sets],['Kilograms lifted',r.kg,p.kg],['Cardio minutes',r.min,p.min],['Personal bests',r.pn,p.pn]].filter(q=>q[1]||q[2]).map(q=>`<tr><td>${q[0]}</td><td>${num(q[1],0)} <span class="dim">(${df(q[1],q[2])})</span></td></tr>`).join('')}</table></div>`:''}</div>`};
   f.wk=n=>{m=add(m,n);draw();drawCard(m)};f.m=()=>m;return f};
 /* the card is drawn on a canvas, so it can leave the app as a picture. It carries no name and no body weight */
-async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
-  try{await Promise.all(['600 90px Fredoka','500 40px Fredoka'].map(f=>document.fonts.load(f)))}catch{}
-  const T=(t,x,y,z,col,wt=600,al='left',max)=>{g.font=`${wt} ${z}px Fredoka, system-ui, sans-serif`;while(max&&g.measureText(t).width>max&&z>26)g.font=`${wt} ${z-=2}px Fredoka, system-ui, sans-serif`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width},
-    wave=(y,h,col,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(-10,y);for(let x=-10;x<=1090;x+=6)g.lineTo(x,y+Math.sin(x/86+ph)*h);g.lineTo(1090,1360);g.lineTo(-10,1360);g.fill()};
+async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=PAL,pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
+  try{await Promise.all(['600 90px ','500 40px '].map(q=>q+FF()).map(f=>document.fonts.load(f)))}catch{}
+  const T=(t,x,y,z,col,wt=600,al='left',max)=>{g.font=`${wt} ${z}px ${FF()}`;while(max&&g.measureText(t).width>max&&z>26)g.font=`${wt} ${z-=2}px ${FF()}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width},
+    wave=(y,h,col,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(-10,y);for(let x=-10;x<=1090;x+=6)g.lineTo(x,y+Math.sin(x/86+ph)*(LK==='halo'?0:h));g.lineTo(1090,1360);g.lineTo(-10,1360);g.fill()};
   g.fillStyle=pale;g.fillRect(0,0,1080,1350);wave(560,22,blend(milk,'#ffffff',.62),1);wave(590,18,milk,3.4);
   T('My week',70,158,118,deep);T(wkName(m),74,226,48,deep,500);
   /* the shaker, filled by sessions against the weekly goal */
-  const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
+  let at;if(LK)at=await look().card(g,r.n,cfg().goal);else{const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
   g.save();g.shadowColor=deep+'55';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';g.fill(b);g.restore();g.save();g.clip(b);const l=Math.min(1,r.n/cfg().goal),y=H*(1-l*.9);for(const[d,q,col]of[[-5,1,blend(milk,'#ffffff',.62)],[0,3,milk]]){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y+d+Math.sin(x/15+q)*3.4);g.lineTo(W,H);g.fill()}g.restore();
-  g.strokeStyle=deep;g.lineWidth=6;g.lineJoin='round';g.stroke(b);g.fillStyle=deep;g.beginPath();g.roundRect(lx,-49,W-2*lx,44,[12,12,4,4]);g.fill();g.translate(W/2-30,-70);g.fill(new Path2D(SHAKER[k][3].match(/ d="([^"]+)"/)[1]));g.restore();
-  T(`${r.n} of ${cfg().goal}`,X+W*s/2,Y+H*s*.62,74,deep,600,'center');
+  g.strokeStyle=deep;g.lineWidth=6;g.lineJoin='round';g.stroke(b);g.fillStyle=deep;g.beginPath();g.roundRect(lx,-49,W-2*lx,44,[12,12,4,4]);g.fill();g.translate(W/2-30,-70);g.fill(new Path2D(SHAKER[k][3].match(/ d="([^"]+)"/)[1]));g.restore();at=[X+W*s/2,Y+H*s*.62]}
+  T(`${r.n} of ${cfg().goal}`,...at,LK==='lava'?64:74,deep,600,'center');
   const F=facts(r),gp=F.length>3?146:180,y0=F.length>3?392:F.length>2?430:500;F.forEach((q,j)=>{T(q[0],560,y0+j*gp,104,deep,600,'left',460);T(q[1],564,y0+44+j*gp,40,deep,500)});
   /* a dark panel for the best bits */
-  g.fillStyle=deep;g.beginPath();g.roundRect(48,968,984,334,52);g.fill();T(w.h,96,1040,46,milk);w.l.forEach((q,j)=>{const y=1108+j*70,n=(g.font='600 42px Fredoka, system-ui, sans-serif',g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
+  g.fillStyle=deep;g.beginPath();g.roundRect(48,968,984,334,52);g.fill();T(w.h,96,1040,46,milk);w.l.forEach((q,j)=>{const y=1108+j*70,n=(g.font=`600 42px ${FF()}`,g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
   const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,m}}
 const lastWk=()=>{const m=mond(today());return weekN(m).length||!done().length?m:mond(done().at(-1).d)};
 const COACH={

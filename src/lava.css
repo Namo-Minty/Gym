@@ -1,0 +1,22 @@
+:root{--head:Unbounded,system-ui,sans-serif;--bw:600;--big:50px;--ph:clamp(150px,22vh,190px);--ph1:140px;--ph2:120px;--r1:24px;--r2:16px;--r3:28px;
+--la:light-dark(var(--l1),var(--n1));--lb:light-dark(var(--l2),var(--n2));--q0:light-dark(color-mix(in srgb,var(--l2) 26%,#fff),color-mix(in srgb,var(--n2) 60%,var(--deep)));
+--bg:light-dark(color-mix(in srgb,var(--l2) 14%,#fff),color-mix(in srgb,var(--deep) 58%,#000));--ink:light-dark(var(--deep),color-mix(in srgb,var(--l1) 10%,#fff));--dim:light-dark(color-mix(in srgb,var(--deep) 74%,var(--l2)),color-mix(in srgb,var(--l2) 40%,#fff));--card:light-dark(color-mix(in srgb,var(--l1) 6%,#fff),color-mix(in srgb,var(--deep) 92%,var(--l2)));--soft:light-dark(color-mix(in srgb,var(--l2) 24%,#fff),color-mix(in srgb,var(--deep) 80%,var(--l2)));--line:light-dark(color-mix(in srgb,var(--l2) 36%,#fff),color-mix(in srgb,var(--deep) 72%,var(--l2)));
+--liq:light-dark(var(--lq),var(--lqd));--liq2:var(--la);--low:var(--lb);--chart:light-dark(var(--n2),var(--l1));--pop:var(--l1);--hd:var(--deep);--lift:0 8px 20px -14px light-dark(color-mix(in srgb,var(--n2) 80%,#0000),#000);
+--pit:light-dark(color-mix(in srgb,var(--l2) 22%,#fff),color-mix(in srgb,var(--deep) 78%,#000))}
+body{font-family:Figtree,system-ui,sans-serif}h1,h2{letter-spacing:-.045em}h2{font-size:21px}.ex.on h2{font-size:22px}.next h2{font-size:18px}.li strong,h3{font-weight:650}
+canvas.lv{display:block;width:100%;height:100%;pointer-events:none}
+.solid,.next,.tip button,#ask .ef button,#ra .ef button{background:light-dark(var(--deep),color-mix(in srgb,var(--l1) 22%,#fff));color:light-dark(#fff,var(--deep))}
+/* the week, in a round window */
+.lvh{height:clamp(200px,34vh,310px);margin:8px 16px 0;border-radius:36px;overflow:hidden;position:relative;background:var(--pit)}.lvh .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:light-dark(var(--deep),#fff)}.lvh .big{font-size:clamp(60px,20vw,84px);line-height:1;letter-spacing:-.07em}.lvh small{font-size:.32em;letter-spacing:-.02em}.lvh p{font-size:15px;font-weight:600}
+/* the coloured top of the other tabs drips */
+.band::after{display:none}.band>.lv{position:absolute;left:0;top:calc(100% - 1px);height:32px}
+.pc{background:var(--pit)}.bn .tt{color:light-dark(var(--deep),#fff)}
+/* the dial: beads of lava under glass. The drop in the middle is the pointer */
+.dw{background:light-dark(var(--deep),color-mix(in srgb,var(--deep) 62%,#000));color:#fff}.dw>.lv{position:absolute;inset:0}.dw .dial{position:relative}.dw::after{display:none}.dial i::before,.dial .m::before,.ld .dial i::before,.ld .dial .m::before{display:none}.ld .dial b{top:26px}.sh2 .ld .dial b{top:23px}.sh2 .dw small{bottom:3px}.dl .dial b{top:21px}.ld .dw small{opacity:.85}
+.set{border-width:2px;border-radius:22px}.set.ok{background:linear-gradient(var(--la),var(--lb));border-color:#0000;color:light-dark(var(--deep),#fff)}.set.cur{border-color:var(--ink)}
+.fin .fp{height:230px;background:var(--pit)}.fin h2{font-size:34px}.ball b,.b1 b{font-size:22px}.figs b,.lvl b{font-size:20px;letter-spacing:-.04em}#rt{letter-spacing:-.04em}#rest b,#rest.q b{font-size:22px}
+.lvw{bottom:auto;height:118vh;background:linear-gradient(var(--la),var(--lb))}.lvw svg{position:absolute;left:0;width:max(780px,100vw);height:60px;fill:var(--la);bottom:calc(100% - 1px)}.lvw svg+svg{bottom:auto;top:calc(100% - 1px);fill:var(--lb);transform:scaleY(-1)}
+.arena{background:var(--deep)}.pb2 i{border-radius:9px}
+@media(max-width:360px){.ball{padding-inline:2px}.ball b,.b1 b{font-size:19px}.lvh{height:190px}}
+body.sh3{--ty:.62}
+.mb:not(.lg){--mb1:var(--l1);--mb2:var(--l2)}

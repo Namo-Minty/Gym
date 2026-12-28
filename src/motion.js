@@ -32,7 +32,7 @@ function fill(root){let i=0;
   root.querySelectorAll('.spark path,.ch path').forEach(e=>onSight(e.closest('svg'),late=>trace(e,late?0:120)));
   root.querySelectorAll('.hero .big,.figs b,.arena .big').forEach(e=>onSight(e,()=>roll(e,'',120)));
   root.querySelectorAll('.fig svg').forEach(s=>onSight(s,()=>[...s.children].filter(p=>p.getAttribute('fill')!=='var(--m1)'&&p.getAttribute('fill')!=='var(--m0)').forEach((p,j)=>mv(p,[{fill:'var(--m1)',stroke:'var(--m1)'},{fill:p.getAttribute('fill'),stroke:p.getAttribute('stroke')}],{duration:T.slow,easing:'ease',delay:200+wait(j)}))));
-  root.querySelectorAll('.lq').forEach(e=>pour(e,115,root===dlg?250:150))}
+  root.querySelectorAll('.lq').forEach(e=>pour(e,115,root===dlg?250:150));if(LK)look().enter(root)}
 
 /* the marked button in a row of choices slides across from the last one */
 const marks=r=>[...r.querySelectorAll('.seg')].map(s=>({k:s.textContent,l:s.scrollLeft,b:s.querySelector('[aria-pressed=true]')?.offsetLeft,w:s.querySelector('[aria-pressed=true]')?.offsetWidth}));
@@ -65,7 +65,7 @@ function peek(m){if(calm.matches)return;const n=$('nav').querySelector('[aria-cu
 /* the view moves in on the shaker, from the whole bottle to its lid */
 const zoomIn=(r,from,at=0)=>{mv(r.querySelector('.zc'),[{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.8},{opacity:1}],{duration:T.story,easing:'linear',delay:at});mv(r.querySelector('.log-s'),[{transform:`scale(${from})`},{transform:'none'}],{duration:T.story+120,easing:'cubic-bezier(.4,0,.2,1.35)',delay:at})};
 /* the poured top runs down or drains up to where the new screen has it. What is written on it stays put */
-function tide(m,h){const b=m.querySelector('.band'),d=h==null||!b?0:h-b.offsetHeight;if(Math.abs(d)<2)return;const o={duration:T.slow+40,easing:'cubic-bezier(.5,0,.2,1)'},up=[60,120,180,240].map(y=>`0 -${y}px 0 var(--liq)`).join();mv(b,[{transform:`translateY(${d}px)`,boxShadow:up},{transform:'none',boxShadow:up}],o);for(const e of b.children)mv(e,[{transform:`translateY(${-d}px)`},{transform:'none'}],{...o,composite:'add'})}
+function tide(m,h){const b=m.querySelector('.band'),d=h==null||!b?0:h-b.offsetHeight;if(Math.abs(d)<2)return;const o={duration:T.slow+40,easing:'cubic-bezier(.5,0,.2,1)'},up=[60,120,180,240].map(y=>`0 -${y}px 0 var(--liq)`).join();mv(b,[{transform:`translateY(${d}px)`,boxShadow:up},{transform:'none',boxShadow:up}],o);for(const e of b.querySelectorAll(':scope>:not(.lv)'))mv(e,[{transform:`translateY(${-d}px)`},{transform:'none'}],{...o,composite:'add'})}
 const place=a=>TABS.findIndex(t=>t[0]===a);
 function settleIn(m){S.shown=S.mon;see(ghost);if(calm.matches)return;const o=was,at=S.at,fx=S.fx;S.fx=null;
   if(!S.w)drip($('nav'),o.nl);
@@ -80,7 +80,7 @@ function settleIn(m){S.shown=S.mon;see(ghost);if(calm.matches)return;const o=was
     if(on&&!same){[...on.children].slice(1).forEach((e,i)=>slide(e,i+1,0,12));zoomIn(on,.8)}
     if(on&&same){if(o.tot)roll($('tot'),o.tot);if(!fx)on.querySelectorAll('.dial').forEach(d=>{const a=o.dial[d.id],b=d.scrollLeft;if(a!=null&&Math.abs(a-b)>TICK/2&&d!==turning){d.scrollLeft=a;d.scrollTo({left:b,behavior:'smooth'})}})}
     const q=on?.querySelector('.log-s .lq');if(same&&q&&o.lq!=null&&o.lq!==q.dataset.l){pour(q,lvY(+o.lq));if(fx==='set')splash(q);if(fx==='set')mv(on.querySelector('.log-s'),[0,-2.4,2.2,-1.6,1,0].map(d=>({transform:`rotate(${d}deg)`})),{duration:T.slow+80,easing:'ease-in-out'})}
-    if(fx==='set'&&on){const c=[...on.querySelectorAll('.set.ok')].at(-1);pop(c);c?.querySelectorAll('svg *').forEach(p=>trace(p,160));mv(on.querySelector('.set.cur'),[{opacity:.2},{opacity:1}],{delay:200});if(!on.querySelector('.log'))slide(on.querySelector('.acts'),2,0,12)}})}
+    if(fx==='set'&&on){if(LK)look().set(on);const c=[...on.querySelectorAll('.set.ok')].at(-1);pop(c);c?.querySelectorAll('svg *').forEach(p=>trace(p,160));mv(on.querySelector('.set.cur'),[{opacity:.2},{opacity:1}],{delay:200});if(!on.querySelector('.log'))slide(on.querySelector('.acts'),2,0,12)}})}
 /* drops leap from the drink as a set goes in, thrown clear of the controls at both sides */
 function splash(q){const b=q.parentNode,h=b.clientHeight-400,y=lvY(+q.dataset.l)/100*h,w=b.clientWidth;[.04,.09,.15,.85,.91,.96].forEach((p,i)=>{const e=document.createElement('i'),z=9+i*37%8,up=64+i*29%56,x=(p<.5?-1:1)*(4+i*17%12);e.className='drp';e.style.cssText=`left:${p*w}px;top:${y}px;width:${z}px;height:${z}px`;b.append(e);
   out(e,[{opacity:0,transform:'translateY(14px) scale(.6)',easing:'cubic-bezier(.2,.7,.4,1)'},{opacity:1,offset:.12},{transform:`translate(${x}px,${-up}px)`,offset:.45,easing:'cubic-bezier(.6,0,.9,.5)'},{transform:`translate(${x*1.6}px,20px) scale(.8)`}],()=>e.remove(),{duration:560+i*31%130,delay:90+i*23%80,easing:'linear'})})}
@@ -97,6 +97,6 @@ function sheetIn(kind,old){if(calm.matches)return;const sh=[...dlg.querySelector
 /* the end of a workout: the XP bar carries on from where it was, then ranks, quests and medals land one by one */
 function finale(g){if(calm.matches||!g)return;if(g.a.l===g.b.l){const l=dlg.querySelector('.arena.in .big');if(l)l.textContent=`Level ${g.b.l}`}const b=dlg.querySelector('.arena.in .pb2 i');if(b){b.getAnimations().forEach(a=>a.cancel());grow(b,g.a.l===g.b.l?g.a.at/g.a.of/Math.max(.02,g.b.at/g.b.of):0,500)}dlg.querySelectorAll('.sh .li>.bdg,.sh .li>.qk').forEach((e,i)=>pop(e,900+i*120));dlg.querySelectorAll('.ball').forEach((e,i)=>pop(e,650+i*110))}
 /* starting a workout: a wave washes up the screen */
-function wash(){const e=document.createElement('i');e.className='swp';e.innerHTML=waves()+'<b></b>';document.body.append(e);const a=mv(e,[{transform:'translateY(105%)'},{transform:'translateY(-115%)'}],{duration:T.story+100,easing:'cubic-bezier(.5,.1,.3,1)',fill:'both'});if(a)a.onfinish=a.oncancel=()=>e.remove();else e.remove()}
+function wash(){if(LK)return look().wash();const e=document.createElement('i');e.className='swp';e.innerHTML=waves()+'<b></b>';document.body.append(e);const a=mv(e,[{transform:'translateY(105%)'},{transform:'translateY(-115%)'}],{duration:T.story+100,easing:'cubic-bezier(.5,.1,.3,1)',fill:'both'});if(a)a.onfinish=a.oncancel=()=>e.remove();else e.remove()}
 /* the pointer on the dial flicks as marks pass under it, at most nine times a second so a fast spin stays smooth */
 function flick(d,dir){const n=performance.now();if(n-(d.ft||0)<110)return;d.ft=n;d.fl?.cancel();d.fl=mv(d.parentNode,[{transform:`rotate(${dir*14}deg)`},{transform:'none'}],{duration:T.fast,pseudoElement:'::after'})}
