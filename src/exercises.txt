@@ -211,3 +211,4 @@ Single arm hammer curl|biceps|forearms|w|dumbbell|1|0|dumbbell|single-arm-hammer
 Single arm dumbbell overhead tricep extension|triceps||w|dumbbell|1|0|dumbbell|single-arm-dumbbell-overhead-tricep-extension
 Plate-loaded narrow grip row|lats|upback,biceps|w|plate-loaded|5|1|plate-row|plate-loaded-narrow-grip-row
 Single arm plate-loaded narrow grip row|lats|upback,biceps|w|plate-loaded|2.5|1|plate-row|single-arm-plate-loaded-narrow-grip-row
+Perfect squat|quads|glutes|w|plate-loaded|5|1|perfect-squat|perfect-squat
