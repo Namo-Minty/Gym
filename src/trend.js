@@ -11,8 +11,8 @@ const pbRow=p=>`<button class="li" data-a="hist" data-v="${esc(p.id)}">${svg('tr
 const sBests=()=>()=>{const g={};for(const w of done().slice().reverse())for(const p of wPbs(w.id,w))(g[w.d.slice(0,7)]??=[]).push({...p,d:w.d});
   return dh('Personal bests')+`<div class="sh">${Object.entries(g).map(([m,l])=>`<div><h3>${fd(m+'-01',{month:'long',year:'numeric'})}, ${l.length}</h3>${l.map(pbRow).join('')}</div>`).join('')}</div>`};
 /* one line for each set. A cell that starts like a formula gets a quote in front, so a spreadsheet only ever shows it */
-const csvOf=()=>{const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},o=[['Date','Workout','Exercise','Muscle','Set','Type','Weight (kg)','Reps','Time (seconds)','Distance (km)','Incline (%)','How it felt','Workout note']];
-  for(const w of done())for(const e of w.x){const x=exo(e.id);let n=0;for(const s of e.l2)o.push([w.d,w.n,x.n,MUS[x.m]||'',s.w||s.dr?'':++n,s.w?'Warm-up':s.dr?'Drop set':asst(x)?'Assisted':'Normal',s.k||'',s.r||'',s.t||'',s.d||'',s.g||'',['','Easy','Just right','Hard'][s.ef||0],w.note||''])}
+const csvOf=()=>{const q=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return/[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},o=[['Date','Workout','Exercise','Muscle','Set','Type','Weight (kg)','Reps','Partial reps','Left reps','Right reps','Time (seconds)','Distance (km)','Incline (%)','How it felt','Workout note']];
+  for(const w of done())for(const e of w.x){const x=exo(e.id);let n=0;for(const s of e.l2)o.push([w.d,w.n,x.n,MUS[x.m]||'',s.w||s.dr?'':++n,s.w?'Warm-up':s.dr?'Drop set':s.f?'To failure':'Normal',s.k||'',s.r||'',s.pt||'',s.lr?.[0]??'',s.lr?.[1]??'',s.t||'',s.d||'',s.g||'',['','Easy','Just right','Hard'][s.ef||0],w.note||''])}
   return'\ufeff'+o.map(r=>r.map(q).join(',')).join('\r\n')};
 const TRENDA={
   trend(v){S.tr=v;render()},allpb(){push(sBests())},
