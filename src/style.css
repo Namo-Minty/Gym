@@ -231,3 +231,4 @@ a.solid,a.quiet{text-decoration:none}
 /* the guided warm-up and cool-down: one move at a time with a clock you can read from the floor */
 .gd{text-align:center;justify-items:center}.gd .gt{font-size:72px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.gd h3{font-size:24px}.gd .gs{display:flex;gap:6px;width:100%}.gd .gs i{flex:1;height:6px;border-radius:3px;background:var(--soft)}.gd .gs i.on{background:var(--ink)}.gd .how{min-height:5.6em;max-width:34em}.gd .acts{width:100%}
 .stp{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0}.stp dt{font-weight:600}.stp dd{margin:0}.imd summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+.set.pl:not(:has(button)){min-width:44px;justify-content:center;padding:3px 10px}.wh:has(.tip:not(.one)) .lt{display:none}.zc .sm button{background:none;box-shadow:none}.zc .sm button:not([aria-pressed=true]){background:var(--card)}.folds .wide{margin-top:8px}
