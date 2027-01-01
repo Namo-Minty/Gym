@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="e27f0d9d">
+<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="46832b47">
 <style>@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Urbanist;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
@@ -234,6 +234,8 @@ body:not(.sh2) .ltop+.ld .dial b{top:31px}.log-s .ltop+.ld .dw small{bottom:6px}
 .wkp i{width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--o);display:grid;place-items:center}.wkp i svg{width:17px;height:17px;stroke-width:3}.wkp i.off{background:none}.wkp i.off::before{content:"";width:10px;height:3px;border-radius:2px;background:var(--line)}.wkn2{font-size:15px;margin-top:8px}
 .wday{display:flex;align-items:center;gap:12px}.wday span{width:104px;font-weight:600}.wday select{flex:1;-webkit-appearance:none;appearance:none}.wday .i{margin-left:-46px;width:20px;height:20px;transform:rotate(90deg);pointer-events:none;margin-right:12px}
 .sorel{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:15px;margin:0 0 10px;padding:8px 12px;border-radius:18px;background:color-mix(in srgb,#ffb52e 20%,var(--card))}.sorel .i{width:18px;height:18px;flex:none}.sorel span{flex:1 1 auto}.sorel em{font-style:normal;width:100%}.sorel button{font-weight:600;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}.sbx{margin:14px 16px 0}.sh3 .sorel{padding:4px 12px;margin-bottom:6px;font-size:14px}
+/* the file input lies over its whole button, so a tap lands on it directly */
+.fpk{position:relative;min-height:44px;overflow:hidden;cursor:pointer}.fpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fpk:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
 </style>
 <style data-l="all" media="not all">
 /* shared by Lava and Halo. Shapes come from --r1 (buttons), --r2 (boxes) and --r3 (cards and sheets), the picture's height from --ph */
@@ -1331,7 +1333,7 @@ const COACH={
 const lastBk=()=>{const d=pref.get('bk');return d&&isD(d)?d:''};
 /* only the phone version keeps its data in one place, so only that one reminds */
 const bkDue=()=>!!db?.phone&&!real&&!!dl&&done().length>=3&&(!lastBk()||gap(lastBk(),today())>=14&&done().at(-1).d>lastBk())&&!hush('bk',7);
-const bkBox=()=>`<div><h3>Backup</h3><p class="dim" style="margin:4px 0 10px">${lastBk()?`Last backup ${ago(lastBk())}`:'Not backed up yet'}. ${db?.phone?'Your workouts are only on this phone, so keep a copy somewhere safe.':'Your workouts are saved with this page in Claude.'} Photos aren’t included.</p><div class="acts">${dl?`<button class="solid" data-a="export">${svg('share')}Back up now</button>`:''}<label class="quiet" style="min-height:44px;cursor:pointer">Restore a backup<input type="file" id="bf" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div></div>`;
+const bkBox=()=>`<div><h3>Backup</h3><p class="dim" style="margin:4px 0 10px">${lastBk()?`Last backup ${ago(lastBk())}`:'Not backed up yet'}. ${db?.phone?'Your workouts are only on this phone, so keep a copy somewhere safe.':'Your workouts are saved with this page in Claude.'} Photos aren’t included.</p><div class="acts">${dl?`<button class="solid" data-a="export">${svg('share')}Back up now</button>`:''}<label class="quiet fpk">Restore a backup<input type="file" id="bf" accept=".json,application/json,text/plain,.txt,application/octet-stream"></label></div></div>`;
 
 /* ---------- a question before something that is hard to take back ----------
    Each answer is [label, what it does, red or not]. The first is the safe one.
@@ -1412,11 +1414,12 @@ const ended=w=>{const at=w.x.flatMap(e=>e.l2.map(s=>s.at));return at.length?{...
 function loadIn(o){
   const add=[],dif=[],live=liveW();
   for(const c of COLS)if(c!=='photos'&&o[c]&&typeof o[c]==='object')for(const id of Object.keys(o[c])){const q=o[c][id];if(!/^[\w-]{1,80}$/.test(id)||!q||typeof q!=='object')continue;
-    const v=clean(NORM[c](q)),old=Object.hasOwn(D[c],id)?D[c][id]:null;
+    const old=Object.hasOwn(D[c],id)?D[c][id]:null,/* settings newer than the backup are kept */v=clean(NORM[c](c==='meta'&&old?{...old,...q}:q));
     if(old){if(JSON.stringify(clean(NORM[c](old)))!==JSON.stringify(v))dif.push([c,id,v]);continue}
     const w=c==='workouts'&&!v.e&&live?ended(v):v;if(w)add.push([c,id,w])}
   const go=(l,all)=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
-    toast(!l.length?all?'Everything in that backup is already here':'Kept what’s here. Nothing was missing':dif.length&&all||!n?'Backup restored':pl(n,'workout')+' added from the backup',l.length?()=>{for(const q of was)write(...q);render();toast('Restore undone')}:null,12e3)};
+    if(!l.length){qBox(all?'Nothing to add':'Kept what’s here',all?'Everything in that backup is already in the app.':'Nothing in the backup was missing here.',[['OK',()=>{}]]);return}
+    toast(dif.length&&all||!n?'Backup restored':pl(n,'workout')+' added from the backup',()=>{for(const q of was)write(...q);render();toast('Restore undone')},12e3)};
   if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif],1);
   const n=dif.filter(q=>q[0]==='workouts').length,m=dif.length-n;
   qBox('Which should be kept?',`${n?`${pl(n,'workout')} here ${n>1?'are':'is'}`:'Some plans, settings or measurements here are'} different from the backup${n&&m?', and so are some plans or settings':''}. If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
@@ -1634,7 +1637,7 @@ function vBody(){
   const k=S.bm,ps=bodyPs(k),pics=Object.entries(D.photos).map(([id,p])=>({id,...p})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.at-b.at),im=p=>`<button data-a="pic" data-v="${esc(p.id)}"><img data-ref="${esc(p.ref)}" alt="Progress photo, ${fd(p.d)}"><span>${fd(p.d,{day:'numeric',month:'short',year:'2-digit'})}</span></button>`;
   return`<div class="band"><div class="top"><h1>Body</h1><button class="solid" data-a="measure">Add today</button>${gearB}</div></div><section><div class="seg">${Object.keys(MEAS).map(m=>`<button data-a="bm" data-v="${m}" aria-pressed="${m===k}">${MEAS[m][0]}</button>`).join('')}</div>${ps.length?chart('b.'+k,ps):`<p class="empty">No ${MEAS[k][0].toLowerCase()} saved yet. Weighing yourself at the same time of day gives the steadiest line.</p>`}</section>
   ${ps.length>1?`<section><h2>Change</h2><div class="figs">${[[30,'in 30 days'],[90,'in 90 days'],[1e5,'since you started']].map(([n,l])=>{const f=ps.find(p=>p.d>=add(today(),-n))||ps[0],d=Math.round((ps.at(-1).y-f.y)*10)/10;return`<div><b>${d>0?'+':d<0?'−':''}${num(Math.abs(d),1)}</b><span>${MEAS[k][1]} ${l}</span></div>`}).join('')}</div></section>`:''}
-  ${ph&&!real?`<section><div class="hd"><h2>Progress photos</h2><label class="quiet" style="min-height:44px;cursor:pointer">${svg('camera')}Add<input type="file" id="pf" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>${pics.length>1?`<div class="ph two">${im(pics[0])}${im(pics.at(-1))}</div>`:''}${pics.length===1||pics.length>2?`<div class="ph">${pics.slice().reverse().map(im).join('')}</div>`:''}${pics.length?'':'<p class="dim">Same spot, same light, every few weeks. Your first and latest will sit side by side here.</p>'}</section>`:''}`}
+  ${ph&&!real?`<section><div class="hd"><h2>Progress photos</h2><label class="quiet fpk">${svg('camera')}Add<input type="file" id="pf" accept="image/*"></label></div>${pics.length>1?`<div class="ph two">${im(pics[0])}${im(pics.at(-1))}</div>`:''}${pics.length===1||pics.length>2?`<div class="ph">${pics.slice().reverse().map(im).join('')}</div>`:''}${pics.length?'':'<p class="dim">Same spot, same light, every few weeks. Your first and latest will sit side by side here.</p>'}</section>`:''}`}
 async function pics(){for(const i of document.querySelectorAll('img[data-ref]:not([src])')){try{const u=await ph.url(i.dataset.ref);if(u)i.src=u}catch{}}}
 
 /* line chart with a reading that follows your finger or the arrow keys */
@@ -1678,7 +1681,7 @@ const keep=()=>{const b=()=>document.querySelector('#main .ex.on .log')||documen
 const dlg=$('dlg');
 function draw(){const f=S.dlg.at(-1);if(!f){if(dlg.open){dlg.rise?.cancel();dlg.close();if(S.fin){S.fin=0;queueMicrotask(()=>{if(S.at==='train')S.at=null;render()})}}dlg.n=0;steps();return}const same=dlg.f===f&&dlg.open,n=S.dlg.length,kind=!dlg.open?'open':same?'same':n<dlg.n?'back':'deeper',old=same&&{seg:marks(dlg),len:lens(dlg),rows:rowsAt(dlg)},sc=dlg.scrollTop,ts=$('toast'),inn=dlg.contains(ts);if(inn)document.body.append(ts);dlg.innerHTML=f();if(inn)dlg.append(ts);dlg.f=f;if(!dlg.open)dlg.showModal();dlg.scrollTop=same?sc:0;dlg.n=n;if(f.form)f.was??=sig(f);gearSee(dlg);plots();pics();sheetIn(kind,old);steps();lvGo()}
 const push=(f,live)=>{f.live=live;S.dlg.push(f);draw()},back=()=>{S.dlg.pop();draw()},shut=()=>{S.dlg=[];draw()};
-dlg.addEventListener('cancel',e=>{e.preventDefault();tryBack()});/* some phones close it themselves on Back */dlg.addEventListener('close',()=>{if(S.dlg.length&&!dlg.open){if(S.dlg.at(-1).form)dlg.showModal();tryBack()}});dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)tryBack()}});
+dlg.addEventListener('cancel',e=>{/* a file picker closed without a choice says cancel too */if(e.target!==dlg)return;e.preventDefault();tryBack()});/* some phones close it themselves on Back */dlg.addEventListener('close',()=>{if(S.dlg.length&&!dlg.open){if(S.dlg.at(-1).form)dlg.showModal();tryBack()}});dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)tryBack()}});
 const dh=(t,b='')=>`<div class="dh">${S.dlg.length>1?`<button class="ib bk" data-a="back" aria-label="Back">${svg('chevron-left')}</button>`:''}<h2>${t}</h2>${b}${S.dlg.length>1?'':`<button class="ib" data-a="back" aria-label="Close">${svg('x')}</button>`}</div>`;
 function sHist(id){let k=null;const f=()=>{const x=exo(id),ks=KEYS[x.t].filter(q=>series(id,q[0]).length),b=pbs(id).best;if(!ks.some(q=>q[0]===k))k=ks[0]?.[0];const ps=k?series(id,k):[],h=hist(id).slice().reverse();
   return dh(esc(x.n))+`<div class="sh">${howTo(id)?`<div><h3>How to do it</h3><p>${howTo(id)}</p></div>`:''}${exRank(id)}${ps.length?`<div>${ks.length>1?`<div class="seg">${ks.map(q=>`<button data-a="hk" data-v="${q[0]}" aria-pressed="${q[0]===k}">${q[1]}</button>`).join('')}</div>`:''}${chart(k,ps)}</div><div><h3>Personal bests</h3><table class="tl" style="margin-top:4px">${Object.keys(b).map(q=>`<tr><td style="width:auto">${KIND[q]}<br><span style="font-size:14px">${fd(b[q].d,{day:'numeric',month:'short',year:'numeric'})}</span></td><td style="text-align:right"><b>${say(q,b[q].v)}</b></td></tr>`).join('')}</table></div>`:'<p class="dim">Log this exercise once and its chart appears here.</p>'}${h.length?`<div><h3>Every session</h3><table class="tl" style="margin-top:4px">${h.slice(0,40).map(q=>`<tr><td>${fd(q.d)}</td><td>${line(x,q.l)}</td></tr>`).join('')}</table></div>`:''}<button class="quiet" data-a="target" data-v="${esc(id)}">${svg('target')}${tgt(id)?`Target: ${tText(x,D.targets[id])}, ${tgt(id).t.toLowerCase()}`:'Set a target'}</button><button class="quiet" data-a="exset" data-v="${esc(id)}">Notes, rest time and weight steps</button></div>`};f.hk=v=>k=v;return f}
@@ -2079,9 +2082,16 @@ document.addEventListener('focusin',e=>{if(e.target.matches('.st input'))setTime
 document.addEventListener('keydown',e=>{const c=e.target.closest?.('.ch');if(c&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();c.show(c.at+(e.key==='ArrowLeft'?-1:1))}else if(e.key==='Enter'&&e.target.matches('.st input'))e.target.blur()});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='wn')mut(w=>w.note=t.value.slice(0,2000));
-  else if(t.id==='wd'){if(isD(t.value)&&t.value<=today()){mut(w=>{const g=w.e-w.s,o=new Date(w.s),n=par(t.value);n.setHours(o.getHours(),o.getMinutes());w.d=t.value;w.s=+n;w.e=w.s+g});render()}}
-  else if(t.id==='pf'&&t.files[0]){const f=t.files[0];toast('Saving your photo');try{const b=await shrink(f),ref=await ph.add(b);write('photos',uid(),{d:today(),ref,at:Date.now()});t.blur();render();toast('Photo saved')}catch{toast('That photo could not be saved')}}
-  else if(t.id==='bf'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(o.app!=='gym'){t.value='';toast(Array.isArray(o.habits)&&!o.app?'That backup is from Habits. Restore it there':'That file is not a gym backup');return}t.blur();t.value='';loadIn(o)}catch{t.value='';toast('That file is not a gym backup')}}});
+  else if(t.id==='wd'){if(isD(t.value)&&t.value<=today()){mut(w=>{const g=w.e-w.s,o=new Date(w.s),n=par(t.value);n.setHours(o.getHours(),o.getMinutes());w.d=t.value;w.s=+n;w.e=w.s+g});render()}}else if(t.type==='file'&&!t.onchange)picked(t)});
+/* A chosen file is heard on the input itself. If the page is drawn again while the phone's picker is open, that input is no longer on the page, and a listener there would never hear it */
+document.addEventListener('click',e=>{const t=e.target;if(t.type==='file'){S.pk=t;t.onchange=()=>picked(t)}},true);
+async function picked(t){const f=t.files[0];if(!f)return;
+  if(t.id==='pf'){toast('Saving your photo');try{const b=await shrink(f),ref=await ph.add(b);write('photos',uid(),{d:today(),ref,at:Date.now()});t.blur();render();toast('Photo saved')}catch{toast('That photo could not be saved')}return}
+  const no=(a,b)=>{t.value='';qBox(a,b,[['OK',()=>{}]])};let s,o;
+  try{s=await f.text()}catch{return no('That file could not be opened','If it’s in iCloud, open it in Files first so it downloads, then try again. Nothing here has changed.')}
+  try{o=JSON.parse(s)}catch{}
+  if(o?.app!=='gym')return no(Array.isArray(o?.habits)&&!o.app?'That backup is from Habits':'That file is not a gym backup',Array.isArray(o?.habits)&&!o.app?'Restore it in the Habits app. Nothing here has changed.':'Look for one named gym-backup, with the date. Nothing here has changed.');
+  t.blur();t.value='';loadIn(o)}
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const q=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*q;c.height=i.naturalHeight*q;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/jpeg',.84))}finally{URL.revokeObjectURL(u)}}
 
 /* ---------- example data, kept apart from the real log and never saved ---------- */

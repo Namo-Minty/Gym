@@ -77,11 +77,12 @@ const ended=w=>{const at=w.x.flatMap(e=>e.l2.map(s=>s.at));return at.length?{...
 function loadIn(o){
   const add=[],dif=[],live=liveW();
   for(const c of COLS)if(c!=='photos'&&o[c]&&typeof o[c]==='object')for(const id of Object.keys(o[c])){const q=o[c][id];if(!/^[\w-]{1,80}$/.test(id)||!q||typeof q!=='object')continue;
-    const v=clean(NORM[c](q)),old=Object.hasOwn(D[c],id)?D[c][id]:null;
+    const old=Object.hasOwn(D[c],id)?D[c][id]:null,/* settings newer than the backup are kept */v=clean(NORM[c](c==='meta'&&old?{...old,...q}:q));
     if(old){if(JSON.stringify(clean(NORM[c](old)))!==JSON.stringify(v))dif.push([c,id,v]);continue}
     const w=c==='workouts'&&!v.e&&live?ended(v):v;if(w)add.push([c,id,w])}
   const go=(l,all)=>{const was=l.map(([c,id])=>[c,id,D[c][id]]);for(const q of l)write(...q);const n=l.filter(q=>q[0]==='workouts').length;shut();render();
-    toast(!l.length?all?'Everything in that backup is already here':'Kept what’s here. Nothing was missing':dif.length&&all||!n?'Backup restored':pl(n,'workout')+' added from the backup',l.length?()=>{for(const q of was)write(...q);render();toast('Restore undone')}:null,12e3)};
+    if(!l.length){qBox(all?'Nothing to add':'Kept what’s here',all?'Everything in that backup is already in the app.':'Nothing in the backup was missing here.',[['OK',()=>{}]]);return}
+    toast(dif.length&&all||!n?'Backup restored':pl(n,'workout')+' added from the backup',()=>{for(const q of was)write(...q);render();toast('Restore undone')},12e3)};
   if(!dif.length||!Object.keys(D.workouts).length)return go([...add,...dif],1);
   const n=dif.filter(q=>q[0]==='workouts').length,m=dif.length-n;
   qBox('Which should be kept?',`${n?`${pl(n,'workout')} here ${n>1?'are':'is'}`:'Some plans, settings or measurements here are'} different from the backup${n&&m?', and so are some plans or settings':''}. If you have used the app since the backup, yours are newer.${add.length?' Anything missing here is added either way.':''}`,
