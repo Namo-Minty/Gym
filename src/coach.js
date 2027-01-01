@@ -74,6 +74,7 @@ function headsUp(){const o=[],ts=[],row=(i,t,y,b)=>ts.push(t)&&o.push(`<div clas
   if(n)row('flame',`Easy week, ${pl(n,'day')} left`,'Workouts you start have about half the sets, at a lighter weight. Your normal plan comes back by itself.','<button class="quiet" data-a="easy" data-v="">End it early</button>');
   else if(t&&!hush('rest',14))row('flame','Time for an easier week?',t+' Half the sets at a lighter weight for seven days can help you come back stronger.',`<button class="solid" data-a="easy" data-v="1">Start an easy week</button>${no('rest')}`);
   if(!n)for(const f of flats().filter(f=>!hush('fl-'+f.id,21)&&inRt(f.id).length).slice(0,2)){const x=exo(f.id),to=fresher(f.id),a=aim({...ent(f.id),...inRt(f.id)[0].x.find(e=>e.id===f.id)},x);row('chart-line',esc(x.n)+' has stalled',`No better in your last ${f.n} sessions, since ${fd(f.d)}. ${a?.back?`Next time, drop back to ${num(a.k)} kg and build up again`:'Try an extra set each time'}${to?', or swap it for a few weeks':''}.`,`${to?`<button class="solid" data-a="freshen" data-v="${esc(f.id)}" data-i="${esc(to)}">Swap to ${esc(exo(to).n)}</button>`:''}${no('fl-'+f.id)}`)}
+  const yd=yearDue();if(yd)row('trophy',`Your ${yd} in the gym is ready`,'What you lifted, your biggest jumps and your best month, on a card you can share.',`<button class="solid" data-a="year" data-v="${yd}">See my ${yd}</button>${no('yr-'+yd)}`);
   const k=Math.min(3,o.length);return k?fold('news',k===1?ts[0]:`${k} things to know`,k===1?'Tap to see more':ts.slice(0,k).join(', '),`<i class="qk">${svg(n&&k===1?'flame':'zap')}</i>`,o.slice(0,3).join('')):''}
 
 /* ---------- the weekly recap ---------- */
@@ -90,21 +91,22 @@ const sRecap=m0=>{let m=m0;const f=()=>{const r=weekSum(m),p=weekSum(add(m,-7)),
   ${r.n&&p.n?`<div><h3>${now?'Against all of last week':'Against the week before'}</h3><table class="tl pg">${[['Sessions',r.n,p.n],['Sets',r.sets,p.sets],['Kilograms lifted',r.kg,p.kg],['Cardio minutes',r.min,p.min],['Personal bests',r.pn,p.pn]].filter(q=>q[1]||q[2]).map(q=>`<tr><td>${q[0]}</td><td>${num(q[1],0)} <span class="dim">(${df(q[1],q[2])})</span></td></tr>`).join('')}</table></div>`:''}</div>`};
   f.wk=n=>{m=add(m,n);draw();drawCard(m)};f.m=()=>m;return f};
 /* the card is drawn on a canvas, so it can leave the app as a picture. It carries no name and no body weight */
-async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
+const drawCard=m=>{const r=weekSum(m),w=wins(r);return cardArt({t:'My week',sub:wkName(m),n:r.n,of:cfg().goal,mid:`${r.n} of ${cfg().goal}`,F:facts(r),h:w.h,l:w.l,f:'my-gym-week-'+m})};
+async function cardArt(o){const c=$('rc');S.card=null;if(!c)return;const[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
   try{await Promise.all(['600 90px ','500 40px '].map(q=>q+FF()).map(f=>document.fonts.load(f)))}catch{}
   const T=(t,x,y,z,col,wt=600,al='left',max)=>{g.font=`${wt} ${z}px ${FF()}`;while(max&&g.measureText(t).width>max&&z>26)g.font=`${wt} ${z-=2}px ${FF()}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width},
     wave=(y,h,col,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(-10,y);for(let x=-10;x<=1090;x+=6)g.lineTo(x,y+Math.sin(x/86+ph)*(LK==='halo'?0:h));g.lineTo(1090,1360);g.lineTo(-10,1360);g.fill()};
   g.fillStyle=pale;g.fillRect(0,0,1080,1350);wave(560,22,blend(milk,'#ffffff',.62),1);wave(590,18,milk,3.4);
-  T('My week',70,158,118,deep);T(wkName(m),74,226,48,deep,500);
+  T(o.t,70,158,118,deep);T(o.sub,74,226,48,deep,500);
   /* the shaker, filled by sessions against the weekly goal */
-  let at;if(LK)at=await look().card(g,r.n,cfg().goal);else{const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
-  g.save();g.shadowColor=deep+'55';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';g.fill(b);g.restore();g.save();g.clip(b);const l=Math.min(1,r.n/cfg().goal),y=H*(1-l*.9);for(const[d,q,col]of[[-5,1,blend(milk,'#ffffff',.62)],[0,3,milk]]){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y+d+Math.sin(x/15+q)*3.4);g.lineTo(W,H);g.fill()}g.restore();
+  const up=(o.l.length-3)*44,hi=up>0?26:0;g.save();g.translate(0,-hi);let at;if(LK)at=await look().card(g,o.n,o.of);else{const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
+  g.save();g.shadowColor=deep+'55';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';g.fill(b);g.restore();g.save();g.clip(b);const l=Math.min(1,o.n/o.of),y=H*(1-l*.9);for(const[d,q,col]of[[-5,1,blend(milk,'#ffffff',.62)],[0,3,milk]]){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y+d+Math.sin(x/15+q)*3.4);g.lineTo(W,H);g.fill()}g.restore();
   g.strokeStyle=deep;g.lineWidth=6;g.lineJoin='round';g.stroke(b);g.fillStyle=deep;g.beginPath();g.roundRect(lx,-49,W-2*lx,44,[12,12,4,4]);g.fill();g.translate(W/2-30,-70);g.fill(new Path2D(SHAKER[k][3].match(/ d="([^"]+)"/)[1]));g.restore();at=[X+W*s/2,Y+H*s*.62]}
-  T(`${r.n} of ${cfg().goal}`,...at,LK==='lava'?64:74,deep,600,'center');
-  const F=facts(r),gp=F.length>3?146:180,y0=F.length>3?392:F.length>2?430:500;F.forEach((q,j)=>{T(q[0],560,y0+j*gp,104,deep,600,'left',460);T(q[1],564,y0+44+j*gp,40,deep,500)});
+  g.restore();at=[at[0],at[1]-hi];T(o.mid,at[0],at[1]-(o.mid2?14:0),LK==='lava'?64:74,deep,600,'center');if(o.mid2)T(o.mid2,at[0],at[1]+34,38,deep,500,'center');
+  const F=o.F,gp=F.length>3?146:180,y0=F.length>3?392:F.length>2?430:500;F.forEach((q,j)=>{T(q[0],560,y0+j*gp,104,deep,600,'left',460);T(q[1],564,y0+44+j*gp,40,deep,500)});
   /* a dark panel for the best bits */
-  g.fillStyle=deep;g.beginPath();g.roundRect(48,968,984,334,52);g.fill();T(w.h,96,1040,46,milk);w.l.forEach((q,j)=>{const y=1108+j*70,n=(g.font=`600 42px ${FF()}`,g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
-  const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,m}}
+  g.fillStyle=deep;g.beginPath();g.roundRect(48,968-up,984,334+up,52);g.fill();T(o.h,96,1040-up,46,milk);o.l.forEach((q,j)=>{const y=1108-up+j*(up>0?62:70),n=(g.font=`600 42px ${FF()}`,g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
+  const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,f:o.f}}
 const lastWk=()=>{const m=mond(today());return weekN(m).length||!done().length?m:mond(done().at(-1).d)};
 const COACH={
   feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();keep()},
@@ -118,7 +120,7 @@ const COACH={
     g.v=o&&byReps(x,o)===byReps(x,g)&&!tgt(v).hit?o.v:bestOf(x,g,v);write('targets',v,g);shut();render();toast('Target set. '+tgt(v).t)},
   gdel(v){const o=D.targets[v];write('targets',v,null);shut();render();toast('Target removed',()=>write('targets',v,o))},
   recap(v){const m=v||lastWk();if(m===recapDue())A.hush('wk-'+m);push(sRecap(m));drawCard(m)},rwk(v){S.dlg.at(-1).wk(+v)},
-  async share(){if(!S.card){toast('The picture is still being made. Try again in a moment');return}try{await dl.save({filename:'my-gym-week-'+S.card.m+'.png',data:S.card.b})}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The picture was not saved')}}};
+  async share(){if(!S.card){toast('The picture is still being made. Try again in a moment');return}try{await dl.save({filename:S.card.f+'.png',data:S.card.b})}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The picture was not saved')}}};
 
 /* ---------- backups: one tap, from Settings or from the reminder on Train. Photos are left out ---------- */
 const lastBk=()=>{const d=pref.get('bk');return d&&isD(d)?d:''};

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="4e5bb5c4">
+<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="e27f0d9d">
 <style>@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Urbanist;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
@@ -185,6 +185,7 @@ input[type=text],input[type=date],input[type=search],textarea,select{width:100%;
 .al{display:flex;gap:12px;padding:12px 0}.al+.al{border-top:1px solid var(--line)}.al>div{flex:1}.al b{font-size:17px;line-height:1.25}.al p{color:var(--dim);font-size:15px;margin:2px 0 10px}.al .acts>*{padding:6px 14px;font-size:15px}
 .tgr{display:block;width:100%;padding:12px 0}.tgr+.tgr{border-top:1px solid var(--line)}.tgr>span{display:block;font-size:15px}.tgr .ln{align-items:center}.tgr b{font-size:17px}.tgr .pb2{margin:8px 0;height:10px}.tgr em{font-style:normal;font-weight:600;font-size:14px;border-radius:12px;padding:2px 10px;display:inline-flex;align-items:center;gap:4px;flex:none;background:var(--soft)}.tgr em svg{width:15px;height:15px}.tgr .on,.tgr .hit{background:#4fd08b;color:#07301c}.tgr .off{background:#ffc04d;color:#3a2500}
 .tgs{background:var(--soft);border-radius:24px;padding:12px 18px}.tgs b{font-size:17px}
+.ymo{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;margin-top:8px}.ymo div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}.ymo b{font-weight:600}.ymo i{width:100%;max-width:22px;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--ink) 34%,transparent)}.ymo i.on{background:var(--ink)}.ymo span{color:var(--dim)}
 .wkn{display:flex;align-items:center;margin:-8px -10px -6px}.wkn h3{flex:1;text-align:center}#rc{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:28px;box-shadow:0 8px 22px -6px #0006}
 @media(max-width:350px){.ef button{padding:0 9px}.ef span{padding:5px 7px;font-size:13px}}
 #ask{background:var(--card);border-radius:24px 24px 0 0}#ask .ef{max-width:680px;margin:auto;padding:9px 12px 9px 20px;gap:7px}#ask .ef span{background:none;padding:0;font-size:15px}#ask .ef button{background:var(--ink);color:light-dark(#fff,var(--deep));border:0;padding:0 14px}#ask:not([hidden])+#rest:not([hidden]){border-radius:0}@media(max-width:350px){#ask .ef{padding-inline:12px 8px}#ask .ef button{padding:0 10px}#ask .ef span{font-size:14px}}
@@ -1278,6 +1279,7 @@ function headsUp(){const o=[],ts=[],row=(i,t,y,b)=>ts.push(t)&&o.push(`<div clas
   if(n)row('flame',`Easy week, ${pl(n,'day')} left`,'Workouts you start have about half the sets, at a lighter weight. Your normal plan comes back by itself.','<button class="quiet" data-a="easy" data-v="">End it early</button>');
   else if(t&&!hush('rest',14))row('flame','Time for an easier week?',t+' Half the sets at a lighter weight for seven days can help you come back stronger.',`<button class="solid" data-a="easy" data-v="1">Start an easy week</button>${no('rest')}`);
   if(!n)for(const f of flats().filter(f=>!hush('fl-'+f.id,21)&&inRt(f.id).length).slice(0,2)){const x=exo(f.id),to=fresher(f.id),a=aim({...ent(f.id),...inRt(f.id)[0].x.find(e=>e.id===f.id)},x);row('chart-line',esc(x.n)+' has stalled',`No better in your last ${f.n} sessions, since ${fd(f.d)}. ${a?.back?`Next time, drop back to ${num(a.k)} kg and build up again`:'Try an extra set each time'}${to?', or swap it for a few weeks':''}.`,`${to?`<button class="solid" data-a="freshen" data-v="${esc(f.id)}" data-i="${esc(to)}">Swap to ${esc(exo(to).n)}</button>`:''}${no('fl-'+f.id)}`)}
+  const yd=yearDue();if(yd)row('trophy',`Your ${yd} in the gym is ready`,'What you lifted, your biggest jumps and your best month, on a card you can share.',`<button class="solid" data-a="year" data-v="${yd}">See my ${yd}</button>${no('yr-'+yd)}`);
   const k=Math.min(3,o.length);return k?fold('news',k===1?ts[0]:`${k} things to know`,k===1?'Tap to see more':ts.slice(0,k).join(', '),`<i class="qk">${svg(n&&k===1?'flame':'zap')}</i>`,o.slice(0,3).join('')):''}
 
 /* ---------- the weekly recap ---------- */
@@ -1294,21 +1296,22 @@ const sRecap=m0=>{let m=m0;const f=()=>{const r=weekSum(m),p=weekSum(add(m,-7)),
   ${r.n&&p.n?`<div><h3>${now?'Against all of last week':'Against the week before'}</h3><table class="tl pg">${[['Sessions',r.n,p.n],['Sets',r.sets,p.sets],['Kilograms lifted',r.kg,p.kg],['Cardio minutes',r.min,p.min],['Personal bests',r.pn,p.pn]].filter(q=>q[1]||q[2]).map(q=>`<tr><td>${q[0]}</td><td>${num(q[1],0)} <span class="dim">(${df(q[1],q[2])})</span></td></tr>`).join('')}</table></div>`:''}</div>`};
   f.wk=n=>{m=add(m,n);draw();drawCard(m)};f.m=()=>m;return f};
 /* the card is drawn on a canvas, so it can leave the app as a picture. It carries no name and no body weight */
-async function drawCard(m){const c=$('rc');S.card=null;if(!c)return;const r=weekSum(m),w=wins(r),[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
+const drawCard=m=>{const r=weekSum(m),w=wins(r);return cardArt({t:'My week',sub:wkName(m),n:r.n,of:cfg().goal,mid:`${r.n} of ${cfg().goal}`,F:facts(r),h:w.h,l:w.l,f:'my-gym-week-'+m})};
+async function cardArt(o){const c=$('rc');S.card=null;if(!c)return;const[,milk,rich,deep]=THEMES[flavour],pale=blend(milk,'#ffffff',.24),g=c.getContext('2d');
   try{await Promise.all(['600 90px ','500 40px '].map(q=>q+FF()).map(f=>document.fonts.load(f)))}catch{}
   const T=(t,x,y,z,col,wt=600,al='left',max)=>{g.font=`${wt} ${z}px ${FF()}`;while(max&&g.measureText(t).width>max&&z>26)g.font=`${wt} ${z-=2}px ${FF()}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y);return g.measureText(t).width},
     wave=(y,h,col,ph)=>{g.fillStyle=col;g.beginPath();g.moveTo(-10,y);for(let x=-10;x<=1090;x+=6)g.lineTo(x,y+Math.sin(x/86+ph)*(LK==='halo'?0:h));g.lineTo(1090,1360);g.lineTo(-10,1360);g.fill()};
   g.fillStyle=pale;g.fillRect(0,0,1080,1350);wave(560,22,blend(milk,'#ffffff',.62),1);wave(590,18,milk,3.4);
-  T('My week',70,158,118,deep);T(wkName(m),74,226,48,deep,500);
+  T(o.t,70,158,118,deep);T(o.sub,74,226,48,deep,500);
   /* the shaker, filled by sessions against the weekly goal */
-  let at;if(LK)at=await look().card(g,r.n,cfg().goal);else{const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
-  g.save();g.shadowColor=deep+'55';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';g.fill(b);g.restore();g.save();g.clip(b);const l=Math.min(1,r.n/cfg().goal),y=H*(1-l*.9);for(const[d,q,col]of[[-5,1,blend(milk,'#ffffff',.62)],[0,3,milk]]){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y+d+Math.sin(x/15+q)*3.4);g.lineTo(W,H);g.fill()}g.restore();
+  const up=(o.l.length-3)*44,hi=up>0?26:0;g.save();g.translate(0,-hi);let at;if(LK)at=await look().card(g,o.n,o.of);else{const k=shape(),[,i,f]=SHAKER[k],s=2.3,X=78,Y=462,W=170,H=200;g.save();g.translate(X,Y);g.scale(s,s);const b=new Path2D(f(W,H,i[1],true)),lx=W*i[1];
+  g.save();g.shadowColor=deep+'55';g.shadowBlur=36;g.shadowOffsetY=16;g.fillStyle='#fff';g.fill(b);g.restore();g.save();g.clip(b);const l=Math.min(1,o.n/o.of),y=H*(1-l*.9);for(const[d,q,col]of[[-5,1,blend(milk,'#ffffff',.62)],[0,3,milk]]){g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=2)g.lineTo(x,y+d+Math.sin(x/15+q)*3.4);g.lineTo(W,H);g.fill()}g.restore();
   g.strokeStyle=deep;g.lineWidth=6;g.lineJoin='round';g.stroke(b);g.fillStyle=deep;g.beginPath();g.roundRect(lx,-49,W-2*lx,44,[12,12,4,4]);g.fill();g.translate(W/2-30,-70);g.fill(new Path2D(SHAKER[k][3].match(/ d="([^"]+)"/)[1]));g.restore();at=[X+W*s/2,Y+H*s*.62]}
-  T(`${r.n} of ${cfg().goal}`,...at,LK==='lava'?64:74,deep,600,'center');
-  const F=facts(r),gp=F.length>3?146:180,y0=F.length>3?392:F.length>2?430:500;F.forEach((q,j)=>{T(q[0],560,y0+j*gp,104,deep,600,'left',460);T(q[1],564,y0+44+j*gp,40,deep,500)});
+  g.restore();at=[at[0],at[1]-hi];T(o.mid,at[0],at[1]-(o.mid2?14:0),LK==='lava'?64:74,deep,600,'center');if(o.mid2)T(o.mid2,at[0],at[1]+34,38,deep,500,'center');
+  const F=o.F,gp=F.length>3?146:180,y0=F.length>3?392:F.length>2?430:500;F.forEach((q,j)=>{T(q[0],560,y0+j*gp,104,deep,600,'left',460);T(q[1],564,y0+44+j*gp,40,deep,500)});
   /* a dark panel for the best bits */
-  g.fillStyle=deep;g.beginPath();g.roundRect(48,968,984,334,52);g.fill();T(w.h,96,1040,46,milk);w.l.forEach((q,j)=>{const y=1108+j*70,n=(g.font=`600 42px ${FF()}`,g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
-  const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,m}}
+  g.fillStyle=deep;g.beginPath();g.roundRect(48,968-up,984,334+up,52);g.fill();T(o.h,96,1040-up,46,milk);o.l.forEach((q,j)=>{const y=1108-up+j*(up>0?62:70),n=(g.font=`600 42px ${FF()}`,g.measureText(q[1]).width);T(q[1],984,y,42,'#fff',600,'right',480);T(q[0],96,y,42,'#fff',500,'left',888-Math.min(480,n)-28)});
+  const bl=await new Promise(q=>c.toBlob(q,'image/png'));if($('rc')===c)S.card={b:bl,f:o.f}}
 const lastWk=()=>{const m=mond(today());return weekN(m).length||!done().length?m:mond(done().at(-1).d)};
 const COACH={
   feel(v){v=+v;if(S.ed){const s=draft(S.cur);s.ef=s.ef===v?0:v;render();return}const q=S.ask;S.ask=null;if(!q||q.w!==S.w||!D.workouts[S.w].x[q.xi]?.l2[q.si])return;mut(w=>w.x[q.xi].l2[q.si].ef=v);render();keep()},
@@ -1322,7 +1325,7 @@ const COACH={
     g.v=o&&byReps(x,o)===byReps(x,g)&&!tgt(v).hit?o.v:bestOf(x,g,v);write('targets',v,g);shut();render();toast('Target set. '+tgt(v).t)},
   gdel(v){const o=D.targets[v];write('targets',v,null);shut();render();toast('Target removed',()=>write('targets',v,o))},
   recap(v){const m=v||lastWk();if(m===recapDue())A.hush('wk-'+m);push(sRecap(m));drawCard(m)},rwk(v){S.dlg.at(-1).wk(+v)},
-  async share(){if(!S.card){toast('The picture is still being made. Try again in a moment');return}try{await dl.save({filename:'my-gym-week-'+S.card.m+'.png',data:S.card.b})}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The picture was not saved')}}};
+  async share(){if(!S.card){toast('The picture is still being made. Try again in a moment');return}try{await dl.save({filename:S.card.f+'.png',data:S.card.b})}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The picture was not saved')}}};
 
 /* ---------- backups: one tap, from Settings or from the reminder on Train. Photos are left out ---------- */
 const lastBk=()=>{const d=pref.get('bk');return d&&isD(d)?d:''};
@@ -1505,6 +1508,44 @@ const ABSA={
   absgo(v){const a=ABS[v],x=absFit(a[2]),id=S.w||liveW(),w=id&&D.workouts[id];if(!w||w.e){easeIn({n:a[0],c:a[1],x},begin);return}
     S.w=id;const old=clone(w);easeIn({x},o=>{mut(w=>w.x.push(...o.x.map(e=>({...e,l2:[]}))));if(!old.x.length||old.x.every(e=>work(e).length>=e.s)){S.cur=old.x.length;S.ed=null;S.dr={}}shut();render();toast(a[0]+' added',()=>{write('workouts',id,old);S.cur=Math.min(S.cur,Math.max(0,old.x.length-1));S.dr={}})})}};
 
+/* ---------- a year in the gym, on a card to share ----------
+   Like the weekly card, it carries no name and no body weight. */
+const yrDone=y=>done().filter(w=>w.d.startsWith(y+'-'));
+/* how far each lift moved: from the best before the year, or else the first session in it, to the best in it. Sorted so that
+   22 kg on a bench press beats 4 kg on a lateral raise, without the biggest lifts always winning */
+const yearJumps=y=>[...new Set(yrDone(y).flatMap(w=>w.x.filter(e=>work(e).length).map(e=>e.id)))].flatMap(id=>{const x=exo(id),k=asst(x)?'a':({w:'e',b:'r',t:'t'})[x.t];if(!k)return[];
+  const p=series(id,k),yr=p.filter(q=>q.d.startsWith(y+'-')),b4=p.filter(q=>q.d<y+'-01-01'),best=k==='a'?Math.min:Math.max;if(!yr.length||yr.length+b4.length<2)return[];
+  const a=b4.length?best(...b4.map(q=>q.y)):yr[0].y,b=best(...yr.map(q=>q.y)),g=k==='a'?a-b:b-a;if(!(g>0)||!(a>0))return[];
+  return[{id,n:x.n,a,b,s:k==='t'?g/a*3:g/Math.sqrt(a),by:k==='e'?`+${num(g)} kg est. max`:k==='r'?'+'+pl(g,'rep'):k==='t'?`+${g<60?pl(g,'second'):clock(g)}`:`${num(g)} kg less help`,
+    ft:k==='t'?`${clock(a)} to ${clock(b)}`:k==='r'?`${num(a)} to ${pl(b,'rep')}`:`${num(a)} to ${num(b)} kg${k==='a'?' help':''}`}]}).sort((p,q)=>q.s-p.s);
+/* ranks at the start and the end of the year. With nothing before it, the start is the first rank reached in it */
+const yearRanks=y=>{if(!rankOn())return null;const ex={},mu={},from={},avg=()=>{const l=Object.values(mu);return l.length>=NEED?l.reduce((a,b)=>a+b,0)/l.length:null};let all=null,inY=false;
+  for(const w of done()){if(w.d.slice(0,4)>y)break;if(!inY&&w.d.startsWith(y+'-')){inY=true;Object.assign(from,mu);all=avg()}
+    for(const e of w.x){const x=exo(e.id),q=x.m in MUS&&!stamina(e.id)&&stdOf(e.id);if(!q)continue;const b=Math.max(ex[e.id]||0,...work(e).map(s=>toScore(loadOf(e.id,s),q)));if(!b)continue;ex[e.id]=b;mu[x.m]=Math.max(mu[x.m]||0,b)}
+    if(inY){for(const m in mu)from[m]??=mu[m];all??=avg()}}
+  const a=avg();return{a:all==null?null:rank(all),b:a==null?null:rank(a),l:Object.keys(mu).map(m=>({m,a:rank(from[m]??mu[m]),b:rank(mu[m])})).filter(r=>r.b.i>r.a.i).sort((p,q)=>q.b.i-q.a.i-p.b.i+p.a.i)}};
+const yearSum=y=>memo('yr'+y,()=>{const l=yrDone(y),mo=Array.from({length:12},(_,i)=>{const q=l.filter(w=>+w.d.slice(5,7)===i+1);return{i,n:q.length,kg:q.reduce((a,w)=>a+vol(w),0)}}),best=[...mo].sort((a,b)=>b.n-a.n||b.kg-a.kg)[0];
+  return{y,n:l.length,sets:l.reduce((a,w)=>a+count(w),0),kg:Math.round(l.reduce((a,w)=>a+vol(w),0)),min:Math.round(l.reduce((a,w)=>a+carMin(w),0)),pn:l.reduce((a,w)=>a+wPbs(w.id,w).length,0),mo,best,j:yearJumps(y),r:yearRanks(y)}});
+const monthN=(i,o='long')=>fd(`2026-${p2(i+1)}-01`,{month:o});
+/* 1,500 kg for a car, 12,500 kg for a double-decker bus, both rough */
+const heft=kg=>{const[n,o]=kg>=25e3?[kg/12500,'double-decker buses']:[kg/1500,'cars'];return n>=2?`About as heavy as ${num(n,0)} ${o}`:''};
+const yearWins=r=>{const o=[];if(r.n>1)o.push(['Best month',`${monthN(r.best.i)}, ${pl(r.best.n,'session')}`]);const k=r.r;
+  for(const j of r.j.slice(0,k?.b?2:3))o.push([j.n,j.by]);if(k?.b)o.push(['Overall rank',k.a&&k.b.i>k.a.i?`${k.a.n} to ${k.b.n}`:k.b.n]);if(o.length<4&&r.pn)o.push(['Personal bests',num(r.pn)]);if(!o.length)o.push(['First session',fd(yrDone(r.y)[0].d,{day:'numeric',month:'long'})]);return o.slice(0,4)};
+const yearCard=y=>{const r=yearSum(y);if(r.n)return cardArt({t:'My '+y,sub:y===today().slice(0,4)?'My year in the gym so far':'My year in the gym',n:1,of:1,mid:num(r.n),mid2:r.n===1?'session':'sessions',
+  F:[...(r.kg?[[num(r.kg,0),'kg lifted']]:[]),[num(r.sets),r.sets===1?'set':'sets'],...(r.min?[[num(r.min),'min of cardio']]:[]),...(r.pn?[[num(r.pn),r.pn===1?'personal best':'personal bests']]:[])],h:'Highlights',l:yearWins(r),f:'my-gym-year-'+y})};
+/* offered from 27 December to the middle of January, once there are a few sessions to show */
+const yearDue=()=>{const t=today(),md=t.slice(5),y=md>='12-27'?t.slice(0,4):md<='01-14'?String(t.slice(0,4)-1):'';return y&&yrDone(y).length>2&&!hush('yr-'+y,60)?y:null};
+const sYear=y0=>{let y=y0;const f=()=>{const r=yearSum(y),now=y===today().slice(0,4),first=done()[0]?.d.slice(0,4)||y,top=Math.max(1,...r.mo.map(m=>m.n)),h=heft(r.kg);
+  return dh('Year in the gym')+`<div class="sh"><div class="wkn"><button class="ib" data-a="ynav" data-v="-1" aria-label="Previous year" ${y<=first?'disabled':''}>${svg('chevron-left')}</button><h3>${now?y+' so far':y}</h3><button class="ib" data-a="ynav" data-v="1" aria-label="Next year" ${now?'disabled':''}>${svg('chevron-right')}</button></div>
+  ${r.n?`<canvas id="rc" width="1080" height="1350" role="img" aria-label="${esc(`My ${y} in the gym. ${pl(r.n,'session')}, ${num(r.kg,0)} kg lifted, ${pl(r.sets,'set')}. ${yearWins(r).map(q=>q.join(' ')).join(', ')}`)}"></canvas>${dl?`<button class="solid" data-a="share">${svg('share')}Share my year</button>`:''}
+  <div><h3>Sessions each month</h3><div class="ymo">${r.mo.map(m=>`<div aria-label="${monthN(m.i)}, ${pl(m.n,'session')}"><b>${m.n||''}</b><i class="${m.i===r.best.i?'on':''}" style="height:${m.n?Math.max(6,m.n/top*84):2}px"></i><span aria-hidden="true">${monthN(m.i,'short')[0]}</span></div>`).join('')}</div>${h?`<p class="dim" style="margin-top:10px">You lifted ${num(r.kg,0)} kg. ${h}.</p>`:''}</div>
+  ${r.j.length?`<div><h3>Biggest jumps</h3><table class="tl pg">${r.j.slice(0,6).map(j=>`<tr><td>${esc(j.n)}<br><span class="dim">${j.ft}</span></td><td>${j.by}</td></tr>`).join('')}</table></div>`:''}
+  ${r.r?.l.length?`<div><h3>Ranks gained</h3><table class="tl pg">${r.r.l.slice(0,8).map(q=>`<tr><td>${MUS[q.m]}</td><td>${q.a.n} to ${q.b.n}</td></tr>`).join('')}</table></div>`:''}`:`<p class="empty">No workouts in ${y}${now?' yet':''}.</p>`}</div>`};
+  f.go=n=>{y=String(+y+n);draw();yearCard(y)};return f};
+const YEARA={
+  year(v){const t=today(),y=v||(t.slice(5,7)==='01'&&yrDone(String(t.slice(0,4)-1)).length?String(t.slice(0,4)-1):t.slice(0,4));if(v&&v===yearDue())A.hush('yr-'+v);push(sYear(y));yearCard(y)},
+  ynav(v){S.dlg.at(-1).go(+v)}};
+
 /* ---------- drawing ---------- */
 const TABS=[['train','Train','dumbbell'],['ranks','Ranks','medal'],['history','History','history'],['progress','Progress','chart-line'],['body','Body','user']];
 const exList=x=>x.map(e=>esc(exo(e.id).n)).join(', '),lastOf=r=>done().filter(w=>w.r===r).at(-1);
@@ -1564,7 +1605,7 @@ const sum=w=>{const c=w.x.filter(e=>exo(e.id).t==='c').flatMap(work),n=count(w)-
 function vHistory(){
   const m=S.mon,f=m+'-01',pad=(par(f).getDay()+6)%7,n=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),ws=done().filter(w=>w.d.startsWith(m)).reverse();
   return`<div class="band"><div class="top"><h1>History</h1>${gearB}</div></div>
-  ${done().length?`<section style="padding:4px 16px 12px"><button class="quiet wide" data-a="recap" data-v="">${svg('trophy')}Weekly recap</button></section>`:''}<section style="padding-top:4px"><div class="hd"><h2>${fd(f,{month:'long',year:'numeric'})}</h2><div class="ars"><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">${svg('chevron-left')}</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month" ${m>=today().slice(0,7)?'disabled':''}>${svg('chevron-right')}</button></div></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:n},(_,i)=>{const k=m+'-'+p2(i+1),w=ws.find(q=>q.d===k),t=k===today()?'now':'';return w?`<button data-a="detail" data-v="${esc(w.id)}" aria-label="${fd(k)}, ${esc(w.n)}"><b class="${t}" style="${cv(w.c)}">${i+1}</b></button>`:`<div><span class="${t}" style="${t?'padding:0;color:var(--ink)':'padding:0'}">${i+1}</span></div>`}).join('')}</div></section>
+  ${done().length?`<section style="padding:4px 16px 12px"><button class="quiet wide" data-a="recap" data-v="">${svg('trophy')}Weekly recap</button><button class="quiet wide" style="margin-top:8px" data-a="year" data-v="">${svg('medal')}Year in the gym</button></section>`:''}<section style="padding-top:4px"><div class="hd"><h2>${fd(f,{month:'long',year:'numeric'})}</h2><div class="ars"><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">${svg('chevron-left')}</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month" ${m>=today().slice(0,7)?'disabled':''}>${svg('chevron-right')}</button></div></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:n},(_,i)=>{const k=m+'-'+p2(i+1),w=ws.find(q=>q.d===k),t=k===today()?'now':'';return w?`<button data-a="detail" data-v="${esc(w.id)}" aria-label="${fd(k)}, ${esc(w.n)}"><b class="${t}" style="${cv(w.c)}">${i+1}</b></button>`:`<div><span class="${t}" style="${t?'padding:0;color:var(--ink)':'padding:0'}">${i+1}</span></div>`}).join('')}</div></section>
   <section><h2>${pl(ws.length,'session')}</h2>${ws.map(wRow).join('')||'<p class="empty">No workouts logged this month.</p>'}<button class="quiet wide" data-a="past" style="margin-top:12px">Log a past workout</button></section>`}
 
 const KEYS={w:[['e','Estimated max'],['k','Heaviest'],['v','Volume']],b:[['r','Best reps'],['k','Added weight']],a:[['a','Help used'],['r','Best reps']],t:[['t','Longest']],c:[['d','Distance'],['t','Time'],['p','Pace'],['g','Incline']]};
@@ -1926,7 +1967,7 @@ function addPlan(name,list,days){let sw=0;const ids=[],was=cfg().wp.some(Boolean
 function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=lv;S.cur=curOf(D.workouts[lv]);shut();render();toast('Finish this workout first');return}
   const s=when?+par(when):n;write('workouts',id,{n:o.n,c:o.c,r:o.r||'',d:when||today(),s,e:when?s:0,x:o.x.map(e=>({...(easyLeft()&&!when?lighten(e):e),l2:[]})),note:''});S.ask=null;S.w=id;S.cur=0;S.ed=null;S.dr={};shut();render();if(!o.x.length)A.addex();else keep();wake()}
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
-const A={...COACH,...PLANNED,...SOREA,...ABSA,
+const A={...COACH,...PLANNED,...SOREA,...ABSA,...YEARA,
   tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
   dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1,lone(exo(D.workouts[S.w].x[S.cur].id))))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2],PLANS[v][3])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},

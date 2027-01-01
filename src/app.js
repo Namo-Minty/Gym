@@ -216,6 +216,7 @@ const sets=(a,b)=>memo('s'+a+b,()=>{const m=Object.fromEntries(Object.keys(MUS).
 /*PLAN*/
 /*SORE*/
 /*ABS*/
+/*YEAR*/
 /* ---------- drawing ---------- */
 const TABS=[['train','Train','dumbbell'],['ranks','Ranks','medal'],['history','History','history'],['progress','Progress','chart-line'],['body','Body','user']];
 const exList=x=>x.map(e=>esc(exo(e.id).n)).join(', '),lastOf=r=>done().filter(w=>w.r===r).at(-1);
@@ -275,7 +276,7 @@ const sum=w=>{const c=w.x.filter(e=>exo(e.id).t==='c').flatMap(work),n=count(w)-
 function vHistory(){
   const m=S.mon,f=m+'-01',pad=(par(f).getDay()+6)%7,n=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),ws=done().filter(w=>w.d.startsWith(m)).reverse();
   return`<div class="band"><div class="top"><h1>History</h1>${gearB}</div></div>
-  ${done().length?`<section style="padding:4px 16px 12px"><button class="quiet wide" data-a="recap" data-v="">${svg('trophy')}Weekly recap</button></section>`:''}<section style="padding-top:4px"><div class="hd"><h2>${fd(f,{month:'long',year:'numeric'})}</h2><div class="ars"><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">${svg('chevron-left')}</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month" ${m>=today().slice(0,7)?'disabled':''}>${svg('chevron-right')}</button></div></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:n},(_,i)=>{const k=m+'-'+p2(i+1),w=ws.find(q=>q.d===k),t=k===today()?'now':'';return w?`<button data-a="detail" data-v="${esc(w.id)}" aria-label="${fd(k)}, ${esc(w.n)}"><b class="${t}" style="${cv(w.c)}">${i+1}</b></button>`:`<div><span class="${t}" style="${t?'padding:0;color:var(--ink)':'padding:0'}">${i+1}</span></div>`}).join('')}</div></section>
+  ${done().length?`<section style="padding:4px 16px 12px"><button class="quiet wide" data-a="recap" data-v="">${svg('trophy')}Weekly recap</button><button class="quiet wide" style="margin-top:8px" data-a="year" data-v="">${svg('medal')}Year in the gym</button></section>`:''}<section style="padding-top:4px"><div class="hd"><h2>${fd(f,{month:'long',year:'numeric'})}</h2><div class="ars"><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">${svg('chevron-left')}</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month" ${m>=today().slice(0,7)?'disabled':''}>${svg('chevron-right')}</button></div></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}${'<div></div>'.repeat(pad)}${Array.from({length:n},(_,i)=>{const k=m+'-'+p2(i+1),w=ws.find(q=>q.d===k),t=k===today()?'now':'';return w?`<button data-a="detail" data-v="${esc(w.id)}" aria-label="${fd(k)}, ${esc(w.n)}"><b class="${t}" style="${cv(w.c)}">${i+1}</b></button>`:`<div><span class="${t}" style="${t?'padding:0;color:var(--ink)':'padding:0'}">${i+1}</span></div>`}).join('')}</div></section>
   <section><h2>${pl(ws.length,'session')}</h2>${ws.map(wRow).join('')||'<p class="empty">No workouts logged this month.</p>'}<button class="quiet wide" data-a="past" style="margin-top:12px">Log a past workout</button></section>`}
 
 const KEYS={w:[['e','Estimated max'],['k','Heaviest'],['v','Volume']],b:[['r','Best reps'],['k','Added weight']],a:[['a','Help used'],['r','Best reps']],t:[['t','Longest']],c:[['d','Distance'],['t','Time'],['p','Pace'],['g','Incline']]};
@@ -435,7 +436,7 @@ function addPlan(name,list,days){let sw=0;const ids=[],was=cfg().wp.some(Boolean
 function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=lv;S.cur=curOf(D.workouts[lv]);shut();render();toast('Finish this workout first');return}
   const s=when?+par(when):n;write('workouts',id,{n:o.n,c:o.c,r:o.r||'',d:when||today(),s,e:when?s:0,x:o.x.map(e=>({...(easyLeft()&&!when?lighten(e):e),l2:[]})),note:''});S.ask=null;S.w=id;S.cur=0;S.ed=null;S.dr={};shut();render();if(!o.x.length)A.addex();else keep();wake()}
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
-const A={...COACH,...PLANNED,...SOREA,...ABSA,
+const A={...COACH,...PLANNED,...SOREA,...ABSA,...YEARA,
   tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
   dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1,lone(exo(D.workouts[S.w].x[S.cur].id))))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2],PLANS[v][3])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},

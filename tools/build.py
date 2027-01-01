@@ -16,7 +16,7 @@ BODY='''</head><body>
 <nav id="nav" aria-label="Views"><div></div></nav>
 <dialog id="dlg" aria-label="Details"></dialog><dialog id="qst" role="alertdialog" aria-labelledby="qh"></dialog><div id="toast" role="status" hidden></div>
 '''
-app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*COACH*/',r('coach.js')).replace('/*SAFE*/',r('safe.js')).replace('/*SORE*/',r('sore.js')).replace('/*ABS*/',r('abs.js')).replace('/*PLAN*/',r('plan.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js')).replace('/*SHAKER*/',r('shaker.js')).replace('/*LOOKS*/',r('looks.js'))
+app=r('app.js').replace('/*RANKS*/',r('ranks.js')).replace('/*COACH*/',r('coach.js')).replace('/*SAFE*/',r('safe.js')).replace('/*SORE*/',r('sore.js')).replace('/*YEAR*/',r('year.js')).replace('/*ABS*/',r('abs.js')).replace('/*PLAN*/',r('plan.js')).replace('/*PROGS*/',r('programmes.js')).replace('/*MOTION*/',r('motion.js')).replace('/*SHAKER*/',r('shaker.js')).replace('/*LOOKS*/',r('looks.js'))
 js='<script>\nconst IC='+json.dumps(icons)+';\nconst ANA='+r('anatomy.json')+';\nconst EXS=`'+r('exercises.txt')+'`;\nconst GUIDES=`'+r('guide.txt')+'`;\n</script>\n<script>\n'+app+'</script>\n</body></html>\n'
 css='<style>\n'+r('style.css')+'</style>\n'+''.join(f'<style data-l="{k}" media="not all">\n{r(f)}</style>\n' for k,f in(('all','looks.css'),('lava','lava.css'),('halo','halo.css')))
 (a/'index.html').write_text(HEAD+'<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Unbounded:wght@400..800&family=Figtree:wght@400..800&family=Urbanist:wght@400..800&display=swap">\n'+css+BODY+js)
