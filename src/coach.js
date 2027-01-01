@@ -66,7 +66,7 @@ const fold=(k,t,y,pic,body)=>`<details class="qbox fold" data-f="${k}" ${pref.ge
 document.addEventListener('click',e=>{const s=e.target.closest('.fold>summary');if(!s)return;const d=s.parentNode;if(d.shut){e.preventDefault();return}pref.set('open-'+d.dataset.f,d.open?'':'1');if(calm.matches)return;e.preventDefault();unfold(d,!d.open)});
 /* ---------- things worth knowing, on Train ---------- */
 S.hid={};const hush=(k,n)=>{if(S.hid[(real?'d':'')+k])return true;if(real)return false;const d=pref.get('hide-'+k);return!!d&&isD(d)&&gap(d,today())<n};
-const inRt=id=>Object.values(D.routines).filter(r=>r.x.some(e=>e.id===id)),fresher=id=>{const l=inRt(id);if(!l.length)return null;const not=l.flatMap(r=>r.x.map(e=>e.id));return twin(id)&&!not.includes(twin(id))?twin(id):backup(id,not)};
+const inRt=id=>Object.values(D.routines).filter(r=>r.x.some(e=>e.id===id)),fresher=id=>{const l=inRt(id);if(!l.length)return null;const not=l.flatMap(r=>r.x.map(e=>e.id));return others(id).find(k=>!not.includes(k))||backup(id,not)};
 const recapDue=()=>{const d=(par(today()).getDay()+6)%7,m=d===6?mond(today()):d<3?add(mond(today()),-7):null;return m&&weekN(m).length&&!hush('wk-'+m,30)?m:null};
 function headsUp(){const o=[],ts=[],row=(i,t,y,b)=>ts.push(t)&&o.push(`<div class="al"><i class="qk">${svg(i)}</i><div><b>${t}</b><p>${y}</p><div class="acts">${b}</div></div></div>`),no=k=>`<button class="quiet" data-a="hush" data-v="${esc(k)}">Not now</button>`,m=recapDue(),n=easyLeft(),t=n?null:tired();
   if(m){const w=weekN(m),p=w.reduce((a,q)=>a+wPbs(q.id,q).length,0);row('trophy','Your week is ready',`${pl(w.length,'session')}${p?' and '+pl(p,'personal best'):''}, on a card you can share.`,`<button class="solid" data-a="recap" data-v="${m}">See recap</button>${no('wk-'+m)}`)}
@@ -111,7 +111,7 @@ const COACH={
   hush(v){S.hid[(real?'d':'')+v]=1;if(!real)pref.set('hide-'+v,today());render()},
   easy(v){const c=cfg();write('meta','settings',{...c,ew:v?today():''});render();toast(v?'Easy week started':'Easy week ended',()=>write('meta','settings',{...cfg(),ew:c.ew}))},
   freshen(v,to){const old=clone(D.routines);for(const id in old)if(old[id].x.some(e=>e.id===v)){const r=clone(old[id]);r.x=r.x.map(e=>{if(e.id!==v)return e;const n={...e,id:to,...(exo(to).t===exo(v).t?{}:{l:ent(to).l,h:ent(to).h})};delete n.nt;return n});write('routines',id,r)}render();toast('Now '+exo(to).n+' in your routines',()=>{for(const id in old)write('routines',id,old[id])})},
-  target(v){push(sTarget(v))},newtarget(){push(sPick('Target for which exercise?',id=>{S.dlg.pop();push(sTarget(id))}))},
+  target(v){push(sTarget(v))},newtarget(){push(sPick('Target for which exercise?',id=>{S.dlg.pop();push(sTarget(id))},'',1))},
   gsave(v){const x=exo(v),n=i=>$(i)?val($(i).value,9999):0,by=$('gy').value,o=D.targets[v],g={k:n('gk'),r:Math.round(n('gr')),t:Math.round(n('gt')),d:n('gd'),by,s:o&&!tgt(v).hit?o.s:today()};
     if(x.t==='t'?!g.t:x.t==='c'?!g.d:!g.r||x.t==='w'&&!g.k){toast('Fill in the target first');return}if(x.t==='w'&&g.k>LIM(x)[1]){toast('That is more than anyone lifts. Check the weight');return}if(!isD(by)||by<=today()){toast('Choose a date after today');return}
     if(heavy(v).filter(q=>q.d>=add(today(),-90)).some(q=>q.l.some(s=>tMet(x,g,s)))){toast('You’ve already done that, so aim a bit higher');return}

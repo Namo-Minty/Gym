@@ -25,4 +25,11 @@ const habits={async tick(d){const g=gymHabit();if(!g)return'';const{s,id,h}=g,k=
 window.claude={use:async n=>n==='habits'?(gymHabit()?habits:null):({db,downloads,photos})[n]||null};
 navigator.storage?.persist?.();
 navigator.serviceWorker?.register('sw.js');
+/* fetches the newest version when asked, instead of waiting for the app to be closed and opened again. Answers same, offline, later or new. What is saved is not touched */
+window.gymUpdate=async()=>{
+  const mine=document.querySelector('meta[name=app-v]')?.content,sw=navigator.serviceWorker;let v;
+  try{const r=await fetch('sw.js?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;v=(await r.text()).match(/V='(gym-\w+)'/)[1]}catch{return'offline'}
+  if(v==='gym-'+mine)return'same';if(!sw)return'new';
+  try{const g=await sw.getRegistration()||await sw.register('sw.js');await g.update();
+    for(let i=0;i<120;i++){if(!g.installing&&!g.waiting&&g.active?.state==='activated')return await caches.has(v)?'new':'later';await new Promise(r=>setTimeout(r,250))}}catch{}return'later'};
 }

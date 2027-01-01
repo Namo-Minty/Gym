@@ -98,7 +98,7 @@ body.inw #rest{--sb:env(safe-area-inset-bottom,0px)}
 .cal b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--o);font-weight:600}
 .cal .now{box-shadow:0 0 0 2px var(--ink);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
 /* progress */
-.gear{margin:0 0 12px;display:flex;gap:8px}.gear .seg{flex:1;min-width:0}.gear .seg+.seg{flex:1.1}.rt .gear{margin:0}
+.gear{margin:0 0 12px;display:flex;gap:8px}.gear .seg{flex:1;min-width:0}.gear .seg+.seg{flex:1.1}.rt .gear{margin:0}.tro{display:grid;gap:10px}.arm1{flex:none;background:var(--soft);border-radius:24px;padding:0 13px;font-weight:600;font-size:14px;min-height:48px}.arm1[aria-pressed=true]{background:var(--ink);color:var(--card)}.gear .seg button{font-size:14px;padding:0 11px}
 .seg{display:flex;background:var(--soft);border-radius:24px;padding:3px;overflow-x:auto;scrollbar-width:none}.seg button{flex:1 0 auto;padding:0 13px;border-radius:24px;font-weight:600;font-size:15px;text-align:center;min-height:42px}.seg button{position:relative;z-index:0}.seg [aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;background:var(--card);transform-origin:left}
 .mus{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:9px 10px;align-items:center;font-size:15px;position:relative}
 .mus i,.pb2 i{transform-origin:left}.cols i{transform-origin:bottom}.mus i{display:block;height:20px;border-radius:10px;background:var(--chart);min-width:2px}.mus .tr{position:relative;background:var(--soft);border-radius:10px}.mus .tr::after{content:"";position:absolute;inset:-5px auto -5px calc(10/var(--mx)*100%);border-left:2px solid var(--ink);opacity:.55}.mus b{text-align:right}
@@ -215,3 +215,9 @@ body:not(.sh2) .ltop+.ld .dial b{top:31px}.log-s .ltop+.ld .dw small{bottom:6px}
 /* taking sets off and adding them */
 .set.pl:has(button){padding-right:0;gap:0}.set.pl button{display:grid;place-items:center;width:42px;height:44px;margin:-5px 0;color:var(--dim)}.set.pl button svg{width:16px;height:16px}.set.add{padding:3px 11px;color:var(--ink);border-style:dashed}.set.add svg{width:18px;height:18px}
 .hint{text-align:center;font-size:14px;margin:-2px 0 10px}.edr{display:flex;margin-top:10px;gap:8px;align-items:stretch}.edr>button{margin-block:0!important}.edr>.log{flex:1.3;width:auto}.edr>.bad{flex:1;padding-inline:10px;white-space:nowrap}
+
+/* the week at a glance, on Train */
+.wkp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;background:var(--card);border-radius:24px;padding:10px 6px;gap:2px;text-align:center}
+.wkp span{display:grid;justify-items:center;gap:5px;padding:6px 1px;border-radius:16px;min-width:0}.wkp .on{background:var(--soft)}.wkp small,.wkp em{font-size:13px;font-style:normal;color:var(--dim);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wkp em{font-size:12px}.wkp .on small,.wkp .on em{color:var(--ink);font-weight:600}
+.wkp i{width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--o);display:grid;place-items:center}.wkp i svg{width:17px;height:17px;stroke-width:3}.wkp i.off{background:none}.wkp i.off::before{content:"";width:10px;height:3px;border-radius:2px;background:var(--line)}.wkn2{font-size:15px;margin-top:8px}
+.wday{display:flex;align-items:center;gap:12px}.wday span{width:104px;font-weight:600}.wday select{flex:1;-webkit-appearance:none;appearance:none}.wday .i{margin-left:-46px;width:20px;height:20px;transform:rotate(90deg);pointer-events:none;margin-right:12px}
