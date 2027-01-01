@@ -63,7 +63,7 @@ const sHow=id=>()=>{const x=exo(id),o=x.o.map(m=>GRP[m].toLowerCase());return dh
 
 /* ---------- a tap that lands twice ----------
    These save or start something, so a second tap straight after is dropped, whatever is under the finger by then. Nothing else is slowed down. */
-const ONCE='log finish answer addprog plan solo demo picdel begin again pastgo use pick nxsave rsave gsave msave delset unset asr delw rdel gdel unfinish export share'.split(' ');
+const ONCE='ease wpsave soresave log finish answer addprog plan solo demo picdel begin again pastgo use pick nxsave rsave gsave msave delset unset asr delw rdel gdel unfinish export share'.split(' ');
 let tap={t:-1e9};
 function twice(e){const a=e.target.closest?.('[data-a]')?.dataset.a,n=performance.now(),near=e.detail>0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<40;
   if(n-tap.t<500&&(tap.one&&(a===tap.a||near)||near&&(e.target===dlg||e.target===qst))){e.preventDefault();e.stopPropagation();return}

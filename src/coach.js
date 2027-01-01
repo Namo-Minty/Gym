@@ -25,7 +25,7 @@ const flats=()=>memo('fls',()=>usedEx().map(flat).filter(Boolean));
 const LIGHT=.85,easyLeft=()=>{const d=cfg().ew,n=d?gap(d,today()):-1;return n>=0&&n<7?7-n:0};
 const lighten=e=>exo(e.id).t==='c'?e:{...e,s:Math.max(1,Math.ceil(e.s/2)),ez:e.ez||2};
 /* copying an easy workout gives back the full number of sets */
-const plain=(e,r)=>({id:e.id,s:e.ez===2?D.routines[r]?.x.find(q=>q.id===e.id)?.s||e.s+1:e.s,l:e.l,h:e.h,ss:e.ss});
+const plain=(e,r)=>({id:e.id,s:e.ez===2?D.routines[r]?.x.find(q=>q.id===e.id)?.s||e.s+1:e.s,l:e.l,h:e.h,ss:e.ss,rt:e.rt});
 const tired=()=>memo('td'+today(),()=>{const m=mond(today()),W=Array.from({length:12},(_,i)=>weekN(add(m,-7*(i+1)))),v=W.map(l=>l.reduce((a,w)=>a+liftN(w),0)),u=v.slice(0,8).filter(Boolean).sort((a,b)=>a-b),mid=u[u.length>>1]||0;if(mid<15)return null;
   let run=0;while(run<12&&v[run]>=.6*mid&&!W[run].some(w=>w.x.some(e=>e.ez===2)))run++;if(weekN(m).some(w=>w.x.some(e=>e.ez===2)))return null;
   const r=done().filter(w=>w.d>add(today(),-14)).flatMap(w=>w.x.flatMap(work)).filter(s=>s.ef),hard=r.filter(s=>s.ef===3).length,f=flats().length,wk=run>=12?'12 weeks or more':run+' weeks';
