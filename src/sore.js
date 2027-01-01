@@ -12,9 +12,9 @@ const SORE=Object.fromEntries([
 ].map(([k,n,no,go])=>[k,{n,no:no.split(','),go:go.split(',')}]));
 const soreNow=()=>cfg().sore.filter(s=>Object.hasOwn(SORE,s.k)),twoOf=id=>Object.hasOwn(BOTH,id)?BOTH[id]:id;
 /* the sore places an exercise often bothers */
-const hurts=id=>soreNow().filter(s=>SORE[s.k].no.includes(twoOf(id))).map(s=>SORE[s.k].n.toLowerCase());
+const hurts=id=>soreNow().filter(s=>SORE[s.k].no.includes(plainId(twoOf(id)))).map(s=>SORE[s.k].n.toLowerCase());
 /* a gentler lift: the same muscle if there is one, or something else worth doing if there is not */
-const gentle=(id,not=[])=>{const x=exo(id),go=soreNow().flatMap(s=>SORE[s.k].go),c=x.t==='c',ok=y=>y.id!==id&&has(y)&&!not.includes(y.id)&&!hurts(y.id).length&&(y.t==='c')===c,l=allEx().filter(y=>ok(y)&&kin(x.m,y.m)&&!(y.id in BOTH));
+const gentle=(id,not=[])=>{const x=exo(id),go=soreNow().flatMap(s=>SORE[s.k].go),c=x.t==='c',ok=y=>y.id!==id&&has(y)&&!not.includes(y.id)&&!hurts(y.id).length&&y.id!==TWIN[id]&&(y.t==='c')===c,l=allEx().filter(y=>ok(y)&&kin(x.m,y.m)&&!(y.id in BOTH));
   return l.map(y=>({y,p:(go.includes(y.id)?6:0)+(y.m===x.m?4:0)+(others(id).includes(y.id)?2:0)+(y.c===x.c?2:0)+(y.t===x.t?1:0)+(hist(y.id).length?1:0)})).sort((a,b)=>b.p-a.p)[0]?.y.id||(x.m==='forearms'?null:go.find(i=>ok(exo(i))))||null};
 const swapIn=(e,to)=>{const a=exo(e.id),b=exo(to),n={...e,...(a.t===b.t&&a.c===b.c?{}:{l:ent(to).l,h:ent(to).h}),id:to};delete n.nt;return n};
 /* every flagged lift in a list, with what to do instead */

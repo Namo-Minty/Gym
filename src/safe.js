@@ -45,6 +45,7 @@ const oddBody=(k,v)=>{const[a,b]=BODY[k],u=MEAS[k][1];if(v>=a&&v<=b)return'';con
 
 /* ---------- finding an exercise by whatever people call it ---------- */
 const GUIDE=Object.fromEntries(GUIDES.trim().split('\n').map(l=>{const[id,a,h]=l.split('|');return[id,{a,h}]}));
+for(const id in TWIN)if(LIB[id].tn)GUIDE[id]=GUIDE[plainId(id)];
 const howTo=id=>Object.hasOwn(GUIDE,id)?GUIDE[id].h:'';
 const MALIAS={upchest:'pecs clavicular',midchest:'pecs middle',lowchest:'pecs',lats:'back wings',upback:'back rhomboids middle',traps:'back neck trapezius',lowback:'back spine erectors',frontdelt:'shoulders anterior',sidedelt:'shoulders lateral',reardelt:'shoulders posterior',biceps:'arms',triceps:'arms',forearms:'arms grip wrists',quads:'legs thighs',hamstrings:'legs',glutes:'legs bum',calves:'legs calf',adductors:'legs thighs',core:'abs stomach',cardio:''};
 const stem=t=>t.length>3&&t.endsWith('ies')?t.slice(0,-3)+'y':t.endsWith('sses')?t.slice(0,-2):t.length>3&&/[^s]s$/.test(t)?t.slice(0,-1):t;

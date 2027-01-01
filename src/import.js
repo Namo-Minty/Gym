@@ -152,7 +152,7 @@ function imRead(s){
     e.l.push({raw,lb,r:Math.round(f(r,'reps')),t:Math.round(C.sec==null?0:secsOf(at(r,'sec'))),d:Math.round(d*100)/100,g:f(r,'inc'),pt:f(r,'pt'),...(le&&ri?{lr:[le,ri]}:{}),w:/warm|true|^\s*w\s*$/.test(kind)?1:0,dr:/drop|^\s*d\s*$/.test(kind)?1:0,f:/fail|^\s*f\s*$/.test(kind)?1:0})}
   const names=new Map;for(const g of G.values())for(const e of g.x){const q=names.get(e.n)||{n:e.n,c:e.c,sets:0,l:[]};q.sets+=e.l.length;q.l.push(...e.l);names.set(e.n,q)}
   if(!G.size)return null;
-  for(const q of names.values()){q.t=q.l.some(s=>s.d)||/cardio/i.test(q.c)?'c':q.l.some(s=>s.raw&&s.r)?'w':q.l.some(s=>s.r)?'b':'t';q.id=imFind(q.n);if(q.id&&!fits(exo(q.id).t,q.l))q.id=null}
+  for(const q of names.values()){q.t=q.l.some(s=>s.d)||/cardio/i.test(q.c)?'c':q.l.some(s=>s.raw&&s.r)?'w':q.l.some(s=>s.r)?'b':'t';q.id=imFind(q.n);if(q.id&&!fits(exo(q.id).t,q.l))q.id=TWIN[q.id]&&fits(exo(TWIN[q.id]).t,q.l)?TWIN[q.id]:null}
   return{g:[...G.values()].sort((a,b)=>a.at-b.at),names,bad,ask:plain>0,lb:0}}
 /* whether the numbers in the file mean something for that kind of exercise */
 const fits=(t,l)=>l.some(s=>'wba'.includes(t)?s.r:t==='c'?s.t||s.d:s.t);
@@ -183,6 +183,6 @@ async function writeAll(l){const was=l.map(([c,id])=>[c,id,D[c][id]]),put=(c,id,
   for(const q of l)put(...q);rev++;try{await db.many(l.map(([c,id])=>[c+'/'+id,D[c][id]||null]));return was}catch{for(const q of was)if(q[2])D[q[0]][q[1]]=q[2];else delete D[q[0]][q[1]];rev++;return null}}
 const IMA={
   other(){push(sOther())},imunit(v){const f=S.dlg.at(-1);f.I.lb=+v;f.p=null;draw()},
-  impick(n){const f=S.dlg.at(-1),q=f.I.names.get(n);push(sPick('Match '+esc(n),id=>{S.dlg.pop();if(!fits(exo(id).t,q.l)){draw();toast('That one records something else');return}q.id=id;f.p=null;draw()}))},
+  impick(n){const f=S.dlg.at(-1),q=f.I.names.get(n);push(sPick('Match '+esc(n),id=>{S.dlg.pop();if(!fits(exo(id).t,q.l)&&TWIN[id])id=TWIN[id];if(!fits(exo(id).t,q.l)){draw();toast('That one records something else');return}q.id=id;f.p=null;draw()}))},
   async imgo(){const f=S.dlg.at(-1),p=f.p;if(f.busy)return;f.busy=1;const was=await writeAll([...p.own,...p.add]);if(!was){f.busy=0;qBox('There isn’t room on this phone','Nothing was added. Free some space, or take older workouts out of the file and try again.',[['OK',()=>{}]]);return}
     shut();render();toast(pl(p.add.length,'workout')+' added',async()=>{await writeAll(was);render();toast('They were taken out again')},12e3)}};

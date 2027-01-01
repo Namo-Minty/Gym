@@ -1,6 +1,6 @@
 /* ---------- form videos ----------
    A search instead of one chosen video, so it works for every exercise and never goes dead */
-const vidOf=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+x.n.toLowerCase()+' proper form');
+const vidOf=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent('how to do '+nm(x).toLowerCase()+' proper form');
 
 /* ---------- what kind of set it is ----------
    f is to failure, pt is how many partial reps came after the full ones, and lr is the reps on each side when they differ.

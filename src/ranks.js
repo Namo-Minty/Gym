@@ -40,7 +40,8 @@ PACE={run:[5,1,[1838,1578,1361,1186,1050],[2224,1909,1640,1419,1243]],row:[2,.5,
 /* walking is by speed over at least ten minutes, in km an hour. A slope counts as extra speed, by the ACSM walking formula. Our own estimates */
 STROLL={walk:[[4,4.9,5.6,6.4,7.2],[3.8,4.8,5.4,6.1,6.8]],'incline-walk':[[6,9,12.5,16,20],[5.5,8,11,14.5,18]]};
 /* these show stamina more than strength, so they have a rank of their own and leave the muscle and overall ranks alone */
-const stamina=id=>Object.hasOwn(HOLD,id)||id==='clamshell'||id==='dead-bug'||exo(id).t==='c';
+twinRanks();
+const stamina=id=>Object.hasOwn(HOLD,id)||id==='clamshell'||id==='dead-bug'||id==='mountain-climbers-reps'||exo(id).t==='c';
 const TIER=[['Chalk','#d8d2c2'],['Clay','#c9794a'],['Iron','#85827d'],['Steel','#a5c0d4'],['Cobalt','#3b74ff'],['Amethyst','#a565f5'],['Ruby','#ee3158'],['Topaz','#ffab1f'],['Aurora','#2be3b4']],FLOOR=[0,150,250,350,450,550,650,750,850,1000],AT=[200,350,500,650,800],ROM=['I','II','III'];
 const bwNow=()=>memo('bw',()=>{const k=Object.keys(D.body).filter(d=>D.body[d].kg).sort().at(-1);return k?D.body[k].kg:0}),rankOn=()=>!!cfg().sx&&bwNow()>0;
 const stdOf=id=>rankOn()?memo('std'+id,()=>{const f=cfg().sx==='f'?1:0,b=bwNow(),own=(o,k)=>Object.hasOwn(o,k);if(own(REPS,id))return REPS[id][f];if(own(HOLD,id))return HOLD[id][f]||HOLD[id][0];if(own(STROLL,id))return STROLL[id][f];
@@ -126,7 +127,7 @@ const sMus=m=>()=>{const s=musScore(m),r=s&&rank(s),l=allEx().filter(x=>x.m===m&
 const sRankset=()=>form(()=>{const c=cfg(),b=bwNow();return fh('Strength ranks','rkset')+`<div class="sh"><p class="dim">Ranks need your body weight and which strength averages to compare with. Both stay with your own data.</p>${box('rk','Body weight, kg',b||0,'data-st="0.5"')}<div><h3 style="margin-bottom:8px">Compare me with</h3><div class="acts">${[['m','Men’s averages'],['f','Women’s averages']].map(q=>`<button class="tog" data-a="rsx" data-v="${q[0]}" aria-pressed="${(S.sx??c.sx)===q[0]}">${q[1]}</button>`).join('')}</div></div></div>`},'settings',0,()=>S.sx??cfg().sx);
 /* where a rank that is not for a lift comes from */
 const rankBy=id=>{const own=o=>Object.hasOwn(o,id),mine='There are no averages for this one, so the levels are our own estimate.',solo=' It doesn’t change your muscle or overall rank.';
-  if(id==='clamshell'||id==='dead-bug')return mine+solo;if(own(REPS))return'Ranked by your reps in one set, against community averages. Added weight counts as extra reps.';
+  if(id==='clamshell'||id==='dead-bug')return mine+solo;if(id==='mountain-climbers-reps')return'Ranked by your reps in one set. '+mine+solo;if(own(REPS))return'Ranked by your reps in one set, against community averages. Added weight counts as extra reps.';
   if(own(HOLD))return(id==='plank'?'Ranked by your longest hold, against a study of 471 students.':id==='side-plank'?'Ranked by your longest hold, against a study of healthy young adults.':exo(id).t==='c'?'Ranked by your longest session, as distance isn’t measured the same way on every machine. '+mine:/farmer|plate-pinch|battle/.test(id)?'Ranked by your longest set. The weight isn’t counted. '+mine:'Ranked by your longest set. '+mine)+solo;
   if(own(STROLL))return'Ranked by your speed over at least 10 minutes'+(id==='walk'?'':', with the slope counted')+'. '+mine+solo;
   if(own(PACED)){const k=PACED[id],p=PACE[k];return`Ranked by your pace, worked out for ${num(p[0])} km. A session needs a time and at least ${p[1]<1?p[1]*1000+' m':num(p[1])+' km'}.`+(id==='treadmill'?' The incline counts too.':'')+(k==='ride'?' '+mine:'')+(id==='exercise-bike'?' Bikes differ in how they count distance.':'')+solo}return''};
