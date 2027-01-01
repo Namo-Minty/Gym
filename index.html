@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Gym"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="46832b47">
+<meta name="theme-color" content="#ffe8ec"><meta name="app-v" content="959281f4">
 <style>@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}@font-face{font-family:Urbanist;src:url(urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
@@ -235,7 +235,7 @@ body:not(.sh2) .ltop+.ld .dial b{top:31px}.log-s .ltop+.ld .dw small{bottom:6px}
 .wday{display:flex;align-items:center;gap:12px}.wday span{width:104px;font-weight:600}.wday select{flex:1;-webkit-appearance:none;appearance:none}.wday .i{margin-left:-46px;width:20px;height:20px;transform:rotate(90deg);pointer-events:none;margin-right:12px}
 .sorel{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:15px;margin:0 0 10px;padding:8px 12px;border-radius:18px;background:color-mix(in srgb,#ffb52e 20%,var(--card))}.sorel .i{width:18px;height:18px;flex:none}.sorel span{flex:1 1 auto}.sorel em{font-style:normal;width:100%}.sorel button{font-weight:600;min-height:32px;text-decoration:underline;text-underline-offset:3px;text-align:left}.sbx{margin:14px 16px 0}.sh3 .sorel{padding:4px 12px;margin-bottom:6px;font-size:14px}
 /* the file input lies over its whole button, so a tap lands on it directly */
-.fpk{position:relative;min-height:44px;overflow:hidden;cursor:pointer}.fpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fpk:has(:focus-visible){outline:3px solid currentColor;outline-offset:2px}
+.fpk{position:relative;display:inline-flex}.fpk button{min-height:44px;width:100%}.fpk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fpk,.fpk *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.fpk:has(:focus-visible) button{outline:3px solid currentColor;outline-offset:2px}
 </style>
 <style data-l="all" media="not all">
 /* shared by Lava and Halo. Shapes come from --r1 (buttons), --r2 (boxes) and --r3 (cards and sheets), the picture's height from --ph */
@@ -1333,7 +1333,7 @@ const COACH={
 const lastBk=()=>{const d=pref.get('bk');return d&&isD(d)?d:''};
 /* only the phone version keeps its data in one place, so only that one reminds */
 const bkDue=()=>!!db?.phone&&!real&&!!dl&&done().length>=3&&(!lastBk()||gap(lastBk(),today())>=14&&done().at(-1).d>lastBk())&&!hush('bk',7);
-const bkBox=()=>`<div><h3>Backup</h3><p class="dim" style="margin:4px 0 10px">${lastBk()?`Last backup ${ago(lastBk())}`:'Not backed up yet'}. ${db?.phone?'Your workouts are only on this phone, so keep a copy somewhere safe.':'Your workouts are saved with this page in Claude.'} Photos aren’t included.</p><div class="acts">${dl?`<button class="solid" data-a="export">${svg('share')}Back up now</button>`:''}<label class="quiet fpk">Restore a backup<input type="file" id="bf" accept=".json,application/json,text/plain,.txt,application/octet-stream"></label></div></div>`;
+const bkBox=()=>`<div><h3>Backup</h3><p class="dim" style="margin:4px 0 10px">${lastBk()?`Last backup ${ago(lastBk())}`:'Not backed up yet'}. ${db?.phone?'Your workouts are only on this phone, so keep a copy somewhere safe.':'Your workouts are saved with this page in Claude.'} Photos aren’t included.</p><div class="acts">${dl?`<button class="solid" data-a="export">${svg('share')}Back up now</button>`:''}<span class="fpk"><button class="quiet" data-a="pickf" tabindex="-1" aria-hidden="true">Restore a backup</button><input type="file" id="bf" aria-label="Restore a backup" accept=".json,application/json,text/plain,.txt,application/octet-stream"></span></div></div>`;
 
 /* ---------- a question before something that is hard to take back ----------
    Each answer is [label, what it does, red or not]. The first is the safe one.
@@ -1637,7 +1637,7 @@ function vBody(){
   const k=S.bm,ps=bodyPs(k),pics=Object.entries(D.photos).map(([id,p])=>({id,...p})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.at-b.at),im=p=>`<button data-a="pic" data-v="${esc(p.id)}"><img data-ref="${esc(p.ref)}" alt="Progress photo, ${fd(p.d)}"><span>${fd(p.d,{day:'numeric',month:'short',year:'2-digit'})}</span></button>`;
   return`<div class="band"><div class="top"><h1>Body</h1><button class="solid" data-a="measure">Add today</button>${gearB}</div></div><section><div class="seg">${Object.keys(MEAS).map(m=>`<button data-a="bm" data-v="${m}" aria-pressed="${m===k}">${MEAS[m][0]}</button>`).join('')}</div>${ps.length?chart('b.'+k,ps):`<p class="empty">No ${MEAS[k][0].toLowerCase()} saved yet. Weighing yourself at the same time of day gives the steadiest line.</p>`}</section>
   ${ps.length>1?`<section><h2>Change</h2><div class="figs">${[[30,'in 30 days'],[90,'in 90 days'],[1e5,'since you started']].map(([n,l])=>{const f=ps.find(p=>p.d>=add(today(),-n))||ps[0],d=Math.round((ps.at(-1).y-f.y)*10)/10;return`<div><b>${d>0?'+':d<0?'−':''}${num(Math.abs(d),1)}</b><span>${MEAS[k][1]} ${l}</span></div>`}).join('')}</div></section>`:''}
-  ${ph&&!real?`<section><div class="hd"><h2>Progress photos</h2><label class="quiet fpk">${svg('camera')}Add<input type="file" id="pf" accept="image/*"></label></div>${pics.length>1?`<div class="ph two">${im(pics[0])}${im(pics.at(-1))}</div>`:''}${pics.length===1||pics.length>2?`<div class="ph">${pics.slice().reverse().map(im).join('')}</div>`:''}${pics.length?'':'<p class="dim">Same spot, same light, every few weeks. Your first and latest will sit side by side here.</p>'}</section>`:''}`}
+  ${ph&&!real?`<section><div class="hd"><h2>Progress photos</h2><span class="fpk"><button class="quiet" data-a="pickf" tabindex="-1" aria-hidden="true">${svg('camera')}Add</button><input type="file" id="pf" aria-label="Add a progress photo" accept="image/*"></span></div>${pics.length>1?`<div class="ph two">${im(pics[0])}${im(pics.at(-1))}</div>`:''}${pics.length===1||pics.length>2?`<div class="ph">${pics.slice().reverse().map(im).join('')}</div>`:''}${pics.length?'':'<p class="dim">Same spot, same light, every few weeks. Your first and latest will sit side by side here.</p>'}</section>`:''}`}
 async function pics(){for(const i of document.querySelectorAll('img[data-ref]:not([src])')){try{const u=await ph.url(i.dataset.ref);if(u)i.src=u}catch{}}}
 
 /* line chart with a reading that follows your finger or the arrow keys */
@@ -2056,6 +2056,8 @@ const A={...COACH,...PLANNED,...SOREA,...ABSA,...YEARA,
   /* finished too soon: the whole workout comes back, with the exercises that were still to do */
   unfinish(){const o=S.last;if(!o)return;S.last=null;S.fin=0;write('workouts',o.id,{...o.w,e:0,ru:0});S.w=o.id;S.cur=curOf(o.w);S.dr={};S.ed=null;shut();render();keep();wake();toast('Your workout is open again')},
   async export(){try{await dl.save({filename:'gym-backup-'+today()+'.json',data:JSON.stringify({app:'gym',v:1,...Object.fromEntries(COLS.filter(c=>c!=='photos').map(c=>[c,D[c]]))})});pref.set('bk',today());toast('Backup saved');if(S.dlg.length)draw();if(!S.w)render()}catch(e){if(e?.name!=='AbortError'&&!/cancel|declin|dismiss/i.test(e?.code||''))toast('The backup was not saved')}},
+  /* the input lies over this button and takes the tap itself. This is for a phone that gives the tap to the button */
+  pickf(v,i,b){b.nextElementSibling.click()},
   demo(){noUndo();if(real){D=real;real=null}else{real=D;D=demo()}rev++;S.w=null;S.dr={};S.ed=null;S.tab='train';S.at=null;shut();render()}};
 document.addEventListener('click',twice,true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');/* a sheet that is sliding shut no longer listens */if(b&&!b.disabled&&(S.dlg.length||!dlg.contains(b)))A[b.dataset.a]?.(b.dataset.v??'',b.dataset.i,b)});
