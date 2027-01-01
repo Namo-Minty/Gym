@@ -80,7 +80,7 @@ const SET0={lk:'shaker',sh:'classic',th:'red',goal:3,rest:1,sound:1,bar:20,plate
 const COLS=['workouts','routines','exercises','body','photos','meta','targets'];
 let D=Object.fromEntries(COLS.map(c=>[c,{}])),real=null,db=null,dl=null,ph=null,hab=null,rev=0;
 const pend={},busy={},ok=new Set;
-const S={tab:'train',w:null,cur:0,ed:null,dr:{},dlg:[],mon:today().slice(0,7),mw:'week',bm:'kg',err:'',slow:false,beep:0};
+const S={tab:'train',w:null,cur:0,ed:null,dr:{},dlg:[],mon:today().slice(0,7),mw:'week',tr:'kg',bm:'kg',err:'',slow:false,beep:0};
 const nn=(v,m=1e14)=>{const n=+v;return Number.isFinite(n)?Math.min(m,Math.max(0,n)):0},isD=d=>/^\d{4}-\d\d-\d\d$/.test(d),arr=a=>Array.isArray(a)?a:[];
 const nSet=s=>({k:nn(s?.k),r:nn(s?.r),t:nn(s?.t),d:nn(s?.d),w:s?.w?1:0,at:nn(s?.at),...(s?.dr?{dr:1}:{}),...([1,2,3].includes(+s?.ef)?{ef:+s.ef}:{}),...(s?.b==null?{}:{b:nn(s.b,500)}),...(+s?.g>0?{g:nn(s.g,50)}:{})}),nEnt=e=>({id:String(e?.id||''),s:nn(e?.s,20)||1,l:nn(e?.l,999),h:nn(e?.h,999),...(e?.nt?{nt:String(e.nt).slice(0,300)}:{}),...(e?.ez?{ez:e.ez===2?2:1}:{}),...(e?.ss?{ss:String(e.ss).slice(0,40)}:{}),...(+e?.g>0?{g:nn(e.g,50)}:{}),...(+e?.d>0?{d:nn(e.d,999)}:{}),...(+e?.rt>0?{rt:nn(e.rt,900)}:{})});
 const NORM={
@@ -217,6 +217,7 @@ const sets=(a,b)=>memo('s'+a+b,()=>{const m=Object.fromEntries(Object.keys(MUS).
 /*SORE*/
 /*ABS*/
 /*YEAR*/
+/*TREND*/
 /* ---------- drawing ---------- */
 const TABS=[['train','Train','dumbbell'],['ranks','Ranks','medal'],['history','History','history'],['progress','Progress','chart-line'],['body','Body','user']];
 const exList=x=>x.map(e=>esc(exo(e.id).n)).join(', '),lastOf=r=>done().filter(w=>w.r===r).at(-1);
@@ -293,12 +294,10 @@ function vProgress(){
   const t=today(),m=mond(t),wk=S.mw==='week',a=wk?m:add(m,-28),b=wk?t:add(m,-1),raw=sets(a,b),mu=Object.fromEntries(Object.keys(raw).map(k=>[k,wk?raw[k]:raw[k]/4])),mx=Math.max(14,...Object.values(mu)),low=Object.keys(mu).filter(k=>mu[k]<(wk?1:4));
   const l30=all.filter(w=>w.d>add(t,-30)),pb=all.slice().reverse().flatMap(w=>wPbs(w.id,w).map(p=>({...p,d:w.d}))),p30=pb.filter(p=>p.d>add(t,-30));
   const ids=[...new Set(all.slice().reverse().flatMap(w=>w.x.filter(e=>work(e).length).map(e=>e.id)))];
-  const car=Array.from({length:8},(_,i)=>{const k=add(m,-7*(7-i)),s=all.filter(w=>w.d>=k&&w.d<=add(k,6)).flatMap(w=>w.x.filter(e=>exo(e.id).t==='c').flatMap(work));return{k,t:s.reduce((a,q)=>a+q.t,0)/60,d:s.reduce((a,q)=>a+q.d,0)}}),cm=Math.max(...car.map(c=>c.t));
   return`<div class="band"><div class="top"><h1>Progress</h1>${gearB}</div><div class="figs in"><div><b>${l30.length}</b><span>${l30.length===1?'session':'sessions'} in 30 days</span></div><div><b>${p30.length}</b><span>personal ${p30.length===1?'best':'bests'}</span></div><div><b>${num(l30.reduce((a,w)=>a+vol(w),0)/1000,1)} t</b><span>lifted in total</span></div></div></div>
-  ${tgBox()}<section><h2>Exercises</h2>${ids.map(id=>{const x=exo(id),k=KEYS[x.t][0][0];let ps=series(id,k),kk=k;if(!ps.length)for(const[q]of KEYS[x.t])if((ps=series(id,q)).length){kk=q;break}const d=ps.length>1?ps.at(-1).y-ps[0].y:0;return`<button class="li" data-a="hist" data-v="${esc(id)}"><span class="t"><strong>${esc(x.n)}</strong><span>${ps.length?fy(kk)(ps.at(-1).y)+(x.t==='w'?' estimated max':''):'Logged'}${x.t==='w'&&d>0?', up '+num(d)+' kg':''}</span></span>${spark(ps)}${svg('chevron-right')}</button>`}).join('')}</section>
+  ${tgBox()}${trendBox()}<section><h2>Exercises</h2>${ids.map(id=>{const x=exo(id),k=KEYS[x.t][0][0];let ps=series(id,k),kk=k;if(!ps.length)for(const[q]of KEYS[x.t])if((ps=series(id,q)).length){kk=q;break}const d=ps.length>1?ps.at(-1).y-ps[0].y:0;return`<button class="li" data-a="hist" data-v="${esc(id)}"><span class="t"><strong>${esc(x.n)}</strong><span>${ps.length?fy(kk)(ps.at(-1).y)+(x.t==='w'?' estimated max':''):'Logged'}${x.t==='w'&&d>0?', up '+num(d)+' kg':''}</span></span>${spark(ps)}${svg('chevron-right')}</button>`}).join('')}</section>
   <section><h2>Sets for each muscle</h2><div class="seg" style="margin-bottom:14px"><button data-a="mw" data-v="week" aria-pressed="${wk}">This week</button><button data-a="mw" data-v="avg" aria-pressed="${!wk}">Four-week average</button></div><div class="mus" style="--mx:${mx}">${Object.keys(MUS).map(k=>`<span>${MUS[k]}</span><div class="tr"><i style="width:${mu[k]/mx*100}%"></i></div><b>${num(mu[k],1)}</b>`).join('')}</div><p class="dim" style="margin-top:12px;font-size:15px">The line marks 10 sets a week, a common target. Muscles that help on a lift count as half a set.</p>${low.length&&low.length<10?`<p style="margin-top:8px"><b>${wk?'Not trained yet this week':'Getting the least work'}:</b> ${low.map(k=>MUS[k].toLowerCase()).join(', ')}</p>`:''}</section>
-  ${cm?`<section><h2>Cardio minutes a week</h2><div class="cols">${car.map(c=>`<div>${c.t?num(c.t,0):''}<span><i style="height:${c.t/cm*88}%"></i></span></div>`).join('')}</div><div class="colx"><span>${fd(car[0].k)}</span><span>This week${car[7].d?', '+num(car[7].d,1)+' km':''}</span></div></section>`:''}
-  ${pb.length?`<section><h2>Latest personal bests</h2>${pb.slice(0,6).map(p=>`<button class="li" data-a="hist" data-v="${esc(p.id)}">${svg('trophy')}<span class="t"><strong>${esc(exo(p.id).n)}</strong><span>${KIND[p.k]}, ${ago(p.d)}</span></span><b>${say(p.k,p.v)}</b></button>`).join('')}</section>`:''}`}
+  ${pb.length?`<section><h2>Latest personal bests</h2>${pb.slice(0,4).map(pbRow).join('')}${pb.length>4?`<button class="quiet wide" style="margin-top:12px" data-a="allpb">See all ${num(pb.length)}</button>`:''}</section>`:''}`}
 
 const bodyPs=k=>Object.keys(D.body).sort().filter(d=>D.body[d][k]).map(d=>({d,y:D.body[d][k],t:''}));
 function vBody(){
@@ -373,7 +372,7 @@ function sRoutine(id){const r=id?clone(D.routines[id]):{n:'',c:Object.keys(COL)[
   const pm=(i,k,v,l)=>`<div>${l?`<span>${l}</span>`:''}<button class="ib" data-a="rq" data-v="${i}" data-i="-${k}" aria-label="Less">${svg('minus')}</button><b>${v}</b><button class="ib" data-a="rq" data-v="${i}" data-i="+${k}" aria-label="More">${svg('plus')}</button></div>`;
   const f=form(()=>fh(id?'Edit routine':'New routine','rsave')+`<div class="sh"><label class="f"><span>Name</span><input type="text" id="rn" maxlength="40" placeholder="Push" value="${esc(r.n)}"></label><div><h3 style="margin-bottom:8px">Colour</h3><div class="sw" role="group" aria-label="Colour">${Object.keys(COL).map(c=>`<button data-a="rc" data-v="${c}" style="${cv(c)}" aria-label="${c==='black'?'grey':c}" aria-pressed="${c===r.c}"></button>`).join('')}</div></div>
   ${r.x.map((e,i)=>{const x=exo(e.id);return`<div class="rt"><div><h3>${esc(x.n)}</h3><button class="ib" data-a="rm" data-v="${i}" data-i="-1" aria-label="Move up" ${i?'':'disabled'}>${svg('arrow-up')}</button><button class="ib" data-a="rm" data-v="${i}" data-i="1" aria-label="Move down" ${i<r.x.length-1?'':'disabled'}>${svg('arrow-down')}</button><button class="ib" data-a="rm" data-v="${i}" data-i="0" aria-label="Remove ${esc(x.n)}">${svg('trash-2')}</button></div>${gear(e.id,'rgear',i)}<div class="mini">${x.t==='c'?pm(i,'l',e.l,'Minutes'):pm(i,'s',e.s,'Sets')+pm(i,'l',e.l,x.t==='t'?'Seconds from':'Reps from')+pm(i,'h',e.h,'to')}</div></div>${i<r.x.length-1&&x.t!=='c'&&exo(r.x[i+1].id).t!=='c'?`<button class="link" data-a="rss" data-v="${i}" aria-pressed="${!!e.ss&&e.ss===r.x[i+1].ss}">${svg('repeat')}${e.ss&&e.ss===r.x[i+1].ss?'Superset':'Join as a superset'}</button>`:''}`}).join('')}
-  <button class="quiet" data-a="rad">${svg('plus')}Add exercise</button>${id?`<button class="quiet bad" data-a="rdel" data-v="${esc(id)}">Delete routine</button>`:''}</div>`,'routine',!id,()=>[r.c,r.x]);
+  <button class="quiet" data-a="rad">${svg('plus')}Add exercise</button>${id?`<button class="quiet" data-a="rcopy">Make a copy</button><button class="quiet bad" data-a="rdel" data-v="${esc(id)}">Delete routine</button>`:''}</div>`,'routine',!id,()=>[r.c,r.x]);
   f.r=r;f.save=()=>{r.n=$('rn').value.trim()||r.n||'Routine';if(!r.x.length){toast('Add at least one exercise first');return}write('routines',id||uid(),r);formDone();render()};return f}
 /* plates for one side, heaviest first */
 /* the plates at Cai's gym, from photos: colour, height and thickness on the bar. From 5 kg up they are all the same height and only get thicker. The small ones are dark, with holes to grip */
@@ -441,7 +440,7 @@ function addPlan(name,list,days){let sw=0;const ids=[],was=cfg().wp.some(Boolean
 function begin(o,when){const id=uid(),n=Date.now(),lv=liveW();if(lv&&!when){S.w=lv;S.cur=curOf(D.workouts[lv]);shut();render();toast('Finish this workout first');return}
   const s=when?+par(when):n;write('workouts',id,{n:o.n,c:o.c,r:o.r||'',d:when||today(),s,e:when?s:0,x:o.x.map(e=>({...(easyLeft()&&!when?lighten(e):e),l2:[]})),note:''});S.ask=null;S.w=id;S.cur=0;S.ed=null;S.dr={};shut();render();if(!o.x.length)A.addex();else keep();wake()}
 const from=id=>{const r=D.routines[id];return r?{n:r.n,c:r.c,r:id,x:r.x}:{n:'Workout',c:'black',x:[]}};
-const A={...COACH,...PLANNED,...SOREA,...ABSA,...YEARA,
+const A={...COACH,...PLANNED,...SOREA,...ABSA,...YEARA,...TRENDA,
   tab(v){S.tab=v;render()},back:tryBack,shut(){shut();render()},undo(){const u=undo;noUndo();u?.();render()},
   dress(o){const f=()=>{write('meta','settings',{...cfg(),...o});render();draw()};if(document.startViewTransition&&!calm.matches)document.startViewTransition(f).ready.catch(()=>{});else f()},theme(v){A.dress({th:v})},look(v){A.dress({lk:v})},shaker(v){write('meta','settings',{...cfg(),sh:v});render();draw()},settings(){push(sSet)},calc(){push(sPlates(60))},plates(){const s=draft(S.cur);push(sPlates(s.k,s.b,1,lone(exo(D.workouts[S.w].x[S.cur].id))))},
   plan(v){addPlan(PLANS[v][0],PLANS[v][2],PLANS[v][3])},prog(v){push(sProg(+v))},addprog(v){addPlan(PROGS[v].t,PROGS[v].r)},progs(){push(sProgs)},plans(){push(sPlans)},
