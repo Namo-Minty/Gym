@@ -56,7 +56,7 @@ section{padding:24px 16px 0}section>h2{margin-bottom:10px}
 .li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;width:100%;min-height:62px}.li:last-child{border-bottom:0}a.li{color:inherit;text-decoration:none}
 .li>.t{flex:1;display:block;min-height:44px;padding:4px 0}.li strong{display:block;font-weight:600;line-height:1.25}.li .t span{color:var(--dim);font-size:14px;display:block}
 /* a routine's picture: the muscles it works, on its own colour. The body itself is drawn once, in #bodies */
-.disc{width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--o);flex:none;display:grid;place-items:center;overflow:hidden;--b0:color-mix(in srgb,var(--o) 20%,var(--c));--b1:color-mix(in srgb,var(--o) 32%,var(--c))}.disc>svg:not(.i){width:100%;height:100%}#bodies{position:absolute;width:0;height:0}h3:has(.disc){display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.disc{width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--o);flex:none;display:grid;place-items:center;overflow:hidden}.disc>svg:not(.i){width:100%;height:100%}#bodies{position:absolute;width:0;height:0}h3:has(.disc){display:flex;align-items:center;gap:12px;margin-bottom:4px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts>*{flex:1 1 auto}
 .empty{padding:26px 0;color:var(--dim)}
 /* workout */

@@ -1,13 +1,20 @@
 /* The phone version: keeps everything on this device and works with no signal. */
 {
 const KEY='gym-v1',subs=[];
-const load=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
-const save=st=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{throw{code:'quota_exceeded'}}fire()};
+/* what was last read or written is kept, with the text of each document, so one more set means writing out one workout and not all of them. If another tab saved since, the text differs and it is read again */
+let raw=null,st={},txt={},bad=0;
+const load=()=>{const r=localStorage.getItem(KEY)||'{}';if(r!==raw){st=JSON.parse(r);raw=r;txt={}}return st};
+/* the app already shows what it has just saved, so it is only told after a save that failed, as then the two can differ */
+const save=l=>{load();const was=l.map(([p])=>[p,st[p],txt[p]]),put=(p,d,t)=>{if(d){st[p]=d;txt[p]=t}else{delete st[p];delete txt[p]}};
+  for(const[p,d]of l)put(p,d,d&&JSON.stringify(d));
+  const r='{'+Object.keys(st).map(p=>JSON.stringify(p)+':'+(txt[p]??=JSON.stringify(st[p]))).join()+'}';
+  try{localStorage.setItem(KEY,r)}catch{was.reverse().forEach(q=>put(...q));bad=1;throw{code:'quota_exceeded'}}
+  raw=r;if(bad){bad=0;fire()}};
 const view=c=>{const st=load();return{docs:Object.keys(st).filter(p=>p.startsWith(c+'/')).map(p=>({id:p.slice(c.length+1),data:()=>st[p]})),metadata:{fromCache:false}}};
 const fire=()=>subs.forEach(([c,f])=>f(view(c)));
 addEventListener('storage',e=>{if(e.key===KEY)fire()});
-const db={phone:1,async many(l){const s=load();for(const[p,d]of l)if(d)s[p]=d;else delete s[p];save(s)},collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
-  async set(d){const s=load();s[p]=d;save(s)},async delete(){const s=load();delete s[p];save(s)}})};
+const db={phone:1,async many(l){save(l)},collection:c=>({onSnapshot(f){subs.push([c,f]);f(view(c))}}),doc:p=>({
+  async set(d){save([[p,d]])},async delete(){save([[p,null]])}})};
 const downloads={async save({filename,data}){
   const file=new File([data],filename,{type:data instanceof Blob?data.type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))return navigator.share({files:[file]});

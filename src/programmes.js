@@ -91,7 +91,6 @@ const PROGS=[
  p:'12% incline, 3 miles an hour, 30 minutes. It is steep, so start lower or shorter if you need to.',
  ch:['The speed is shown in km. 3 miles an hour is 4.8 km an hour, which is 2.4 km in 30 minutes.'],
  r:[['12-3-30','green',[N({...X('Treadmill',1,30,30)},'Set the speed to 4.8 km an hour (3 mph).',{g:12,d:2.4})]]]}];
-const sProgs=()=>dh('Coach programmes')+`<div class="sh" style="gap:0">${progList()}</div>`;
 const progList=()=>PROGS.map((p,i)=>`<button class="li" data-a="prog" data-v="${i}">${pic(p.c,p.r[0][2])}<span class="t"><strong>${p.t}</strong><span>${p.by}. ${p.w}</span></span>${svg('chevron-right')}</button>`).join('');
 const target=(x,e)=>x.t==='c'?pl(e.l,'minute')+(e.g?` at ${num(e.g)}% incline`:''):x.t==='t'?`${e.s} × ${e.l}${e.h>e.l?' to '+e.h:''} seconds`:`${e.s} × ${e.l}${e.h>e.l?' to '+e.h:''}`;
 const sProg=i=>()=>{const p=PROGS[i];return dh(p.t)+`<div class="sh"><div><p><strong>${p.by}</strong></p><p class="dim">${p.w}</p></div><p>${p.p}</p>${p.r.map(r=>`<div><h3>${pic(r[1],r[2])}${r[0]}</h3><table class="tl pg">${r[2].map(e=>`<tr><td>${esc(exo(e.id).n)}</td><td>${target(exo(e.id),e)}</td></tr>`).join('')}</table></div>`).join('')}

@@ -59,7 +59,7 @@ const toLoad=(s,q)=>{if(s<=200)return s/200*q[0];for(let i=1;i<5;i++)if(s<=AT[i]
 const floorOf=i=>{const t=Math.floor(i/3);return t>8?1000:FLOOR[t]+(FLOOR[t+1]-FLOOR[t])*(i%3)/3};
 const rank=s=>{let i=0;while(i<26&&s>=floorOf(i+1)-1e-6)i++;const a=floorOf(i),b=floorOf(i+1);return{s,i,t:Math.floor(i/3),n:TIER[Math.floor(i/3)][0]+' '+ROM[i%3],p:Math.min(1,(s-a)/(b-a)),next:i<26?i+1:null}};
 const rName=i=>TIER[Math.floor(i/3)][0]+' '+ROM[i%3];
-const scoreOf=(id,skip='')=>memo('sc'+id+'|'+skip,()=>{const q=stdOf(id);if(!q)return null;let b=0;for(const[w,o]of Object.entries(D.workouts))if(w!==skip)for(const e of o.x)if(e.id===id)for(const s of work(e))b=Math.max(b,toScore(loadOf(id,s),q));return b||null});
+const scoreOf=(id,skip='')=>memo('sc'+id+'|'+skip,()=>{const q=stdOf(id);if(!q)return null;let b=0;for(const{w,x}of logOf(id))if(w.id!==skip)for(const[e]of x)for(const s of work(e))b=Math.max(b,toScore(loadOf(id,s),q));return b||null});
 const usedEx=()=>memo('used',()=>[...new Set(Object.values(D.workouts).flatMap(w=>w.x.filter(e=>work(e).length).map(e=>e.id)))]);
 const musScore=(m,skip='')=>memo('ms'+m+'|'+skip,()=>{const l=usedEx().filter(i=>exo(i).m===m&&!stamina(i)).map(i=>scoreOf(i,skip)).filter(Boolean);return l.length?Math.max(...l):null});
 const NEED=3,allScore=(skip='')=>memo('all|'+skip,()=>{const l=Object.keys(MUS).map(m=>musScore(m,skip)).filter(Boolean);return l.length>=NEED?l.reduce((a,b)=>a+b,0)/l.length:null});

@@ -15,8 +15,7 @@ const sKind=xi=>{const f=()=>{const w=D.workouts[S.w],e=w?.x[xi];if(!e)return dh
 /* ---------- a guided warm-up and cool-down ----------
    name, seconds, the muscles it suits, and how. Moving stretches come before lifting and held ones after.
    Times follow the usual advice of five to ten minutes of easy cardio and movement first, and holds of about 30 seconds after */
-const UPPER=[...PECS,...DELTS,'lats','upback','traps','biceps','triceps','forearms'],LEGS=['quads','hamstrings','glutes','calves','adductors'],
-WARM=[['Arm circles',30,[...DELTS,...PECS],'Arms out to the sides. Make small circles and let them grow. Go backwards for the second half.'],
+const WARM=[['Arm circles',30,[...DELTS,...PECS],'Arms out to the sides. Make small circles and let them grow. Go backwards for the second half.'],
 ['Shoulder rolls',30,['traps','upback',...DELTS],'Roll your shoulders up, back and down. Keep it slow and smooth.'],
 ['Open arm hugs',30,[...PECS,'upback','reardelt'],'Swing your arms wide, then wrap them across your chest. Change which arm is on top each time.'],
 ['Wall press-ups',30,[...PECS,'triceps','frontdelt'],'Hands on a wall or a bar at chest height. Lower your chest towards it and push away.'],

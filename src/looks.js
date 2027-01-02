@@ -10,7 +10,7 @@ function bloom(){const e=document.createElement('i');e.className='blm';document.
 
 /* ---------- Lava ----------
    Soft balls on a small canvas. Where their pull adds up they join, so blobs merge and part like the real thing. The canvas is small and stretched, which is quick and keeps the edges soft. */
-const LAV={at:{},on:0,last:0,kick:0,push:0},pool=(k,f)=>`<canvas class="lv" data-k="${k}" data-f="${f}" aria-hidden="true"></canvas>`;
+const LAV={at:{},n:0,on:0,last:0,kick:0,push:0},pool=(k,f)=>`<canvas class="lv" data-k="${k}" data-f="${f}" aria-hidden="true"></canvas>`;
 /* balls: [x, y, size]. top and low: the colours at the top and bottom. near(x): only the balls worth asking about in that column */
 function goo(c,W,H,near,top,low,shade=1){if(c.width!==W||c.height!==H||!c.img){c.width=W;c.height=H;c.img=c.getContext('2d').createImageData(W,H)}
   const d=c.img.data;for(let x=0;x<W;x++){const B=near(x),n=B.length;for(let y=0;y<H;y++){let v=0,gx=0,gy=0;for(let i=0;i<n;i++){const b=B[i],dx=x-b[0],dy=y-b[1],s=dx*dx+dy*dy+1,k=b[2]*b[2]/s,u=k/s;v+=k;gx+=dx*u;gy+=dy*u}
@@ -34,8 +34,8 @@ function lvDraw(c,t){const k=c.dataset.k;if(k==='dial')return dialGoo(c,t);if(k=
   const f=LAV.at[k]=calm.matches||was==null?to:was+(to-was)*.05,B=poolAt(W,H,f,t,k==='log'?LAV.kick:0,k==='log'?LAV.push:0);goo(c,W,H,()=>B,...lavaCols())}
 /* under an open sheet the page waits, drawn but still */
 const lvAll=all=>[...document.querySelectorAll(dlg.open&&!all?'#dlg canvas.lv':'canvas.lv')].filter(e=>!e.closest('.gh'));
-function lvTick(t){if(LK!=='lava'){LAV.on=0;return}const l=lvAll();if(!l.length){LAV.on=0;return}const due=t-LAV.last>30;let main=0;
-  for(const c of l){const d=c.dataset.k==='dial'&&c.parentNode.querySelector('.dial'),moved=d&&c.o!=null&&d.scrollLeft!==c.o;if(moved&&c.closest('.zoom .ld'))main=c.o-d.scrollLeft;if((due||moved)&&inView(c))lvDraw(c,t)}
+function lvTick(t){if(LK!=='lava'){LAV.on=0;return}const l=lvAll();if(!l.length){LAV.on=0;return}const due=t-LAV.last>30;let main=0;if(due)LAV.n=(LAV.n+1)%4;
+  for(const c of l){const d=c.dataset.k==='dial'&&c.parentNode.querySelector('.dial'),moved=d&&c.o!=null&&d.scrollLeft!==c.o;if(moved&&c.closest('.zoom .ld'))main=c.o-d.scrollLeft;/* the drips creep about a pixel a second, so every fourth picture is plenty */if((due&&(c.dataset.k!=='top'||!LAV.n)||moved)&&inView(c))lvDraw(c,t)}
   /* turning the dial makes the pool lean the way the marks go */
   if(main)LAV.push=Math.max(-1,Math.min(1,LAV.push+main/160));if(due){LAV.last=t;LAV.push*=.95;LAV.kick*=.97}requestAnimationFrame(lvTick)}
 /* draws at once, so a redrawn page is never seen empty, then keeps going */
